@@ -60,17 +60,17 @@ stages:
                   displayName: 'Extract build artifact'
                   inputs:
                     archiveFilePatterns: '$(Pipeline.Workspace)/web_ci/nextjs-app/nextjs-app.zip'
-                    destinationFolder: '$(Pipeline.Workspace)/app'
+                    destinationFolder: '$(Build.SourcesDirectory)'
                     cleanDestinationFolder: true
 
                 - script: |
-                    if [ ! -d "$(Pipeline.Workspace)/app/.next" ]; then
+                    if [ ! -d "$(Build.SourcesDirectory)/.next" ]; then
                       echo "##vso[task.logissue type=error].next folder not found — build artifact may be missing or incomplete."
-                      ls -la "$(Pipeline.Workspace)/app/"
+                      ls -la "$(Build.SourcesDirectory)/"
                       exit 1
                     fi
                     echo ".next folder verified."
-                    ls -1 "$(Pipeline.Workspace)/app/.next" | head -20
+                    ls -1 "$(Build.SourcesDirectory)/.next" | head -20
                   displayName: 'Verify .next folder exists'
 
                 - task: AzureStaticWebApp@0
@@ -78,7 +78,7 @@ stages:
                   inputs:
                     azure_static_web_apps_api_token: $(AZURE_SWA_DEPLOYMENT_TOKEN)
                     action: upload
-                    app_location: '$(Pipeline.Workspace)/app'
+                    app_location: '/'
                     output_location: '.next'
                     skip_app_build: true
                     deployment_environment: staging
@@ -107,11 +107,11 @@ stages:
                   displayName: 'Extract build artifact'
                   inputs:
                     archiveFilePatterns: '$(Pipeline.Workspace)/web_ci/nextjs-app/nextjs-app.zip'
-                    destinationFolder: '$(Pipeline.Workspace)/app'
+                    destinationFolder: '$(Build.SourcesDirectory)'
                     cleanDestinationFolder: true
 
                 - script: |
-                    if [ ! -d "$(Pipeline.Workspace)/app/.next" ]; then
+                    if [ ! -d "$(Build.SourcesDirectory)/.next" ]; then
                       echo "##vso[task.logissue type=error].next folder not found — build artifact may be missing or incomplete."
                       exit 1
                     fi
@@ -123,7 +123,7 @@ stages:
                   inputs:
                     azure_static_web_apps_api_token: $(AZURE_SWA_DEPLOYMENT_TOKEN)
                     action: upload
-                    app_location: '$(Pipeline.Workspace)/app'
+                    app_location: '/'
                     output_location: '.next'
                     skip_app_build: true
                     production_branch: main
