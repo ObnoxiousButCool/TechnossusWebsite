@@ -7,8 +7,15 @@
 # Pre-requisites:
 #   • Variable group: vg-webv2-prod
 #       AZURE-SWA-DEPLOYMENT-TOKEN  (secret — SWA deployment token)
-#   • Environment "WebV2-Staging"      (deploy from feat/cicd)
-#   • Environment "WebV2-Production"   (deploy from feat/cicd)
+#   • Environment "WebV2-Staging"     (ADO approval gate, optional)
+#   • Environment "WebV2-Production"  (ADO approval gate, optional)
+#
+# Azure Portal (required once):
+#   Static Web App → Settings → Production branch → feat/cicd
+#
+# Branch behaviour (push to feat/cicd, not PR):
+#   • Staging stage  → SWA preview environment "staging"
+#   • Production stage → SWA Production slot (main site URL)
 # ============================================================
 
 trigger:
@@ -34,11 +41,11 @@ variables:
     value: '20.x'
   - name: DEPLOY_BRANCH
     value: 'refs/heads/feat/cicd'
+  # Must match Production branch in Azure Portal (SWA → Settings)
+  - name: SWA_PRODUCTION_BRANCH
+    value: 'feat/cicd'
 
 stages:
-  # ─────────────────────────────────────────────
-  # STAGE 1 — Build static export + publish zip
-  # ─────────────────────────────────────────────
   - stage: Build
     displayName: '1 · Static export'
     jobs:
@@ -66,8 +73,7 @@ stages:
                 echo "##vso[task.logissue type=error]Static export failed — out/index.html not found. Ensure next.config.mjs has output: export."
                 exit 1
               fi
-              FILE_COUNT=$(find out -type f | wc -l | tr -d ' ')
-              echo "Static export OK — ${FILE_COUNT} files in out/"
+              echo "Static export OK — $(find out -type f | wc -l | tr -d ' ') files in out/"
             displayName: 'Verify out/ exists'
 
           - script: |
@@ -96,11 +102,8 @@ stages:
               artifact: static-site
               publishLocation: pipeline
 
-  # ─────────────────────────────────────────────
-  # STAGE 2 — Deploy to SWA staging (feat/cicd branch)
-  # ─────────────────────────────────────────────
   - stage: Deploy_Staging
-    displayName: '2 · Deploy → SWA (staging)'
+    displayName: '2 · Deploy → SWA preview (staging)'
     dependsOn: Build
     condition: and(
         succeeded(),
@@ -109,12 +112,14 @@ stages:
       )
     jobs:
       - deployment: SWA_Staging
-        displayName: 'Azure Static Web Apps — staging'
+        displayName: 'SWA preview — staging'
         environment: 'WebV2-Staging'
         strategy:
           runOnce:
             deploy:
               steps:
+                - checkout: none
+
                 - download: current
                   artifact: static-site
 
@@ -122,24 +127,31 @@ stages:
                   displayName: 'Extract static-site.zip'
                   inputs:
                     archiveFilePatterns: '$(Pipeline.Workspace)/static-site/static-site.zip'
-                    destinationFolder: '$(System.DefaultWorkingDirectory)/site'
+                    destinationFolder: '$(Agent.TempDirectory)/swa-site'
                     cleanDestinationFolder: true
 
+                - script: |
+                    set -euo pipefail
+                    test -f "$(Agent.TempDirectory)/swa-site/index.html"
+                    echo "Deploying $(find "$(Agent.TempDirectory)/swa-site" -type f | wc -l) files to SWA preview: staging"
+                  displayName: 'Verify extracted site'
+
                 - task: AzureStaticWebApp@0
-                  displayName: 'Upload to SWA (staging environment)'
+                  displayName: 'SWA preview upload (environment: staging)'
+                  env:
+                    GITHUB_REF: $(Build.SourceBranch)
+                    GITHUB_SHA: $(Build.SourceVersion)
                   inputs:
                     azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
-                    app_location: 'site'
+                    cwd: '$(Agent.TempDirectory)'
+                    app_location: 'swa-site'
                     output_location: ''
                     skip_app_build: true
                     deployment_environment: staging
-                    production_branch: feat/cicd
+                    production_branch: $(SWA_PRODUCTION_BRANCH)
 
-  # ─────────────────────────────────────────────
-  # STAGE 3 — Deploy to SWA production (feat/cicd branch)
-  # ─────────────────────────────────────────────
   - stage: Deploy_Production
-    displayName: '3 · Deploy → SWA (production)'
+    displayName: '3 · Deploy → SWA Production slot'
     dependsOn: Deploy_Staging
     condition: and(
         succeeded(),
@@ -148,12 +160,14 @@ stages:
       )
     jobs:
       - deployment: SWA_Production
-        displayName: 'Azure Static Web Apps — production'
+        displayName: 'SWA Production slot'
         environment: 'WebV2-Production'
         strategy:
           runOnce:
             deploy:
               steps:
+                - checkout: none
+
                 - download: current
                   artifact: static-site
 
@@ -161,15 +175,31 @@ stages:
                   displayName: 'Extract static-site.zip'
                   inputs:
                     archiveFilePatterns: '$(Pipeline.Workspace)/static-site/static-site.zip'
-                    destinationFolder: '$(System.DefaultWorkingDirectory)/site'
+                    destinationFolder: '$(Agent.TempDirectory)/swa-site'
                     cleanDestinationFolder: true
 
-                - task: AzureStaticWebApp@0
-                  displayName: 'Upload to SWA (production)'
+                - script: |
+                    set -euo pipefail
+                    test -f "$(Agent.TempDirectory)/swa-site/index.html"
+                    echo "Deploying to SWA Production slot (branch: $(SWA_PRODUCTION_BRANCH))"
+                  displayName: 'Verify extracted site'
+
+                # Do NOT set deployment_environment here — that creates a preview named
+                # "production". Omit it so this upload targets the Production slot.
+                - task: NodeTool@0
+                  displayName: 'Install Node.js (SWA CLI)'
                   inputs:
-                    azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
-                    app_location: 'site'
-                    output_location: ''
-                    skip_app_build: true
-                    deployment_environment: production
-                    production_branch: feat/cicd
+                    versionSpec: $(NODE_VERSION)
+
+                - script: |
+                    set -euo pipefail
+                    npm install -g @azure/static-web-apps-cli
+                    swa deploy "$(Agent.TempDirectory)/swa-site" \
+                      --deployment-token "$SWA_DEPLOYMENT_TOKEN" \
+                      --env production \
+                      --no-use-keychain
+                  displayName: 'SWA Production upload (swa deploy --env production)'
+                  env:
+                    SWA_DEPLOYMENT_TOKEN: $(AZURE-SWA-DEPLOYMENT-TOKEN)
+                    GITHUB_REF: $(Build.SourceBranch)
+                    GITHUB_SHA: $(Build.SourceVersion)
