@@ -1,21 +1,22 @@
 # ============================================================
 # CD Pipeline (Full) — Technossus Website V2
-# Targets: App Service (TechnossusWebV2) + Static Web App
+# Targets: Static Web App (primary) + App Service (when ready)
 # Resource Group : RG-Technossus-WebV2
 #
 # Stages:
-#   1. Stage_Artifact  — acquire artifact from CI
-#   2. Deploy_Staging  — App Service slot + SWA preview
-#   3. Smoke_Staging   — health-check staging
-#   4. Deploy_Production — slot swap + SWA production (approval gate)
-#   5. Rollback_OnFailure — auto-swap back on prod failure
+#   1. Deploy_Staging  — SWA staging preview environment
+#   2. Deploy_Production — SWA production (approval gate)
+#   3. (Future) App Service deployment stages
 #
 # Pre-requisites (configure once in Azure DevOps):
-#   • Variable group: vg-webv2-prod (linked to Key Vault kv-technossus-webv2)
-#     containing: AZURE-SWA-DEPLOYMENT-TOKEN, APPINSIGHTS-CONNECTION-STRING
-#   • Service connection: sc-azure-rg-technossus-webv2 (ARM, workload identity)
+#   • Pipeline secret variable  : AZURE_SWA_DEPLOYMENT_TOKEN
+#     → Azure Portal › Static Web App › Manage Deployment Token
 #   • Environment "WebV2-Staging"     (no approval needed)
-#   • Environment "WebV2-Production"  → Approvals & Checks › Required approvers
+#   • Environment "WebV2-Production"  → add Approvals & Checks › Required approvers
+#
+# (Optional — for App Service deployment, add these when ready):
+#   • Variable group: vg-webv2-prod (linked to Key Vault)
+#   • Service connection: sc-azure-rg-technossus-webv2
 #   • App Service slot "staging" on TechnossusWebV2
 # ============================================================
 
@@ -28,186 +29,101 @@ resources:
       source: 'Technossus-WebsiteV2-Web CI'
       trigger:
         branches:
-          include: [ main ]
+          include:
+            - main
 
 pool:
   vmImage: ubuntu-latest
 
 variables:
-  - group: vg-webv2-prod
-  - name: AZURE_SUBSCRIPTION
-    value: 'sc-azure-rg-technossus-webv2'
-  - name: RESOURCE_GROUP
-    value: 'RG-Technossus-WebV2'
-  - name: APP_SERVICE_NAME
-    value: 'TechnossusWebV2'
-  - name: APP_SERVICE_SLOT
-    value: 'staging'
-  - name: SWA_NAME
-    value: 'Technossus-Web-V2-Dev'
+  NODE_VERSION: '20.x'
 
 # ─────────────────────────────────────────────
-# STAGE 1 — Acquire Artifact from CI
+# STAGE 1 — Deploy to Staging (SWA preview)
 # ─────────────────────────────────────────────
 stages:
-  - stage: Stage_Artifact
-    displayName: '1 · Acquire Artifact'
+  - stage: DeployStaging
+    displayName: '1 · Deploy → Staging'
     jobs:
-      - job: Acquire
-        steps:
-          - download: web_ci
-            artifact: nextjs-app
-          - publish: '$(Pipeline.Workspace)/web_ci/nextjs-app/nextjs-app.zip'
-            artifact: nextjs-app
-
-  # ─────────────────────────────────────────────
-  # STAGE 2 — Deploy to Staging
-  # ─────────────────────────────────────────────
-  - stage: Deploy_Staging
-    displayName: '2 · Deploy → Staging'
-    dependsOn: Stage_Artifact
-    jobs:
-      - deployment: AppService_Staging
-        displayName: 'App Service → staging slot'
+      - deployment: StagingDeploy
+        displayName: 'Azure Static Web Apps — staging preview'
         environment: 'WebV2-Staging'
         strategy:
           runOnce:
             deploy:
               steps:
-                - download: current
+                - download: web_ci
                   artifact: nextjs-app
-                - task: AzureWebApp@1
-                  displayName: 'Deploy to App Service slot (staging)'
-                  inputs:
-                    azureSubscription: '$(AZURE_SUBSCRIPTION)'
-                    appType: 'webAppLinux'
-                    appName: '$(APP_SERVICE_NAME)'
-                    deployToSlotOrASE: true
-                    resourceGroupName: '$(RESOURCE_GROUP)'
-                    slotName: '$(APP_SERVICE_SLOT)'
-                    package: '$(Pipeline.Workspace)/nextjs-app/nextjs-app.zip'
-                    runtimeStack: 'NODE|20-lts'
-                    startUpCommand: 'npm start'
-                    appSettings: >-
-                      -WEBSITE_RUN_FROM_PACKAGE 1
-                      -SCM_DO_BUILD_DURING_DEPLOYMENT false
-                      -NODE_ENV production
-                      -APPLICATIONINSIGHTS_CONNECTION_STRING "$(APPINSIGHTS-CONNECTION-STRING)"
+                  displayName: 'Download artifact from CI'
 
-      - deployment: SWA_Staging
-        displayName: 'SWA → staging environment'
-        environment: 'WebV2-Staging'
-        dependsOn: AppService_Staging
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - download: current
-                  artifact: nextjs-app
                 - task: ExtractFiles@1
                   displayName: 'Extract build artifact'
                   inputs:
-                    archiveFilePatterns: '$(Pipeline.Workspace)/nextjs-app/nextjs-app.zip'
-                    destinationFolder: '$(Build.SourcesDirectory)'
-                    cleanDestinationFolder: false
+                    archiveFilePatterns: '$(Pipeline.Workspace)/web_ci/nextjs-app/nextjs-app.zip'
+                    destinationFolder: '$(Pipeline.Workspace)/app'
+                    cleanDestinationFolder: true
+
+                - script: |
+                    if [ ! -d "$(Pipeline.Workspace)/app/.next" ]; then
+                      echo "##vso[task.logissue type=error].next folder not found — build artifact may be missing or incomplete."
+                      ls -la "$(Pipeline.Workspace)/app/"
+                      exit 1
+                    fi
+                    echo ".next folder verified."
+                    ls -1 "$(Pipeline.Workspace)/app/.next" | head -20
+                  displayName: 'Verify .next folder exists'
+
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to SWA staging environment'
                   inputs:
-                    azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
+                    azure_static_web_apps_api_token: $(AZURE_SWA_DEPLOYMENT_TOKEN)
                     action: upload
-                    app_location: '/'
+                    app_location: '$(Pipeline.Workspace)/app'
                     output_location: '.next'
                     skip_app_build: true
                     deployment_environment: staging
                     production_branch: main
 
   # ─────────────────────────────────────────────
-  # STAGE 3 — Smoke Tests (Staging)
+  # STAGE 2 — Deploy to Production (approval gate)
   # ─────────────────────────────────────────────
-  - stage: Smoke_Staging
-    displayName: '3 · Smoke Tests (Staging)'
-    dependsOn: Deploy_Staging
-    jobs:
-      - job: SmokeStaging
-        displayName: 'Health check — staging'
-        steps:
-          - script: |
-              URL="https://$(APP_SERVICE_NAME)-$(APP_SERVICE_SLOT).azurewebsites.net"
-              echo "Testing: $URL"
-              STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
-              echo "Staging slot HTTP $STATUS"
-              [ "$STATUS" = "200" ] || { echo "##vso[task.logissue type=error]Staging unhealthy — HTTP $STATUS"; exit 1; }
-              echo "Staging health check passed."
-            displayName: 'Health check — App Service staging slot'
-
-  # ─────────────────────────────────────────────
-  # STAGE 4 — Deploy to Production (with approval gate)
-  # ─────────────────────────────────────────────
-  - stage: Deploy_Production
-    displayName: '4 · Deploy → Production (approval)'
-    dependsOn: Smoke_Staging
+  - stage: DeployProduction
+    displayName: '2 · Deploy → Production'
+    dependsOn: DeployStaging
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
     jobs:
-      - deployment: AppService_Swap
-        displayName: 'Swap staging → production'
+      - deployment: ProductionDeploy
+        displayName: 'Azure Static Web Apps — production'
         environment: 'WebV2-Production'
         strategy:
           runOnce:
             deploy:
               steps:
-                - task: AzureAppServiceManage@0
-                  displayName: 'Swap staging → production (zero-downtime)'
-                  inputs:
-                    azureSubscription: '$(AZURE_SUBSCRIPTION)'
-                    Action: 'Swap Slots'
-                    WebAppName: '$(APP_SERVICE_NAME)'
-                    ResourceGroupName: '$(RESOURCE_GROUP)'
-                    SourceSlot: '$(APP_SERVICE_SLOT)'
-                    SwapWithProduction: true
-
-      - deployment: SWA_Production
-        displayName: 'SWA → production'
-        environment: 'WebV2-Production'
-        dependsOn: AppService_Swap
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - download: current
+                - download: web_ci
                   artifact: nextjs-app
+                  displayName: 'Download artifact from CI'
+
                 - task: ExtractFiles@1
                   displayName: 'Extract build artifact'
                   inputs:
-                    archiveFilePatterns: '$(Pipeline.Workspace)/nextjs-app/nextjs-app.zip'
-                    destinationFolder: '$(Build.SourcesDirectory)'
-                    cleanDestinationFolder: false
+                    archiveFilePatterns: '$(Pipeline.Workspace)/web_ci/nextjs-app/nextjs-app.zip'
+                    destinationFolder: '$(Pipeline.Workspace)/app'
+                    cleanDestinationFolder: true
+
+                - script: |
+                    if [ ! -d "$(Pipeline.Workspace)/app/.next" ]; then
+                      echo "##vso[task.logissue type=error].next folder not found — build artifact may be missing or incomplete."
+                      exit 1
+                    fi
+                    echo ".next folder verified."
+                  displayName: 'Verify .next folder exists'
+
                 - task: AzureStaticWebApp@0
                   displayName: 'Deploy to SWA production'
                   inputs:
-                    azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
+                    azure_static_web_apps_api_token: $(AZURE_SWA_DEPLOYMENT_TOKEN)
                     action: upload
-                    app_location: '/'
+                    app_location: '$(Pipeline.Workspace)/app'
                     output_location: '.next'
                     skip_app_build: true
                     production_branch: main
-
-  # ─────────────────────────────────────────────
-  # STAGE 5 — Auto-Rollback (on production failure)
-  # ─────────────────────────────────────────────
-  - stage: Rollback_OnFailure
-    displayName: '5 · Auto-Rollback (on prod failure)'
-    dependsOn: Deploy_Production
-    condition: failed()
-    jobs:
-      - job: RollbackSwap
-        displayName: 'Swap back staging ↔ production'
-        steps:
-          - task: AzureAppServiceManage@0
-            displayName: 'Swap back staging ↔ production'
-            inputs:
-              azureSubscription: '$(AZURE_SUBSCRIPTION)'
-              Action: 'Swap Slots'
-              WebAppName: '$(APP_SERVICE_NAME)'
-              ResourceGroupName: '$(RESOURCE_GROUP)'
-              SourceSlot: '$(APP_SERVICE_SLOT)'
-              SwapWithProduction: true
