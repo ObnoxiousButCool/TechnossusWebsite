@@ -696,7 +696,7 @@ export default function CloudModernization() {
             </span>
           </h2>
           <div style={{ marginTop: 48 }}>
-            <Accordion items={accordionItems} defaultActiveIndex={1} />
+            <Accordion items={accordionItems} defaultActiveIndex={0} />
           </div>
         </div>
       </section>
@@ -1022,6 +1022,7 @@ export default function CloudModernization() {
           body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
           primaryCta="Schedule a Strategy Session →"
           secondaryCta="Contact Us"
+          secondaryHref="/contact"
           style={{ width: "100%", margin: 0 }}
         />
       </div>
