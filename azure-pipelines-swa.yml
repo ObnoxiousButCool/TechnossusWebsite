@@ -7,19 +7,21 @@
 # Pre-requisites:
 #   • Variable group: vg-webv2-prod
 #       AZURE-SWA-DEPLOYMENT-TOKEN  (secret — SWA deployment token)
-#   • Environment "WebV2-Staging"      (preview on develop branch)
-#   • Environment "WebV2-Production"     (optional approval gate on main)
+#   • Environment "WebV2-Staging"      (deploy from feat/cicd)
+#   • Environment "WebV2-Production"   (deploy from feat/cicd)
 # ============================================================
 
 trigger:
   branches:
     include:
+      - feat/cicd
       - main
       - develop
 
 pr:
   branches:
     include:
+      - feat/cicd
       - main
       - develop
 
@@ -30,6 +32,8 @@ variables:
   - group: vg-webv2-prod
   - name: NODE_VERSION
     value: '20.x'
+  - name: DEPLOY_BRANCH
+    value: 'refs/heads/feat/cicd'
 
 stages:
   # ─────────────────────────────────────────────
@@ -93,12 +97,16 @@ stages:
               publishLocation: pipeline
 
   # ─────────────────────────────────────────────
-  # STAGE 2 — Deploy to SWA staging (develop branch)
+  # STAGE 2 — Deploy to SWA staging (feat/cicd branch)
   # ─────────────────────────────────────────────
   - stage: Deploy_Staging
     displayName: '2 · Deploy → SWA (staging)'
     dependsOn: Build
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    condition: and(
+        succeeded(),
+        ne(variables['Build.Reason'], 'PullRequest'),
+        eq(variables['Build.SourceBranch'], variables['DEPLOY_BRANCH'])
+      )
     jobs:
       - deployment: SWA_Staging
         displayName: 'Azure Static Web Apps — staging'
@@ -125,15 +133,19 @@ stages:
                     output_location: ''
                     skip_app_build: true
                     deployment_environment: staging
-                    production_branch: main
+                    production_branch: feat/cicd
 
   # ─────────────────────────────────────────────
-  # STAGE 3 — Deploy to SWA production (main branch)
+  # STAGE 3 — Deploy to SWA production (feat/cicd branch)
   # ─────────────────────────────────────────────
   - stage: Deploy_Production
     displayName: '3 · Deploy → SWA (production)'
-    dependsOn: Build
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    dependsOn: Deploy_Staging
+    condition: and(
+        succeeded(),
+        ne(variables['Build.Reason'], 'PullRequest'),
+        eq(variables['Build.SourceBranch'], variables['DEPLOY_BRANCH'])
+      )
     jobs:
       - deployment: SWA_Production
         displayName: 'Azure Static Web Apps — production'
@@ -159,4 +171,4 @@ stages:
                     app_location: 'site'
                     output_location: ''
                     skip_app_build: true
-                    production_branch: main
+                    production_branch: feat/cicd
