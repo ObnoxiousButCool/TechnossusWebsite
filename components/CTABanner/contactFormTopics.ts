@@ -27,5 +27,5 @@ function normalizePathname(pathname: string) {
 export function getContactFormTopicForRoute(pathname?: string | null) {
   if (!pathname) return undefined;
 
-  return contactFormTopicsByRoute[normalizePathname(pathname)];
+  return contactFormTopicsByRoute[normalizePathname(pathname)] || "Home";
 }
