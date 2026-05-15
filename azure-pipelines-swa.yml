@@ -21,14 +21,12 @@
 trigger:
   branches:
     include:
-      - feat/cicd
       - main
       - develop
 
 pr:
   branches:
     include:
-      - feat/cicd
       - main
       - develop
 
@@ -40,10 +38,10 @@ variables:
   - name: NODE_VERSION
     value: '20.x'
   - name: DEPLOY_BRANCH
-    value: 'refs/heads/feat/cicd'
+    value: 'refs/heads/main'
   # Must match Production branch in Azure Portal (SWA → Settings)
   - name: SWA_PRODUCTION_BRANCH
-    value: 'feat/cicd'
+    value: 'main'
 
 stages:
   - stage: Build
@@ -102,57 +100,9 @@ stages:
               artifact: static-site
               publishLocation: pipeline
 
-  - stage: Deploy_Staging
-    displayName: '2 · Deploy → SWA preview (staging)'
-    dependsOn: Build
-    condition: and(
-        succeeded(),
-        ne(variables['Build.Reason'], 'PullRequest'),
-        eq(variables['Build.SourceBranch'], variables['DEPLOY_BRANCH'])
-      )
-    jobs:
-      - deployment: SWA_Staging
-        displayName: 'SWA preview — staging'
-        environment: 'WebV2-Staging'
-        strategy:
-          runOnce:
-            deploy:
-              steps:
-                - checkout: none
-
-                - download: current
-                  artifact: static-site
-
-                - task: ExtractFiles@1
-                  displayName: 'Extract static-site.zip'
-                  inputs:
-                    archiveFilePatterns: '$(Pipeline.Workspace)/static-site/static-site.zip'
-                    destinationFolder: '$(Agent.TempDirectory)/swa-site'
-                    cleanDestinationFolder: true
-
-                - script: |
-                    set -euo pipefail
-                    test -f "$(Agent.TempDirectory)/swa-site/index.html"
-                    echo "Deploying $(find "$(Agent.TempDirectory)/swa-site" -type f | wc -l) files to SWA preview: staging"
-                  displayName: 'Verify extracted site'
-
-                - task: AzureStaticWebApp@0
-                  displayName: 'SWA preview upload (environment: staging)'
-                  env:
-                    GITHUB_REF: $(Build.SourceBranch)
-                    GITHUB_SHA: $(Build.SourceVersion)
-                  inputs:
-                    azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
-                    cwd: '$(Agent.TempDirectory)'
-                    app_location: 'swa-site'
-                    output_location: ''
-                    skip_app_build: true
-                    deployment_environment: staging
-                    production_branch: $(SWA_PRODUCTION_BRANCH)
-
   - stage: Deploy_Production
     displayName: '3 · Deploy → SWA Production slot'
-    dependsOn: Deploy_Staging
+    dependsOn: Build
     condition: and(
         succeeded(),
         ne(variables['Build.Reason'], 'PullRequest'),
