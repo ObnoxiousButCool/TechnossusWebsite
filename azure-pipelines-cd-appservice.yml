@@ -8,7 +8,7 @@
 #   2. Verify_Deployment — health-check production
 #
 # Pre-requisites (configure once in Azure DevOps):
-#   • Service connection: sc-azure-rg-technossus-webv2
+#   • Service connection: Ntn Subscription – MPN
 #     → Project Settings › Service connections › Azure Resource Manager
 #   • Environment "WebV2-Production" → Approvals & Checks › Required approvers
 # ============================================================
@@ -30,7 +30,7 @@ pool:
 
 variables:
   - name: AZURE_SUBSCRIPTION
-    value: 'sc-azure-rg-technossus-webv2'
+    value: 'Ntn Subscription – MPN'
   - name: RESOURCE_GROUP
     value: 'RG-Technossus-WebV2'
   - name: APP_SERVICE_NAME
