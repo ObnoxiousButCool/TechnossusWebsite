@@ -8,7 +8,7 @@
 #   2. staging    — deploy to SWA named preview environment (auto)
 #   3. production — deploy to SWA production slot (approval gate)
 #
-# Pre-requisites (configure once in Azure DevOps):
+# Pre-requisites (configure   once in Azure DevOps):
 #   • Pipeline secret variable  : AZURE_SWA_DEPLOYMENT_TOKEN
 #     → Azure Portal › Static Web App › Manage Deployment Token
 #   • Environment "WebV2-Staging"     (no approval needed)
