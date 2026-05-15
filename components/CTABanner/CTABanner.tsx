@@ -404,9 +404,10 @@ export function CTABanner({
                 console.log("Contact form submitted:", data);
               }}
               style={{
-                maxWidth: "100%",
-                maxHeight: "90vh",
-                overflowY: "auto",
+                width: isMobile ? "calc(100vw - 32px)" : isTablet ? "calc(100vw - 64px)" : 860,
+                maxWidth: isMobile ? "100%" : isTablet ? 720 : 860,
+                maxHeight: isMobile || isTablet ? "90vh" : "none",
+                overflowY: isMobile || isTablet ? "auto" : "visible",
                 boxShadow: "0 24px 64px rgba(0,0,0,0.4)",
               }}
             />

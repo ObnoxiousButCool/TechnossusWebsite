@@ -4,7 +4,7 @@ export const contactFormTopicsByRoute: Record<string, string> = {
   '/ai-studio': 'AI Studio',
   '/careers': 'Careers',
   '/case-studies': 'Case Studies',
-  '/contact': 'General Inquiry',
+  '/contact': '',
   '/financing-option': 'Financing Options',
   '/financing-options': 'Financing Options',
   '/industries/financial-services': 'Financial Services',
@@ -27,5 +27,8 @@ function normalizePathname(pathname: string) {
 export function getContactFormTopicForRoute(pathname?: string | null) {
   if (!pathname) return undefined;
 
-  return contactFormTopicsByRoute[normalizePathname(pathname)] || "Home";
+  const normalized = normalizePathname(pathname);
+  return Object.prototype.hasOwnProperty.call(contactFormTopicsByRoute, normalized)
+    ? contactFormTopicsByRoute[normalized]
+    : undefined;
 }
