@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { Tag }            from '../Tag';
 import { TextInputField } from '../TextInputField';
 import { Checkbox }       from '../Checkbox';
+import { useBreakpoint } from '../../ts/breakpoints';
 
 // Design tokens
 const sans  = '"General Sans", system-ui, -apple-system, sans-serif';
@@ -64,6 +65,7 @@ export function ContactFormPopUp({
   className,
   style,
 }: ContactFormPopUpProps) {
+  const { isMobile } = useBreakpoint();
   const topicLabel = topic.toUpperCase();
   const initialAreaOfInterest = resolveAreaOfInterest(topic);
   const dropdownOptions = areaOfInterestOptions.some((option) => option.value === initialAreaOfInterest) || !initialAreaOfInterest
@@ -162,7 +164,7 @@ export function ContactFormPopUp({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: '100%' }}>
 
           {/* Row 1: Name + Email */}
-          <div style={{ display: 'flex', gap: 24, width: '100%' }}>
+          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 16 : 24, width: '100%' }}>
             <TextInputField
               label="Your Name"
               required
@@ -187,7 +189,7 @@ export function ContactFormPopUp({
           </div>
 
           {/* Row 2: Phone + Area of Interest */}
-          <div style={{ display: 'flex', gap: 24, width: '100%' }}>
+          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 16 : 24, width: '100%' }}>
             <TextInputField
               label="Phone Number"
               type="tel"
@@ -228,6 +230,8 @@ export function ContactFormPopUp({
                 borderRadius: 2,
                 padding: '18px 16px',
                 width: '100%',
+                height: 'clamp(76px, 14vh, 142px)',
+                minHeight: 76,
                 boxSizing: 'border-box',
                 resize: 'vertical',
                 outline: 'none',
