@@ -1,11 +1,13 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  output: 'export',
   // Preserve existing image behaviour — allow any remote domain
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**' },
       { protocol: 'http',  hostname: 'localhost' },
     ],
+    unoptimized: true,
   },
 
   // Allow the build to succeed during migration — StaticImageData vs string
