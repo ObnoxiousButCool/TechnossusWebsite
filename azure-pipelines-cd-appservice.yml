@@ -30,7 +30,7 @@ pool:
 
 variables:
   - name: AZURE_SUBSCRIPTION
-    value: 'Ntn Subscription – MPN'
+    value: 'Ntn Subscription – MPN (4ccd85e4-c992-42b9-9810-91141745e007)'
   - name: RESOURCE_GROUP
     value: 'RG-Technossus-WebV2'
   - name: APP_SERVICE_NAME
