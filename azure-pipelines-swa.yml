@@ -1,0 +1,162 @@
+# ============================================================
+# Azure Pipeline — Technossus Website V2 → Static Web Apps
+# Next.js 14 static export (out/) → zip → deploy
+#
+# Register this file as a separate pipeline in Azure DevOps.
+#
+# Pre-requisites:
+#   • Variable group: vg-webv2-prod
+#       AZURE-SWA-DEPLOYMENT-TOKEN  (secret — SWA deployment token)
+#   • Environment "WebV2-Staging"      (preview on develop branch)
+#   • Environment "WebV2-Production"     (optional approval gate on main)
+# ============================================================
+
+trigger:
+  branches:
+    include:
+      - main
+      - develop
+
+pr:
+  branches:
+    include:
+      - main
+      - develop
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: vg-webv2-prod
+  - name: NODE_VERSION
+    value: '20.x'
+
+stages:
+  # ─────────────────────────────────────────────
+  # STAGE 1 — Build static export + publish zip
+  # ─────────────────────────────────────────────
+  - stage: Build
+    displayName: '1 · Static export'
+    jobs:
+      - job: StaticExport
+        displayName: 'next build → out/ → zip'
+        steps:
+          - checkout: self
+
+          - task: NodeTool@0
+            displayName: 'Install Node.js $(NODE_VERSION)'
+            inputs:
+              versionSpec: $(NODE_VERSION)
+
+          - script: npm ci --prefer-offline
+            displayName: 'Install dependencies'
+
+          - script: npm run build
+            displayName: 'Next.js static export'
+            env:
+              NODE_ENV: production
+
+          - script: |
+              set -euo pipefail
+              if [ ! -f out/index.html ]; then
+                echo "##vso[task.logissue type=error]Static export failed — out/index.html not found. Ensure next.config.mjs has output: export."
+                exit 1
+              fi
+              FILE_COUNT=$(find out -type f | wc -l | tr -d ' ')
+              echo "Static export OK — ${FILE_COUNT} files in out/"
+            displayName: 'Verify out/ exists'
+
+          - script: |
+              set -euo pipefail
+              STAGE="$(Build.ArtifactStagingDirectory)/site"
+              mkdir -p "$STAGE"
+              cp -r out/. "$STAGE/"
+              if [ -f staticwebapp.config.json ]; then
+                cp staticwebapp.config.json "$STAGE/staticwebapp.config.json"
+              fi
+            displayName: 'Stage site (out/ + staticwebapp.config.json)'
+
+          - task: ArchiveFiles@2
+            displayName: 'Zip static site'
+            inputs:
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/site'
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: '$(Build.ArtifactStagingDirectory)/static-site.zip'
+              replaceExistingArchive: true
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish static-site artifact'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/static-site.zip'
+              artifact: static-site
+              publishLocation: pipeline
+
+  # ─────────────────────────────────────────────
+  # STAGE 2 — Deploy to SWA staging (develop branch)
+  # ─────────────────────────────────────────────
+  - stage: Deploy_Staging
+    displayName: '2 · Deploy → SWA (staging)'
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/develop'))
+    jobs:
+      - deployment: SWA_Staging
+        displayName: 'Azure Static Web Apps — staging'
+        environment: 'WebV2-Staging'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: static-site
+
+                - task: ExtractFiles@1
+                  displayName: 'Extract static-site.zip'
+                  inputs:
+                    archiveFilePatterns: '$(Pipeline.Workspace)/static-site/static-site.zip'
+                    destinationFolder: '$(System.DefaultWorkingDirectory)/site'
+                    cleanDestinationFolder: true
+
+                - task: AzureStaticWebApp@0
+                  displayName: 'Upload to SWA (staging environment)'
+                  inputs:
+                    azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
+                    app_location: 'site'
+                    output_location: ''
+                    skip_app_build: true
+                    deployment_environment: staging
+                    production_branch: main
+
+  # ─────────────────────────────────────────────
+  # STAGE 3 — Deploy to SWA production (main branch)
+  # ─────────────────────────────────────────────
+  - stage: Deploy_Production
+    displayName: '3 · Deploy → SWA (production)'
+    dependsOn: Build
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: SWA_Production
+        displayName: 'Azure Static Web Apps — production'
+        environment: 'WebV2-Production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - download: current
+                  artifact: static-site
+
+                - task: ExtractFiles@1
+                  displayName: 'Extract static-site.zip'
+                  inputs:
+                    archiveFilePatterns: '$(Pipeline.Workspace)/static-site/static-site.zip'
+                    destinationFolder: '$(System.DefaultWorkingDirectory)/site'
+                    cleanDestinationFolder: true
+
+                - task: AzureStaticWebApp@0
+                  displayName: 'Upload to SWA (production)'
+                  inputs:
+                    azure_static_web_apps_api_token: $(AZURE-SWA-DEPLOYMENT-TOKEN)
+                    app_location: 'site'
+                    output_location: ''
+                    skip_app_build: true
+                    production_branch: main
