@@ -33,15 +33,15 @@ const dark1 = colors.background.dark1;
 
 const accordionItems: AccordionItem[] = [
   {
-    title: 'Continuous Quality & QA Ops Engineering',
-    subtitle: 'Quality that lives in the pipeline, from design to release.',
+    title: 'Innovation Driven',
+    subtitle: 'Work with cutting-edge technologies on projects that redefine industries.',
     content: {
       type: 'detail',
       serviceLabel: 'ENGINEERING EXCELLENCE',
       heading: 'A culture built on curiosity, ownership, and continuous learning',
       body: [
-        "Objective validation matters most when the team that built the system is also the one reviewing it. Independent quality assurance brings a consistent, unbiased perspective across releases, environments, and system changes — surfacing what's easy to miss when engineers are close to the code.",
-        'We work with your product and engineering teams to design test strategies around how you actually build: your stack, release cadence, and the business-critical paths where a failure would hurt most.',
+        "Discover a culture of innovation, collaboration, and continuous growth at Technossus, where ideas are valued, ownership is encouraged, and learning never stops. We bring together passionate individuals to solve complex challenges and create meaningful impact through technology.",
+        'We’re looking for curious, driven people ready to shape the future of technology with us where your work matters, your voice is heard, and your growth is supported.',
       ],
     },
   },
@@ -51,10 +51,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: 'detail',
       serviceLabel: 'WORK - LIFE BALANCE',
-      heading: 'A culture built on trust, flexibility, and respect for your time',
+      heading: 'Flexibility that supports both performance and personal well-being.',
       body: [
-        'We believe the best work happens when people have the space to recharge. Flexible scheduling, remote work options, and generous leave policies give our team the breathing room to do their best work.',
-        'From async-first workflows to flexible start times, we make sure our people can bring their whole selves to work every day.',
+        'At Technossus, we believe great work happens when people have the space to recharge, focus, and maintain balance outside of work. Flexible schedules and remote work options help our teams manage personal commitments without compromising collaboration or growth.',
+        'We foster a culture built on trust, ownership, and respect for personal time. Whether it’s supporting flexible work hours, encouraging time off, or creating a healthier pace of work, we aim to help our teams perform sustainably over the long term.',
       ],
     },
   },
@@ -64,10 +64,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: 'detail',
       serviceLabel: 'GLOBAL IMPACT',
-      heading: 'A culture built on curiosity, ownership, and continuous learning',
+      heading: 'Continuous learning, mentorship, and growth opportunities built into every stage of your journey.',
       body: [
-        "Objective validation matters most when the team that built the system is also the one reviewing it. Independent quality assurance brings a consistent, unbiased perspective across releases, environments, and system changes surfacing what's easy to miss when engineers are close to the code.",
-        "We work with your product and engineering teams to design test strategies around how you actually build: your stack, release cadence, and the business-critical paths where a failure would hurt most. Coverage gets built to hold across releases, not just pass the next one.",
+        "At Technossus, growth is not limited to job titles, it is driven by continuous learning, hands-on experience, and exposure to meaningful work. We support our teams through mentorship, skill development programs, certifications, and opportunities to work across emerging technologies and industries.",
+        "With clear growth pathways and a culture of ownership, employees are encouraged to take initiative, expand their capabilities, and shape their careers based on their strengths and interests.",
       ],
     },
   },
@@ -88,16 +88,16 @@ const accordionItems: AccordionItem[] = [
 
 const testimonials: Array<{ quote: string; name: string; title: string; color: 'white' | 'red'; authorImage: string }> = [
   {
-    quote: '"Flawless rollout of New Relic with no downtime and no change window allows CommonSpirit Health deep understanding of consumer experience. Net savings on overall costs by delivering projects with half of the requested staff — \'Ridiculously Qualified Team.\'"',
-    name: 'Jeffrey Harker', title: 'System Manager Cloud Engineering', color: 'white', authorImage: imgJeffreyHarker,
+    quote: 'Working at Technossus has given me the opportunity to solve meaningful challenges while continuously growing my technical and leadership skills. The collaborative environment here truly encourages innovation and ownership.',
+    name: 'Pooja Thite', title: 'Consultant- Software Development (Level I) | Technical', color: 'white', authorImage: imgJeffreyHarker,
   },
   {
-    quote: '"Technossus has been a game-changer for AdaptHealth. Their dedication to quality and commitment to continuous improvement is unmatched. Their adaptability and willingness to learn make them the perfect partner. The team is knowledgeable, skilled, and go beyond to exceed expectations."',
-    name: 'Anita Salgado', title: 'Senior Business Systems Analyst', color: 'red', authorImage: imgAnitaSalgado,
+    quote: 'Technossus empowers its teams to think beyond conventional solutions. Every project brings new opportunities to learn, innovate, and create real business impact for clients across industries.',
+    name: 'Aman', title: 'Senior Management Trainee | Functional', color: 'red', authorImage: imgAnitaSalgado,
   },
   {
-    quote: '"We are very pleased with the quality of service the Technossus team has provided to the BTX lab. The lab sincerely appreciates the team\'s responsiveness and attention to detail in building new features into our LIMS and for the resolution of production issues."',
-    name: 'Tyler Zucchiatti', title: 'Director, Software Development – Middleware & Integration', color: 'white', authorImage: imgTylerZucchiatti,
+    quote: 'What stands out most about Technossus is the people. It’s a place where expertise, teamwork, and ambition come together, creating an environment where you’re supported to do your best work every day.',
+    name: 'Kuldeep Thakur', title: 'Intern-Software Development | Technical', color: 'white', authorImage: imgTylerZucchiatti,
   },
 ];
 
@@ -139,25 +139,25 @@ export default function Careers() {
               <FadeUp duration={500}><Tag label="CAREERS AT TECHNOSSUS" variant="light" /></FadeUp>
               <FadeUp>
                 <p style={{ fontFamily: serif, fontWeight: 500, fontSize: heroFontSize, lineHeight: heroLineHeight, letterSpacing: '-0.96px', margin: 0 }}>
-                  <span style={{ color: '#FFFFFF' }}>Shape the </span>
-                  <span style={{ color: red }}>future of technology</span>
+                  <span style={{ color: '#FFFFFF' }}>Your Next Chapter </span>
+                  <span style={{ color: red }}>Starts Here</span>
                 </p>
               </FadeUp>
-              <FadeUp delay={80}>
+              {/* <FadeUp delay={80}>
                 <p style={{ fontFamily: sans, fontWeight: 500, fontSize: isMobile ? 15 : 18, lineHeight: '24px', color: '#FFFFFF', margin: 0 }}>
                   We're more than a company, we're a hub of innovation, collaboration, and continuous learning. If you're passionate about technology and making real impact, your next chapter starts here.
                 </p>
-              </FadeUp>
+              </FadeUp> */}
             </div>
             <FadeUp delay={120}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
               <button style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>
-                Show us the problem
+                Send Us Your Resume
                 <img alt="" src={imgArrowForward} style={{ width: 24, height: 24 }} />
               </button>
-              <button style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>
+              {/* <button style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>
                 See how we work
-              </button>
+              </button> */}
             </div>
             </FadeUp>
           </div>
@@ -241,9 +241,9 @@ export default function Careers() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FadeUp duration={500}><Tag label="A PLACE TO BELONG" /></FadeUp>
             <FadeUp>
-              <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: h2FontSize, lineHeight: h2LineHeight, margin: 0, maxWidth: 844, color: dark }}>
-                Release confidence, compliance readiness, and{' '}
-                <span style={{ color: red }}>AI quality built in from the start.</span>
+              <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: h2FontSize, lineHeight: h2LineHeight, margin: 0,  color: dark }}>
+                Work alongside passionate teams crafting scalable digital solutions for some of the
+                <span style={{ color: red }}> world’s most dynamic industries</span>
               </h2>
             </FadeUp>
           </div>
@@ -311,7 +311,7 @@ export default function Careers() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: h2FontSize, lineHeight: h2LineHeight, margin: 0 }}>
                   <span style={{ color: '#010101' }}>Hear what </span>
-                  <span style={{ color: red }}>our clients have to say.</span>
+                  <span style={{ color: red }}> our Team Says.</span>
                 </h2>
                 <p style={{ fontFamily: sans, fontWeight: 500, fontSize: isMobile ? 15 : 18, lineHeight: '24px', color: colors.text[700], margin: 0 }}>
                   Real experiences, trusted partnerships, and measurable impact from the businesses we've helped transform.
@@ -339,10 +339,10 @@ export default function Careers() {
         <div style={{ ...px }}>
       <CTABanner
         size="large"
-        label="LET'S WORK ON IT TOGETHER"
-        heading="Ready to accelerate your digital & AI journey?"
-        body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-        primaryCta="Schedule a Strategy Session →"
+        label="LET'S WORK TOGETHER"
+        heading="Together, we can break boundaries and build what’s next with confidence"
+        body="Join our talent community to stay updated on future openings that match your skill set and interests."
+        primaryCta="Join Us"
         secondaryCta="Contact Us"
         style={{ width: '100%', maxWidth: 'none' }}
       />

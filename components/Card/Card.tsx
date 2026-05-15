@@ -53,6 +53,7 @@ interface CardDarkLargeProps {
   body?: string;
   stats?: StatItem[];
   image?: CardImageSource;
+  hideImageOnTablet?: boolean;
   onPrimary?: () => void;
   onSecondary?: () => void;
   primaryLabel?: string;
@@ -67,6 +68,7 @@ interface CardDarkInsightsProps {
   tags?: string;
   title?: string;
   excerpt?: string;
+  excerptLines?: number;
   ctaLabel?: string;
   onCta?: () => void;
   className?: string;
@@ -79,6 +81,7 @@ interface CardLightInsightsProps {
   tags?: string;
   title?: string;
   excerpt?: string;
+  excerptLines?: number;
   ctaLabel?: string;
   onCta?: () => void;
   className?: string;
@@ -108,6 +111,8 @@ interface CardLightFeaturedProps {
   mode: 'light'; type: 'featured';
   /** Cover image shown on the right */
   image?: CardImageSource;
+  /** Stack the content and image vertically on tablet layouts. */
+  stackOnTablet?: boolean;
   /** Red top badge, e.g. 'FEATURED BY TECHNOSSUS' */
   badge?: string;
   /** Category line, e.g. 'FINTECH • PLATFORM MODERNIZATION' */
@@ -156,7 +161,7 @@ export type CardProps =
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export function Card(props: CardProps) {
-  const { isMobile } = useBreakpoint();
+  const { isMobile, isTablet } = useBreakpoint();
   const [isHovered, setIsHovered] = useState(false);
 
   // ── Dark / Small ─────────────────────────────────────────────────────────
@@ -299,8 +304,8 @@ export function Card(props: CardProps) {
           <div style={{ display: 'flex', gap: isMobile ? 20 : 32, alignItems: 'center', flexWrap: 'wrap' }}>
             {stats.map((stat, i) => (
               <React.Fragment key={i}>
-                {i > 0 && <div style={{ width: 1, height: 60, backgroundColor: '#7C7C7C', flexShrink: 0 }} />}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0 }}>
+                {i > 0 && !isMobile && <div style={{ width: 1, height: 60, backgroundColor: '#7C7C7C', flexShrink: 0 }} />}
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, width: isMobile ? '100%' : undefined }}>
                   <span style={{ fontFamily: serif, fontWeight: 600, fontSize: isMobile ? 28 : 32, lineHeight: '36px', color: red }}>{stat.value}</span>
                   <span style={{ fontFamily: sans, fontWeight: 500, fontSize: isMobile ? 13 : 16, lineHeight: '24px', color: '#E1E0E0' }}>{stat.label}</span>
                 </div>
@@ -313,13 +318,13 @@ export function Card(props: CardProps) {
               <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>{props.primaryLabel ?? 'View All Case Study'}</span>
               <img alt="" src={imgArrowForward} style={{ width: 24, height: 24, display: 'block' }} />
             </button>
-            <button onClick={props.onSecondary} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: 140 }}>
+            <button onClick={props.onSecondary} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box' }}>
               <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>{props.secondaryLabel ?? 'View All'}</span>
             </button>
           </div>
         </div>
 
-        {!isMobile && (
+        {!isMobile && !(isTablet && props.hideImageOnTablet) && (
           <div style={{ height: 400, position: 'relative', flexShrink: 0, width: 400, overflow: 'hidden' }}>
             <img alt="" src={resolveImageSrc(props.image) ?? imgPhoto2Dark} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
@@ -330,6 +335,8 @@ export function Card(props: CardProps) {
 
   // ── Dark / Insights ──────────────────────────────────────────────────────
   if (props.mode === 'dark' && props.type === 'insights') {
+    const excerptLines = props.excerptLines ?? 3;
+
     return (
       <div
         className={props.className}
@@ -340,7 +347,12 @@ export function Card(props: CardProps) {
           flexDirection: 'column',
           alignItems: 'flex-start',
           backgroundColor: '#1E1E1E',
+          borderWidth: '0px 1px 1px 1px',
+          borderStyle: 'solid',
+          borderColor: '#5C5C5C',
           width: '100%',
+          minWidth: 0,
+          overflow: 'hidden',
           boxSizing: 'border-box',
           cursor: 'pointer',
           transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
@@ -355,21 +367,36 @@ export function Card(props: CardProps) {
           {!props.image && <img alt="" src={imgHeroPhoto} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />}
         </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24, padding: 24, width: '100%', boxSizing: 'border-box', flex: 1 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', flex: 1 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12, padding: 24, width: '100%', minWidth: 0, boxSizing: 'border-box', flex: 1, minHeight: 0 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', minWidth: 0, flex: 1, minHeight: 0 }}>
             <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 14, lineHeight: '20px', color: '#ADADAD', margin: 0 }}>
               {props.tags ?? 'FINTECH • PLATFORM MODERNIZATION'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#FFFFFF', margin: 0 }}>
+            <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#FFFFFF', margin: 0, overflowWrap: 'anywhere' }}>
               {props.title ?? 'Architecting a High-Frequency Trading Engine for Global Markets'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#E1E0E0', margin: 0 }}>
+            <p
+              style={{
+                fontFamily: sans,
+                fontWeight: 500,
+                fontSize: 16,
+                lineHeight: '26px',
+                color: '#E1E0E0',
+                margin: 0,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                display: '-webkit-box',
+                WebkitBoxOrient: 'vertical',
+                WebkitLineClamp: excerptLines,
+                overflowWrap: 'anywhere',
+              }}
+            >
               {props.excerpt ?? 'We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40%…'}
             </p>
           </div>
 
-          <button onClick={props.onCta} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0 }}>
-            <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red, whiteSpace: 'nowrap' }}>
+          <button onClick={props.onCta} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 56, maxWidth: '100%', width: 'fit-content', padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0 }}>
+            <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>
               {props.ctaLabel ?? 'See How We Work'}
             </span>
           </button>
@@ -640,7 +667,7 @@ export function Card(props: CardProps) {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, padding: 24, width: '100%', boxSizing: 'border-box', flex: 1 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 12, flex: 1 }}>
-            <h4 style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#383838', margin: 0 }}>
+            <h4 style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: isHovered ? red : '#383838', margin: 0, transition: 'color 0.2s ease' }}>
               {props.title ?? 'AI Led Transformation'}
             </h4>
             <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '24px', color: '#5C5C5C', margin: 0 }}>
@@ -703,6 +730,8 @@ export function Card(props: CardProps) {
 
   // ── Light / Featured ─────────────────────────────────────────────────────
   if (props.mode === 'light' && props.type === 'featured') {
+    const shouldStack = isMobile || (isTablet && props.stackOnTablet);
+
     return (
       <div
         className={props.className}
@@ -710,9 +739,9 @@ export function Card(props: CardProps) {
         style={{
           backgroundColor: '#F5F5F5',
           display: 'flex',
-          flexDirection: isMobile ? 'column' : 'row',
-          gap: isMobile ? 32 : 61,
-          alignItems: isMobile ? 'flex-start' : 'center',
+          flexDirection: shouldStack ? 'column' : 'row',
+          gap: shouldStack ? 32 : 61,
+          alignItems: shouldStack ? 'flex-start' : 'center',
           overflow: 'hidden',
           padding: isMobile ? '32px 24px' : '52px 48px',
           width: '100%',
@@ -727,8 +756,9 @@ export function Card(props: CardProps) {
             flexDirection: 'column',
             gap: 24,
             alignItems: 'flex-start',
-            flex: '1 0 0',
+            flex: shouldStack ? 'none' : '1 0 0',
             minWidth: 0,
+            width: shouldStack ? '100%' : undefined,
           }}
         >
           {/* Red badge */}
@@ -932,8 +962,8 @@ export function Card(props: CardProps) {
         {!isMobile && (
           <div
             style={{
-              height: 381,
-              width: 540,
+              height: isTablet && props.stackOnTablet ? 320 : 381,
+              width: isTablet && props.stackOnTablet ? '100%' : 540,
               flexShrink: 0,
               position: 'relative',
               overflow: 'hidden',
@@ -943,7 +973,7 @@ export function Card(props: CardProps) {
               alt=""
               src={resolveImageSrc(props.image) ?? imgPhoto2Light}
               fill
-              sizes="540px"
+              sizes={isTablet && props.stackOnTablet ? '100vw' : '540px'}
               style={{
                 objectFit: 'cover',
                 objectPosition: 'bottom',
