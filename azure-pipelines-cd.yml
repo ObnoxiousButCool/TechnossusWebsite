@@ -88,13 +88,28 @@ stages:
               echo "Smoke test passed."
             displayName: 'Smoke test — next start (HTTP 200 check)'
 
-          # Publish the full workspace (source + .next) so that
-          # AzureStaticWebApp@0 can reference both the app root and
-          # the pre-built output in downstream stages.
-          - task: PublishPipelineArtifact@1
-            displayName: 'Publish build artifact'
+          # Stage source + build outputs (excluding node_modules) into a
+          # single folder, then zip for a compact, portable artifact.
+          - script: |
+              STAGE_DIR="$(Build.ArtifactStagingDirectory)/build-output"
+              mkdir -p "$STAGE_DIR"
+              rsync -a --exclude=node_modules --exclude=.git \
+                "$(Build.SourcesDirectory)/" "$STAGE_DIR/"
+            displayName: 'Stage build outputs (exclude node_modules)'
+
+          - task: ArchiveFiles@2
+            displayName: 'Zip build outputs'
             inputs:
-              targetPath: '$(Build.SourcesDirectory)'
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/build-output'
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: '$(Build.ArtifactStagingDirectory)/nextjs-app.zip'
+              replaceExistingArchive: true
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish build artifact (zip)'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/nextjs-app.zip'
               artifact: 'nextjs-app'
               publishLocation: pipeline
 
@@ -119,10 +134,17 @@ stages:
                 # SWA Docker container (which mounts that dir at /working_dir/) can
                 # find the app at app_location: '/'.
                 - task: DownloadPipelineArtifact@2
-                  displayName: 'Download build artifact'
+                  displayName: 'Download build artifact (zip)'
                   inputs:
                     artifact: nextjs-app
-                    targetPath: '$(Build.SourcesDirectory)'
+                    targetPath: '$(Pipeline.Workspace)/drop'
+
+                - task: ExtractFiles@1
+                  displayName: 'Extract build artifact'
+                  inputs:
+                    archiveFilePatterns: '$(Pipeline.Workspace)/drop/nextjs-app.zip'
+                    destinationFolder: '$(Build.SourcesDirectory)'
+                    cleanDestinationFolder: false
 
                 - script: |
                     if [ ! -d "$(Build.SourcesDirectory)/.next" ]; then
@@ -165,10 +187,17 @@ stages:
             deploy:
               steps:
                 - task: DownloadPipelineArtifact@2
-                  displayName: 'Download build artifact'
+                  displayName: 'Download build artifact (zip)'
                   inputs:
                     artifact: nextjs-app
-                    targetPath: '$(Build.SourcesDirectory)'
+                    targetPath: '$(Pipeline.Workspace)/drop'
+
+                - task: ExtractFiles@1
+                  displayName: 'Extract build artifact'
+                  inputs:
+                    archiveFilePatterns: '$(Pipeline.Workspace)/drop/nextjs-app.zip'
+                    destinationFolder: '$(Build.SourcesDirectory)'
+                    cleanDestinationFolder: false
 
                 - script: |
                     if [ ! -d "$(Build.SourcesDirectory)/.next" ]; then
