@@ -171,4 +171,5 @@ stages:
                     app_location: 'site'
                     output_location: ''
                     skip_app_build: true
+                    deployment_environment: production
                     production_branch: feat/cicd
