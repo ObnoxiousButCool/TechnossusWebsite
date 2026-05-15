@@ -64,8 +64,6 @@ stages:
 
           - script: npm run build
             displayName: 'Build Next.js application'
-            env:
-              NODE_ENV: production
 
           # ── Smoke test ───────────────────────────────────────────────
           # Verify the production build boots and responds before deploying.
@@ -89,8 +87,6 @@ stages:
               fi
               echo "Smoke test passed."
             displayName: 'Smoke test — next start (HTTP 200 check)'
-            env:
-              NODE_ENV: production
 
           # Publish the full workspace (source + .next) so that
           # AzureStaticWebApp@0 can reference both the app root and
