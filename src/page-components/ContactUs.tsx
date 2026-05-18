@@ -292,9 +292,9 @@ export default function ContactUs() {
       <CTABanner
         size="large"
         label="LET'S WORK ON IT TOGETHER"
-        heading="Ready to accelerate your digital & AI journey?"
+        heading="Ready to accelerate your digital & AI journey ?"
         body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-        primaryCta="Schedule a Strategy Session →"
+        primaryCta="Schedule a Strategy Session"
         secondaryCta="Contact Us"
       />
       <div style={{ height: isMobile ? 48 : 80 }} />

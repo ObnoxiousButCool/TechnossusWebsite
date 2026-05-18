@@ -442,7 +442,7 @@ function ItemRow({
             fontWeight: 600,
             fontSize: 20,
             lineHeight: "28px",
-            color: "#383838",
+            color: isActive ? red : "#383838",
             whiteSpace: "normal",
             wordBreak: "break-word",
           }}
