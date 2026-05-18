@@ -387,7 +387,7 @@ export default function CloudModernization() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Cloud & Product Modernization", active: true },
             ]}
           />
@@ -407,22 +407,9 @@ export default function CloudModernization() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                {"CLOUD CONSULTING AND SUPPORT"}
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   The cloud promised to simplify infrastructure and contain
@@ -452,7 +439,14 @@ export default function CloudModernization() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the Bill"
@@ -975,7 +969,7 @@ export default function CloudModernization() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -990,7 +984,14 @@ export default function CloudModernization() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1010,7 +1011,7 @@ export default function CloudModernization() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}

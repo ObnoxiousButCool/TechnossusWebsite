@@ -112,7 +112,7 @@ const accordionItems: AccordionItem[] = [
   },
   {
     title: "Agentic Automation",
-    subtitle: "Work that coordinates itself,until it needs a human decision.",
+    subtitle: "Work that coordinates itself, until it needs a human decision.",
     content: {
       type: "detail",
       serviceLabel: "AGENTIC AUTOMATION",
@@ -355,7 +355,7 @@ export default function AIBusiness() {
   const inner = {
     maxWidth: 1440,
     margin: "0 auto",
-    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "80px 80px",
+    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "60px 80px",
   };
 
   const d1 = (color?: string): React.CSSProperties => ({
@@ -413,7 +413,7 @@ export default function AIBusiness() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "AI-Led Business Transformation", active: true },
             ]}
           />
@@ -433,22 +433,9 @@ export default function AIBusiness() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                AI-LED BUSINESS TRANSFORMATION
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   The AI strategy is approved, and the teams are moving. The
@@ -475,10 +462,17 @@ export default function AIBusiness() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
-                    label="Bring us into the conversation"
+                    label="Show us the problem"
                     onClick={() => setFormOpen(true)}
                   />
                   <Button
@@ -566,6 +560,7 @@ export default function AIBusiness() {
           </div>
         </div>
       </section>
+      <div style={{ height: isMobile ? 40 : 60 }} />
 
       {/* ── THE SHIFT ── */}
       <div
@@ -625,9 +620,9 @@ export default function AIBusiness() {
                   }}
                 >
                   {[
-                    "Three years ago, deploying AI was a specialist act. It required a data science team, procurement review, architecture review, an executive sponsor, and a budget line. Governance was implicit in the deployment process. Nothing reached production without a lot of eyes on it.",
-                    "That infrastructure has dissolved. AI capability now arrives through every SaaS tool and every agentic workflow. Any team that can write a prompt can deploy it. The executive didn't lose visibility because decisions went wrong and it's gone because the process that used to produce visibility isn't there anymore.",
-                    "Governance that used to be implicit now has to be explicit. It has to be approved, tracked, and visible at the altitude the board operates at. That work doesn't self-organize around momentum. It's what we build with your leadership team.",
+                    "Three years ago, deploying AI was a specialist act. It required a data science team, procurement review, architecture review, an executive sponsor, and a budget line. That infrastructure has dissolved. AI capability now arrives through every SaaS tool and every agentic workflow. Any team that can write a prompt can deploy it. ",
+                    "The executive didn't lose visibility because decisions went wrong it's gone because the process that used to produce visibility isn't there anymore. ",
+                    "Governance that used to be implicit, now, has to be explicit. It has to be approved, tracked, and visible at the altitude the board operates at. It's what we build with your leadership team.",
                   ].map((p, i) => (
                     <p
                       key={i}
@@ -658,19 +653,19 @@ export default function AIBusiness() {
                 {[
                   {
                     num: "26%",
-                    desc: "of AI initiatives produce measurable business value at scale. The rest stall in pilots or deploy without a path to outcome.",
+                    desc: " of enterprise AI initiatives produce measurable business value at scale. The rest stall in pilots or deploy without a path to outcome.",
                   },
                   {
                     num: "~70%",
                     desc: "of large organizations cannot produce a single inventory of AI in production. Shadow deployment is now the default state.",
                   },
                   {
-                    num: "5 of 5",
-                    desc: "delivery lines configured to every engagement Product, Data, Cloud, Quality, Experience Design.",
+                    num: "5 out of 5",
+                    desc: "delivery lines configured to every engagement Product Engineering, Data Intelligence, Cloud, Quality, Experience Design.",
                   },
                   {
                     num: "Week 1",
-                    desc: "Your leadership team sees what's being built, how governance is structured, and what they'll own at handoff.",
+                    desc: "your leadership team sees what's being built, how governance is structured, and what they'll own at handoff",
                   },
                 ].map((s) => (
                   <div
@@ -1018,7 +1013,7 @@ export default function AIBusiness() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -1038,7 +1033,7 @@ export default function AIBusiness() {
                     height: 2,
                     background: red,
                     width: "100%",
-                    maxWidth: 550,
+                    marginBottom: 8,
                   }}
                 />
                 <p
@@ -1069,11 +1064,11 @@ export default function AIBusiness() {
       >
         <CTABanner
           size="large"
-          label="LET'S WORK ON IT TOGETHER"
-          heading="Ready to accelerate your digital & AI journey?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session →"
-          secondaryCta="Contact Us"
+          label="START HERE"
+          heading="Bring us your toughest transformation problem."
+          body="Two days with a Technossus partner and a senior team. At no cost. Pressure-test the problem on the table the governance gap, the adoption curve, the investment that isn't landing, the strategy that needs a second read. Walk out with a clear view on whether a larger engagement would help, and what the shape of it would be."
+          primaryCta="Bring us your problem"
+          secondaryCta="Explore Solutions"
           secondaryHref="/contact"
           style={{ width: "100%", maxWidth: "100%", margin: 0 }}
         />

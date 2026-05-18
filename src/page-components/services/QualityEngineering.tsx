@@ -103,7 +103,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "CONTINUOUS QUALITY & QAOPS ENGINEERING",
-      heading: "Quality that lives in the pipeline — from design to release.",
+      heading: "Quality that lives in the pipeline, from design to release.",
       body: [
         "Functional, non-functional, API, and regression testing shouldn't wait for the build to finish. Embedding quality into CI/CD pipelines means risk surfaces early, where it's cheapest to fix. We build Quality as Code: automated test suites integrated into the pipeline, risk-based coverage, and real-time observability at every stage.",
         "Teams with QAOps-integrated pipelines report up to 40% fewer production incidents and measurable improvements in release frequency and defect escape rates. — World Quality Report",
@@ -118,7 +118,7 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "PERFORMANCE, RESILIENCE & SCALABILITY",
       heading: "Know how your system behaves before your users find out.",
       body: [
-        "Staging environments don't tell the whole truth. Performance under real load, resilience when dependencies fail, and behavior at scale are questions staging can't fully answer. We validate system performance against real-world usage patterns — load and stress testing, chaos engineering for cloud-native environments, scalability benchmarking as traffic and data volumes grow.",
+        "Staging environments don't tell the whole truth. Performance under real load, resilience when dependencies fail, and behavior at scale are questions staging can't fully answer. We validate system performance against real-world usage patterns: load and stress testing, chaos engineering for cloud-native environments, scalability benchmarking as traffic and data volumes grow.",
         "Organizations that invest in performance and resilience engineering report 50–70% reduction in unplanned downtime and significantly lower cloud cost overruns at scale. — Gartner",
       ],
     },
@@ -131,7 +131,7 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "GOVERNANCE, COMPLIANCE & TRUST ASSURANCE",
       heading: "The audit doesn't start when the auditor arrives.",
       body: [
-        "In regulated industries — healthcare, fintech, pharma, government — compliance isn't a final checkpoint. HIPAA, PHI, PCI-DSS, FDA, GDPR, SOC 2, WCAG accessibility, and the EU AI Act each carry validation standards that have to be mapped into the test strategy from the start. We build compliance-as-code: Validation Master Plans, security and accessibility testing embedded in delivery, and documentation that holds up under scrutiny.",
+        "In regulated industries like healthcare, fintech, pharma, government, compliance isn't a final checkpoint. HIPAA, PHI, PCI-DSS, FDA, GDPR, SOC 2, WCAG accessibility, and the EU AI Act each carry validation standards that have to be mapped into the test strategy from the start. We build compliance-as-code: Validation Master Plans, security and accessibility testing embedded in delivery, and documentation that holds up under scrutiny.",
         "Compliance-related defects identified post-release cost 4–5x more to remediate than those caught during design and requirements validation. — NIST",
       ],
     },
@@ -144,7 +144,7 @@ const accordionItems: AccordionItem[] = [
       type: "detail",
       serviceLabel: "AI-FIRST & RESPONSIBLE QUALITY ENGINEERING",
       heading:
-        "Your AI ships confident. Not because you hoped it was ready — because you tested it that way.",
+        "Your AI ships confident. Not because you hoped it was ready but because you tested it that way.",
       body: [
         "AI systems don't fail the way conventional software fails. Model outputs drift. Behavior shifts under edge cases and adversarial inputs no predefined test scenario anticipated. Bias surfaces in production. We validate model outputs, detect drift early, test for bias and responsible AI compliance, and build agentic test automation that uses AI to generate cases, self-heal scripts, and adapt coverage as systems evolve.",
         "Gartner predicts 75%+ of enterprises will incorporate GenAI-driven testing by 2026. Organizations with structured AI validation practices significantly outperform peers on production reliability.",
@@ -186,7 +186,7 @@ const howCards = [
   },
   {
     title: "Capability Transfers.",
-    body: "Frameworks, tooling, and methodology are documented and handed over as working knowledge — not as artifacts nobody can explain.",
+    body: "Frameworks, tooling, and methodology are documented and handed over as working knowledge and not as artifacts nobody can explain.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -281,39 +281,39 @@ const proofCards = [
     tags: "FINANCIAL SERVICES • QE AUTOMATION",
     title: "2x Faster Dashboard Validation",
     excerpt:
-      "Automated validation across 20+ critical dashboards replaced manual checks at a global investment bank, improving data accuracy and enabling faster, more reliable decision-making.",
+      "Automated validation across 20+ critical dashboards replaced manual checks for a global investment bank, improving data accuracy and enabling faster, more reliable decision-making.",
   },
   {
     tags: "FINANCIAL SERVICES • TEST AUTOMATION",
     title: "50% Faster Testing Cycles",
     excerpt:
-      "Automated 400+ Salesforce test scenarios to reduce testing effort, accelerate releases, and improve system reliability across critical workflows at a global investment bank.",
+      "Automated 400+ Salesforce test scenarios to reduce testing effort, accelerate releases, and improve system reliability across critical workflows for a global investment bank.",
   },
   {
     tags: "MANUFACTURING • QUALITY ENGINEERING",
     title: "From Manual Testing to Scalable Automation",
     excerpt:
-      "Introduced automated testing at Glidewell Labs without impacting active projects, reducing manual effort and enabling faster, more reliable releases.",
+      "Introduced automated testing without impacting active projects, reducing manual effort and enabling faster, more reliable releases.",
   },
 ];
 
 const painCards = [
   {
     heading: "We keep finding issues too late.",
-    body: "Testing happens at the end. The build is already done, the release is already scheduled, and the defects showing up now should have been caught three sprints ago.",
+    body: "Testing happens at the end. The build is already done, the release is already scheduled, and the defects showing up now should have been caught three sprints ago. Every cycle ends the same way scrambling, slipping, or shipping something you're not fully confident in.",
   },
   {
     heading: "Automation suite exists. It just doesn't help.",
-    body: "Coverage numbers look reasonable on paper. But the suite is brittle, maintenance is constant, and half the team isn't sure what the tests are actually validating anymore.",
+    body: "The test infrastructure is there. Coverage numbers look reasonable on paper. But the suite is brittle, maintenance is constant, and half the team isn't sure what the tests are actually validating anymore. Automation that was supposed to create confidence has become its own source of ris.",
   },
   {
     heading: "We found out about the compliance gap at the wrong moment.",
-    body: "The audit window opened or the submission deadline arrived, and the validation documentation wasn't where it needed to be.",
+    body: "The audit window opened or the submission deadline arrived, and the validation documentation wasn't where it needed to be. Requirements that should have been mapped at the start got picked up midway through, or not at all. The release held. The confidence didn't.",
   },
   {
     heading:
       "We tested it thoroughly. So why doesn't it behave the way it did?",
-    body: "The model passed every evaluation. Staging looked good. But in production, outputs drift, edge cases surface, and guardrails show gaps under real user behavior.",
+    body: "The model passed every evaluation. Staging looked good. But in production, outputs drift, edge cases surface, and guardrails show gaps under real user behavior. Something between validation and production isn't adding up and it's not always obvious where to look.",
   },
 ];
 
@@ -388,7 +388,7 @@ export default function QualityEngineering() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Quality Engineering & Automation", active: true },
             ]}
           />
@@ -396,7 +396,7 @@ export default function QualityEngineering() {
             style={{
               display: "flex",
               flexDirection: stackHero ? "column" : "row",
-              alignItems: stackHero ? "flex-start" : "center",
+              alignItems: stackHero ? "flex-start" : "flex-start",
               gap: isMobile ? 32 : 60,
               marginTop: 40,
             }}
@@ -408,22 +408,9 @@ export default function QualityEngineering() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                {"QUALITY ENGINEERING AND AUTOMATION"}
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   You know what's broken.{" "}
@@ -450,7 +437,14 @@ export default function QualityEngineering() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the problem"
@@ -600,7 +594,7 @@ export default function QualityEngineering() {
                 >
                   {[
                     "Testing has always been the part of the delivery cycle that absorbs everyone else's delays and still gets blamed when something ships broken. Engineers are moving faster than ever, and the gap between release velocity and quality confidence is widening, not closing.",
-                    "AI is changing the economics of that gap. Not by replacing QA engineers, but by giving them the kind of leverage that actually matches the pace they're being asked to work at. We work alongside your team to build that leverage — through automation that transfers, tooling your team can own, and a quality practice that compounds instead of decaying.",
+                    "AI is changing the economics of that gap. Not by replacing QA engineers, but by giving them the kind of leverage that actually matches the pace they're being asked to work at. We work alongside your team to build that leverage through automation that transfers, tooling your team can own, and a quality practice that compounds instead of decaying.",
                   ].map((p, i) => (
                     <p
                       key={i}
@@ -641,13 +635,13 @@ export default function QualityEngineering() {
                   },
                   {
                     num: "100s",
-                    desc: "of automation suites built and maintained across client teams — none handed over as shelf-ware.",
-                    src: "— Technossus Engagements",
+                    desc: "of automation suites built and maintained across client teams, none handed over as shelf-ware.",
+                    src: "— Technossus delivery record",
                   },
                   {
-                    num: "Every engagement",
-                    desc: "closes with your team owning the practice, not dependent on us to run it.",
-                    src: "— Technossus Internal",
+                    num: "2-3x",
+                    desc: " faster software releases with fewer production defects through matured test automation practices.",
+                    src: "— Technossus commitment",
                   },
                 ].map((s) => (
                   <div
@@ -733,7 +727,7 @@ export default function QualityEngineering() {
               >
                 {[
                   "Every engagement is designed around transfer, not dependency. Quality strategies, automation frameworks, and validation practices get built collaboratively, with the people who will own them involved from the first conversation. When delivery closes, the capability stays.",
-                  "Over 90% of Technossus clients continue working with us after the first engagement. Many have for over a decade. That's not a retention metric — it's what happens when a practice gets built right the first time.",
+                  "Over 90% of Technossus clients continue working with us after the first engagement. Many have for over a decade. That's not a retention metric, it's what happens when a practice gets built right the first time.",
                 ].map((p, i) => (
                   <p
                     key={i}
@@ -945,7 +939,7 @@ export default function QualityEngineering() {
       </div>
       <section style={{ background: "#fff" }}>
         <div style={inner}>
-          <Tag label="SOUND FAMILIAR" />
+          <Tag label="SOUND FAMILIAR ?" />
           <h2 style={{ ...d3("#1E1E1E"), marginTop: 16 }}>
             If any of these sound like your last project retrospective, we{" "}
             <span style={{ color: red }}>should talk.</span>
@@ -977,7 +971,7 @@ export default function QualityEngineering() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -992,7 +986,14 @@ export default function QualityEngineering() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1012,18 +1013,18 @@ export default function QualityEngineering() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}
       >
         <CTABanner
           size="large"
-          label="LET'S WORK ON IT TOGETHER"
-          heading="Ready to accelerate your digital & AI journey?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session →"
-          secondaryCta="Contact Us"
+          label="START HERE"
+          heading="Bring us your toughest quality problem."
+          body="We'll spend two days with your team, at no cost, digging into the quality challenge, evaluating your current practice, and coming back with a concrete path forward. Two days. No proposal theater. A real answer to a real problem."
+          primaryCta="Bring us your problem"
+          secondaryCta="Explore Solutions"
           secondaryHref="/contact"
           style={{ width: "100%", margin: 0 }}
         />
