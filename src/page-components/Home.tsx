@@ -83,7 +83,7 @@ const CornerBR = () => (
 export default function Home() {
   const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
-  const sectionGap = isMobile ? 48 : isTablet ? 60 : 80;
+  const sectionGap = isMobile ? 48 : isTablet ? 60 : 60;
 
   const inner: React.CSSProperties = {
     maxWidth: 1440,
@@ -153,7 +153,7 @@ export default function Home() {
     {
       heading: 'Built with precision, delivered at',
       accent: ' speed and scale',
-      subheading: 'From strategy to execution, we build, scale, and get it right the first time — delivering at speed to drive measurable outcomes',
+      subheading: 'From strategy to execution, we build, scale, and get it right the first time, delivering at speed to drive measurable outcomes',
       cta: 'Explore Solutions',
       href: '/services/product-engineering',
       image: imgHeroBg,
@@ -724,7 +724,7 @@ export default function Home() {
             <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 16, marginTop: 36 }}>
               {[
                 { title: 'AI Led Transformation', description: 'Revolutionizing enterprise workflows through custom LLM integration and proprietary cognitive automation engines designed for scale.', image: imgSvcAI },
-                { title: 'Cloud & Product Modernization', description: 'Lift, refactor, and run smarter — migrating monoliths to cloud-native architectures without sacrificing reliability.', image: imgSvcCloud },
+                { title: 'Cloud & Product Modernization', description: 'Lift, refactor, and run smarter, migrating monoliths to cloud-native architectures without sacrificing reliability.', image: imgSvcCloud },
                 { title: 'Data Intelligence & Analytics', description: 'Closing the gap between data and decision with conversational analytics, predictive intelligence, governance, and unstructured data.', image: imgSvcData },
                 { title: 'Digital Experience Design', description: 'Crafting human-centric interfaces for complex technical systems, balancing utility with an uncompromising editorial aesthetic.', image: imgSvcDigital },
                 { title: 'Product Engineering & Sustained Operations', description: 'From first prototype to scaled platform, we support discovery, integration, modernization, and continuous delivery with your team.', image: imgSvcProduct },
@@ -863,8 +863,8 @@ DENIALS 11% → 9% ON $4B REVENUE"
               <FadeUp delay={60}>
                 <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 24 }}>
                   {[
-                    { icon: imgIconOutcome, title: 'Embedded Delivery', description: "We work as an extension of your team , your governance, your cadence, your decisions. Engineers are embedded in your delivery, not parachuted in to disappear." },
-                    { icon: imgIconScale, title: 'Built to Hand Off', description: "When the engagement ends, your team owns the architecture. Capability transfers as we build — which is how we've maintained 90%+ client retention across 15+ years." },
+                    { icon: imgIconOutcome, title: 'Embedded Delivery', description: "We work as an extension of your team, your governance, your cadence, your decisions. Engineers are embedded in your delivery, not parachuted in to disappear." },
+                    { icon: imgIconScale, title: 'Built to Hand Off', description: "When the engagement ends, your team owns the architecture. Capability transfers as we build, which is how we've maintained 90%+ client retention across 15+ years." },
                     { icon: imgIconScale, title: 'Weeks, Not Quarters', description: 'AI-accelerated engineering compresses idea to evidence into weeks. Speed comes from eliminating waste, not from skipping what matters, your quality bar stays intact.' },
                     { icon: imgIconEnhance, title: 'Consulting Meets Engineering', description: 'We own the intersection of consultative thinking and expert engineering, strategy you can act on, and systems your team can defend in front of a board.' },
                     { icon: imgIconScale, title: 'Outcomes That Land', description: "Investment accountability is part of delivery. What you approved is what gets built, and every decision traces back to the outcome it was meant to shape." },
@@ -913,7 +913,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
           <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 24 }}>
             <Testimonial
               color="white"
-              quote={`"Flawless rollout of New Relic with no downtime and no change window allows CommonSpirit Health deep understanding of consumer experience. Net savings on overall costs by delivering projects with half of the requested staff — 'Ridiculously Qualified Team.'"`}
+              quote={`"Flawless rollout of New Relic with no downtime and no change window allows CommonSpirit Health deep understanding of consumer experience. Net savings on overall costs by delivering projects with half of the requested staff, 'Ridiculously Qualified Team.'"`}
               authorName="Jeffrey Harker"
               authorTitle="System Manager Cloud Engineering"
               authorImage={imgAuthorJeffrey}

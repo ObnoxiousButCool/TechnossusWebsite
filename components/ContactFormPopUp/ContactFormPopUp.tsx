@@ -4,11 +4,41 @@ import React, { useState } from 'react';
 import { Tag }            from '../Tag';
 import { TextInputField } from '../TextInputField';
 import { Checkbox }       from '../Checkbox';
+import { useBreakpoint } from '../../ts/breakpoints';
 
 // Design tokens
 const sans  = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red   = '#ED2939';
+
+const areaOfInterestOptions = [
+  { value: 'AI-Led Business Transformation', label: 'AI-Led Business Transformation' },
+  { value: 'Cloud & Product Modernization', label: 'Cloud & Product Modernization' },
+  { value: 'Data Intelligence & Analytics', label: 'Data Intelligence & Analytics' },
+  { value: 'Digital Experience Design', label: 'Digital Experience Design' },
+  { value: 'Product Engineering', label: 'Product Engineering' },
+  { value: 'Quality Engineering & Verification', label: 'Quality Engineering & Verification' },
+  { value: 'AI Studio', label: 'AI Studio' },
+  { value: 'Healthcare', label: 'Healthcare' },
+  { value: 'Financial Services', label: 'Financial Services' },
+  { value: 'HiTech / SaaS', label: 'HiTech / SaaS' },
+  { value: 'Case Studies', label: 'Case Studies' },
+  { value: 'Careers', label: 'Careers' },
+  { value: 'About Technossus', label: 'About Technossus' },
+  { value: 'Financing Options', label: 'Financing Options' },
+  { value: 'General Inquiry', label: 'General Inquiry' },
+];
+
+function resolveAreaOfInterest(topic: string) {
+  if (!topic.trim()) return '';
+  if (topic === 'AI-LED BUSINESS TRANSFORMATION') return 'AI-Led Business Transformation';
+
+  const matchingOption = areaOfInterestOptions.find(
+    (option) => option.value.toLowerCase() === topic.toLowerCase()
+  );
+
+  return matchingOption?.value ?? topic;
+}
 
 export interface ContactFormPopUpProps {
   /** Pre-fills the topic tag and Area of Interest field */
@@ -35,11 +65,17 @@ export function ContactFormPopUp({
   className,
   style,
 }: ContactFormPopUpProps) {
+  const { isMobile } = useBreakpoint();
+  const topicLabel = topic.toUpperCase();
+  const initialAreaOfInterest = resolveAreaOfInterest(topic);
+  const dropdownOptions = areaOfInterestOptions.some((option) => option.value === initialAreaOfInterest) || !initialAreaOfInterest
+    ? areaOfInterestOptions
+    : [{ value: initialAreaOfInterest, label: initialAreaOfInterest }, ...areaOfInterestOptions];
   const [form, setForm] = useState<ContactFormData>({
     name: '',
     email: '',
     phone: '',
-    areaOfInterest: topic !== 'AI-LED BUSINESS TRANSFORMATION' ? topic : 'AI-Led Business Transformation',
+    areaOfInterest: initialAreaOfInterest,
     message: '',
     consent: false,
   });
@@ -82,7 +118,7 @@ export function ContactFormPopUp({
           {/* Tag row */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 16, width: '100%' }}>
             <div style={{ flex: 1 }}>
-              <Tag label={topic} variant="dark" />
+              <Tag label={topicLabel} variant="dark" />
             </div>
             {/* Close button */}
             <button
@@ -128,7 +164,7 @@ export function ContactFormPopUp({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24, width: '100%' }}>
 
           {/* Row 1: Name + Email */}
-          <div style={{ display: 'flex', gap: 24, width: '100%' }}>
+          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 16 : 24, width: '100%' }}>
             <TextInputField
               label="Your Name"
               required
@@ -153,7 +189,7 @@ export function ContactFormPopUp({
           </div>
 
           {/* Row 2: Phone + Area of Interest */}
-          <div style={{ display: 'flex', gap: 24, width: '100%' }}>
+          <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 16 : 24, width: '100%' }}>
             <TextInputField
               label="Phone Number"
               type="tel"
@@ -164,9 +200,11 @@ export function ContactFormPopUp({
             />
             <TextInputField
               label="Area of Interest"
+              state="Dropdown"
               placeholder="Area of Interest"
-              value={form.areaOfInterest}
-              onChange={(v) => setForm(f => ({ ...f, areaOfInterest: v }))}
+              selectedValue={form.areaOfInterest}
+              onSelectChange={(v) => setForm(f => ({ ...f, areaOfInterest: v }))}
+              options={dropdownOptions}
               style={{ flex: 1 }}
             />
           </div>
@@ -192,6 +230,8 @@ export function ContactFormPopUp({
                 borderRadius: 2,
                 padding: '18px 16px',
                 width: '100%',
+                height: 'clamp(76px, 14vh, 142px)',
+                minHeight: 76,
                 boxSizing: 'border-box',
                 resize: 'vertical',
                 outline: 'none',

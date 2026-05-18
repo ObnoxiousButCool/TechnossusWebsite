@@ -2,9 +2,7 @@
 
 import React from 'react';
 
-// Asset URLs from Figma (node 2398-3002)
-const imgChecked   = '/assets/a58ccd91e94f87dd303b813745ef82cf9f12ea7c.svg';  // filled red checkbox
-const imgUnchecked = '/assets/80e18f3fa88e038d81acec091916f62b3ff1c41e.svg';  // red outline checkbox
+const red = '#ED2939';
 
 export interface CheckboxProps {
   /** Controlled checked state */
@@ -64,11 +62,34 @@ export function Checkbox({
         ...style,
       }}
     >
-      <img
-        src={isChecked ? imgChecked : imgUnchecked}
-        alt={isChecked ? 'Checked' : 'Unchecked'}
-        style={{ width: 24, height: 24, display: 'block', pointerEvents: 'none' }}
-      />
+      <span
+        aria-hidden
+        style={{
+          width: 24,
+          height: 24,
+          border: `1.5px solid ${red}`,
+          backgroundColor: isChecked ? red : '#fff',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxSizing: 'border-box',
+          transition: 'background-color 0.15s ease',
+          pointerEvents: 'none',
+        }}
+      >
+        {isChecked && (
+          <span
+            style={{
+              width: 6,
+              height: 12,
+              borderRight: '2px solid #fff',
+              borderBottom: '2px solid #fff',
+              transform: 'rotate(45deg) translate(-1px, -1px)',
+              boxSizing: 'border-box',
+            }}
+          />
+        )}
+      </span>
     </button>
   );
 }

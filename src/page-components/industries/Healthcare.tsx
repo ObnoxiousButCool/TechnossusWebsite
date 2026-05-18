@@ -59,7 +59,7 @@ const solutionItems: AccordionItem[] = [
       serviceLabel: 'STREAMING ANALYTICS PLATFORM',
       heading: 'The window for clinical decisions closes fast. Real-time data is what keeps it open.',
       body: [
-        'We stream data from core healthcare systems into a real-time layer that enables live visibility across patient flow, diagnostics, devices, and revenue processes — helping teams act immediately on delays, risks, and operational bottlenecks.',
+        'We stream data from core healthcare systems into a real-time layer that enables live visibility across patient flow, diagnostics, devices, and revenue processes, helping teams act immediately on delays, risks, and operational bottlenecks.',
         'Clinical teams get the signal they need when decisions still matter, not hours after the window has passed.',
       ],
     },
@@ -92,7 +92,7 @@ export default function Healthcare() {
     maxWidth: 1440,
     margin: '0 auto',
     boxSizing: 'border-box',
-    padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 80px',
+    padding: isMobile ? '48px 16px' : isTablet ? '56px 32px' : '56px',
   };
 
   const d1 = (color?: string): React.CSSProperties => ({
@@ -137,7 +137,7 @@ export default function Healthcare() {
         }}>
           <Breadcrumb items={[
             { label: 'Home', href: '/' },
-            { label: 'Industries', href: '/industries' },
+            { label: 'Industries' },
             { label: 'Healthcare & Life Sciences', active: true },
           ]} />
           <div style={{
@@ -214,6 +214,7 @@ export default function Healthcare() {
         <div style={{
           maxWidth: 1440, margin: '0 auto',
           padding: isMobile ? '0 12px' : isTablet ? '0 32px' : '0 80px',
+          // padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0',
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', gap: 16,
         }}>
@@ -245,7 +246,7 @@ export default function Healthcare() {
         maxWidth: 1440,
         margin: '0 auto',
         boxSizing: 'border-box',
-        padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '80px 80px 0',
+        padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0',
       }}>
 
         <Tag label="THE SHIFT" variant="dark" />
@@ -253,17 +254,13 @@ export default function Healthcare() {
         <section style={{ background: dark1, position: 'relative', overflow: 'hidden', marginTop: 16 }}>
           <CornerTL /><CornerBR />
 
-          <div style={{
-            maxWidth: 1440,
-            margin: '0 auto',
-            boxSizing: 'border-box',
-            padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '80px 80px 0',
-          }}>
+          <div style={inner} >
             <div style={{
               display: 'flex',
               flexDirection: isMobile ? 'column' : 'row',
-              gap: isMobile ? 40 : 56,
+              gap: isMobile ? 40 : 36,
               alignItems: 'flex-start',
+              padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '0 0 -20px 0 '
             }}>
 
               <div style={{
@@ -314,7 +311,7 @@ export default function Healthcare() {
             maxWidth: 1440,
             margin: '0 auto',
             boxSizing: 'border-box',
-            padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 80px',
+            padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '0 56px 56px 56px',
           }}>
             <div style={{
               display: 'grid',
@@ -337,21 +334,28 @@ export default function Healthcare() {
         </section>
 
       </div>
-      {/* ── END THE SHIFT ── */}
 
       {/* ── HEALTHCARE OFFERINGS IMAGE ── */}
-      <section style={{ background: '#fff' }}>
-        <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '80px 80px 0' }}>
+      <section style={{
+        background: '#fff',
+        maxWidth: 1440,
+        margin: '0 auto',
+        boxSizing: 'border-box',
+        padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0',
+      }}>
+        <Tag label="WHAT WE BUILD WITH YOU" variant="dark" />
+
+        <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0' }}>
           <img src={imgHealthcareOfferings} alt="Healthcare offerings" style={{ width: '100%', display: 'block' }} />
         </div>
       </section>
 
-      {/* ── PROOF ── */}
+      {/* ── PROOF / CASE STUDIES ── */}
       <div style={{
         maxWidth: 1440,
         margin: '0 auto',
         boxSizing: 'border-box',
-        padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '80px 80px 0',
+        padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0',
       }}>
         <div style={{ marginBottom: isMobile ? 12 : 16 }}>
           <Tag label="PROOF" variant="dark" />
@@ -363,11 +367,13 @@ export default function Healthcare() {
           overflow: 'hidden',
         }}>
           <CornerTL /><CornerBR />
-          <div style={inner}>
+          <div style={inner} >
             <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'flex-end', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', gap: 16, marginTop: 0, marginBottom: 40 }}>
               <div>
                 <h1 style={d1('#fff')}>Featured <span style={{ color: red }}>case studies.</span></h1>
-                <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 10 }}>If any of these describe where your team is right now, we should talk.</p>
+                {/* <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 10 }}
+                >If any of these describe where your team is right now, we should talk.
+                </p> */}
               </div>
               <a href="#" style={{ fontFamily: sans, fontSize: 14, color: red, textDecoration: 'underline', whiteSpace: 'nowrap', flexShrink: 0 }}>View All</a>
             </div>
@@ -383,7 +389,7 @@ export default function Healthcare() {
                     title={card.title}
                     excerpt={card.excerpt}
                     excerptLines={3}
-                    ctaLabel="See How We Work"
+                    ctaLabel="View Case Study"
                     onCta={handleCaseStudiesCta}
                     style={{ height: featuredCardHeight }}
                   />
@@ -395,8 +401,12 @@ export default function Healthcare() {
       </div>
 
       {/* ── SOLUTION ── */}
-      <section style={{ background: '#fff' }}>
-        <div style={inner}>
+      <section style={{
+        maxWidth: 1440,
+        margin: '0 auto',
+        boxSizing: 'border-box', background: '#fff', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0'
+      }}>
+        <div>
           <Tag label="SOLUTION" />
           <h2 style={{ ...d2(), marginTop: 16 }}>
             Turning fragmented systems into intelligent{' '}<br />
@@ -409,12 +419,12 @@ export default function Healthcare() {
       </section>
 
       {/* ── CTA BANNER ── */}
-      <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '80px 80px 0' }}>
+      <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0' }}>
         <CTABanner
           size="large"
           label="LET'S WORK ON IT TOGETHER"
           heading="Ready to accelerate your digital & AI journey ?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering , we're ready to collaborate."
+          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
           primaryCta="Schedule a Strategy Session"
           secondaryCta="Contact Us"
           style={{ width: '100%', maxWidth: '100%', margin: 0 }}
