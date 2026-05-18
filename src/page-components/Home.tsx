@@ -723,7 +723,7 @@ export default function Home() {
           <FadeUp delay={60}>
             <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 16, marginTop: 36 }}>
               {[
-                { title: 'AI Led Transformation', description: 'Revolutionizing enterprise workflows through custom LLM integration and proprietary cognitive automation engines designed for scale.', image: imgSvcAI },
+                { title: 'AI Led Transformation', description: 'Wiring AI strategy into how the business actually runs — agentic automation, decision intelligence, GenAI, and governance.', image: imgSvcAI },
                 { title: 'Cloud Consulting & Support', description: 'Lift, refactor, and run smarter, migrating monoliths to cloud-native architectures without sacrificing reliability.', image: imgSvcCloud },
                 { title: 'Data Intelligence & Analytics', description: 'Closing the gap between data and decision with conversational analytics, predictive intelligence, governance, and unstructured data.', image: imgSvcData },
                 { title: 'Digital Experience Design', description: 'Crafting human-centric interfaces for complex technical systems, balancing utility with an uncompromising editorial aesthetic.', image: imgSvcDigital },
@@ -863,12 +863,12 @@ DENIALS 11% → 9% ON $4B REVENUE"
               <FadeUp delay={60}>
                 <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 24 }}>
                   {[
+                    { icon: imgIconScale, title: 'Coherence at Scale', description: 'Governance, decision intelligence, and architecture stay coherent as you grow — so AI investment, data platforms, and products move in the same direction, not against each other.' },
                     { icon: imgIconOutcome, title: 'Embedded Delivery', description: "We work as an extension of your team, your governance, your cadence, your decisions. Engineers are embedded in your delivery, not parachuted in to disappear." },
                     { icon: imgIconScale, title: 'Built to Hand Off', description: "When the engagement ends, your team owns the architecture. Capability transfers as we build, which is how we've maintained 90%+ client retention across 15+ years." },
                     { icon: imgIconScale, title: 'Weeks, Not Quarters', description: 'AI-accelerated engineering compresses idea to evidence into weeks. Speed comes from eliminating waste, not from skipping what matters, your quality bar stays intact.' },
                     { icon: imgIconEnhance, title: 'Consulting Meets Engineering', description: 'We own the intersection of consultative thinking and expert engineering, strategy you can act on, and systems your team can defend in front of a board.' },
                     { icon: imgIconScale, title: 'Outcomes That Land', description: "Investment accountability is part of delivery. What you approved is what gets built, and every decision traces back to the outcome it was meant to shape." },
-                    { icon: imgIconScale, title: 'Simplify Complexity', description: 'We build architectures designed to manage massive scale and inherent technical complexity while ensuring security and adaptability for evolving needs.' },
                   ].map(card => (
                     <Card
                       key={card.title}
