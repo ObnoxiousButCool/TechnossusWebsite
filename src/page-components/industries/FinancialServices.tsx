@@ -382,7 +382,7 @@ export default function FinancialServices() {
               <a href="#" style={{ fontFamily: sans, fontSize: 14, color: red, textDecoration: 'underline', whiteSpace: 'nowrap', flexShrink: 0 }}>View All</a>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: 20 }}>
-              <style>{`[data-excerpt-normal] p, [data-excerpt-normal] [class*='excerpt'] { font-weight: 400 !important; }`}</style>
+              <style>{`[data-excerpt-normal] p, [data-excerpt-normal] [class*=excerpt] { font-weight: 400 !important; }`}</style>
               {featuredCards.map((card, i) => (
                 <div key={i} data-excerpt-normal>
                   <Card
