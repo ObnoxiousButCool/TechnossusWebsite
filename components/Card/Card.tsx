@@ -624,7 +624,7 @@ export function Card(props: CardProps) {
             <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#383838', margin: 0 }}>
               {props.title ?? 'Architecting a High-Frequency Trading Engine for Global Markets'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#5C5C5C', margin: 0 }}>
+            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#E1E0E0', margin: 0 }}>
               {props.excerpt ?? 'We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40%…'}
             </p>
           </div>

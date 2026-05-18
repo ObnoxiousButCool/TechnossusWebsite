@@ -13,6 +13,8 @@ import type { AccordionItem } from '../../../components/Accordion';
 import { resolveImageSrc } from '../../../ts/imageSrc';
 import Image from 'next/image';
 import imgHero from '../../../assets/Industries/Healthcare.png';
+import mobileImgOfferings from '../../../assets/Industries/offerings-image/Healthcare_Mobile.png';
+import imgHealthcareOfferings from '../../../assets/Industries/offerings-image/Healthcare_offerings.png';
 import imgCollaborators from '../../../assets/Website_images 2/Logo.png';
 
 const imgCardPhoto = '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png';
@@ -21,7 +23,7 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = '#ED2939';
 const dark1 = '#1B1B1B';
-const imgHealthcareOfferings = '/assets/healthcare-offerings.png';
+// `imgHealthcareOfferings` imported above from assets folder
 
 const CornerTL = () => (
   <>
@@ -130,10 +132,10 @@ export default function Healthcare() {
           margin: '0 auto',
           boxSizing: 'border-box',
           padding: isMobile
-            ? '32px 16px 48px'
+            ? '40px 16px 48px'
             : isTablet
               ? '40px 32px 60px'
-              : '60px 80px 80px',
+              : '40px 80px 80px',
         }}>
           <Breadcrumb items={[
             { label: 'Home', href: '/' },
@@ -346,10 +348,22 @@ export default function Healthcare() {
         <Tag label="WHAT WE BUILD WITH YOU" variant="dark" />
 
         <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0' }}>
-          <img src={imgHealthcareOfferings} alt="Healthcare offerings" style={{ width: '100%', display: 'block' }} />
+          {isMobile ? (
+            <img
+              src={resolveImageSrc(mobileImgOfferings)}
+              alt="Healthcare offerings"
+              style={{ width: '100%', display: 'block' }}
+            />
+          ) : (
+            <img
+              src={resolveImageSrc(imgHealthcareOfferings)}
+              alt="Healthcare offerings"
+              style={{ width: '100%', display: 'block' }}
+            />
+          )}
         </div>
       </section>
-      
+
       {/* ── PROOF / CASE STUDIES ── */}
       <div style={{
         maxWidth: 1440,
