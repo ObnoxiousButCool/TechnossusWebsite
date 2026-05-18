@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag }         from '../../components/Tag';
 import { Accordion }   from '../../components/Accordion';
 import { Testimonial } from '../../components/Testimonial';
@@ -30,6 +31,8 @@ const serif = fontFamily.serif;
 const red   = colors.brand.primary;
 const dark  = colors.brand.black;
 const dark1 = colors.background.dark1;
+const resumeEmail = 'dummy@gmail.com';
+const resumeMailtoHref = `mailto:${resumeEmail}`;
 
 const accordionItems: AccordionItem[] = [
   {
@@ -102,6 +105,7 @@ const testimonials: Array<{ quote: string; name: string; title: string; color: '
 ];
 
 export default function Careers() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
 
   const px = {
@@ -151,10 +155,10 @@ export default function Careers() {
             </div>
             <FadeUp delay={120}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>
+              <a href={resumeMailtoHref} style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF', textDecoration: 'none', boxSizing: 'border-box' }}>
                 Send Us Your Resume
                 <img alt="" src={imgArrowForward} style={{ width: 24, height: 24 }} />
-              </button>
+              </a>
               {/* <button style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>
                 See how we work
               </button> */}
@@ -344,6 +348,7 @@ export default function Careers() {
         body="Join our talent community to stay updated on future openings that match your skill set and interests."
         primaryCta="Join Us"
         secondaryCta="Contact Us"
+        onSecondary={() => router.push('/contact')}
         style={{ width: '100%', maxWidth: 'none' }}
       />
         </div>

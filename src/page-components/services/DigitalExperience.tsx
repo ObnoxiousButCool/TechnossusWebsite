@@ -399,7 +399,7 @@ export default function DigitalExperience() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Digital Experience Design", active: true },
             ]}
           />
@@ -419,7 +419,7 @@ export default function DigitalExperience() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
               <p
@@ -463,7 +463,14 @@ export default function DigitalExperience() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the problem"
@@ -981,7 +988,7 @@ export default function DigitalExperience() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -996,7 +1003,14 @@ export default function DigitalExperience() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1016,7 +1030,7 @@ export default function DigitalExperience() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}

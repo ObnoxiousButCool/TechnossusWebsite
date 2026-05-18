@@ -13,7 +13,7 @@ const red   = '#ED2939';
 
 const areaOfInterestOptions = [
   { value: 'AI-Led Business Transformation', label: 'AI-Led Business Transformation' },
-  { value: 'Cloud & Product Modernization', label: 'Cloud & Product Modernization' },
+  { value: 'Cloud Consulting & Support', label: 'Cloud Consulting & Support' },
   { value: 'Data Intelligence & Analytics', label: 'Data Intelligence & Analytics' },
   { value: 'Digital Experience Design', label: 'Digital Experience Design' },
   { value: 'Product Engineering', label: 'Product Engineering' },
@@ -31,6 +31,7 @@ const areaOfInterestOptions = [
 
 function resolveAreaOfInterest(topic: string) {
   if (!topic.trim()) return '';
+  if (topic === 'TECHNOSSUS') return '';
   if (topic === 'AI-LED BUSINESS TRANSFORMATION') return 'AI-Led Business Transformation';
 
   const matchingOption = areaOfInterestOptions.find(
@@ -275,10 +276,11 @@ export function ContactFormPopUp({
           flexShrink: 0,
         }}
       >
-        Let's Talk
+        Submit
       </button>
     </div>
   );
 }
 
 export default ContactFormPopUp;
+
