@@ -1,5 +1,5 @@
 # ============================================================
-# Azure Pipeline — Technossus Website V2 → Static Web Apps
+# Azure CI/ CD Pipeline — Technossus Website V2 → Static Web Apps
 # Next.js 14 static export (out/) → zip → deploy to Production
 #
 # Register this file as a separate pipeline in Azure DevOps.
