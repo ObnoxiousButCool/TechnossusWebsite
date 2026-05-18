@@ -138,8 +138,7 @@ const accordionItems: AccordionItem[] = [
   },
   {
     title: "AI-First & Responsible Quality Engineering",
-    subtitle:
-      "Keep the business logic. Lose the technical debt holding it hostage.",
+    subtitle: "Keep the business logic. Lose the technical debt.",
     content: {
       type: "detail",
       serviceLabel: "AI-FIRST & RESPONSIBLE QUALITY ENGINEERING",
@@ -452,7 +451,7 @@ export default function QualityEngineering() {
                   />
                   <Button
                     variant="secondary"
-                    label="See How We Work"
+                    label="See how we work"
                     href="#how"
                   />
                 </div>
