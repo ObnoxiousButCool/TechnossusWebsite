@@ -109,29 +109,8 @@ stages:
         eq(variables['Build.SourceBranch'], variables['DEPLOY_BRANCH'])
       )
     jobs:
-      - job: ApproveDeploy
-        displayName: 'Manual approval — start deploy'
-        pool: server
-        timeoutInMinutes: 4320
-        steps:
-          - task: ManualValidation@0
-            displayName: 'Approve production deploy'
-            timeoutInMinutes: 1440
-            inputs:
-              notifyUsers: |
-                $(DEPLOY_APPROVERS)
-              allowApproversToApproveTheirOwnRuns: false
-              instructions: |
-                The static site build completed successfully.
- 
-                Review the Build stage and the static-site artifact, then select Resume to deploy to SWA Production (main).
- 
-                Select Reject to cancel this deployment.
-              onTimeout: reject
- 
       - deployment: SWA_Production
         displayName: 'SWA Production slot'
-        dependsOn: ApproveDeploy
         environment: 'WebV2-Production'
         strategy:
           runOnce:
