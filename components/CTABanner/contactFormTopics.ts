@@ -28,7 +28,8 @@ export function getContactFormTopicForRoute(pathname?: string | null) {
   if (!pathname) return undefined;
 
   const normalized = normalizePathname(pathname);
+  console.log("normalized pathname:", normalized);
   return Object.prototype.hasOwnProperty.call(contactFormTopicsByRoute, normalized)
-    ? contactFormTopicsByRoute[normalized]
+    ? contactFormTopicsByRoute[normalized] || "TECHNOSSUS"
     : undefined;
 }
