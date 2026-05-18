@@ -349,7 +349,7 @@ export default function Healthcare() {
           <img src={imgHealthcareOfferings} alt="Healthcare offerings" style={{ width: '100%', display: 'block' }} />
         </div>
       </section>
-
+      
       {/* ── PROOF / CASE STUDIES ── */}
       <div style={{
         maxWidth: 1440,
