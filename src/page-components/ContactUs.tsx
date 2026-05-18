@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag }            from '../../components/Tag';
 import { TextInputField } from '../../components/TextInputField';
 import { CTABanner }      from '../../components/CTABanner';
+import { ContactFormPopUp } from '../../components/ContactFormPopUp';
 import { FadeUp }         from '../../components/Animate/FadeUp';
 import { colors, fontFamily } from '../../ts/tokens';
 import { useBreakpoint }  from '../../ts/breakpoints';
@@ -35,14 +37,31 @@ const locations = [
 ];
 
 export default function ContactUs() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
   const [form, setForm] = useState({ name: '', email: '', phone: '', interest: '', message: '' });
   const [consent, setConsent] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = formOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [formOpen]);
 
   const px = {
     maxWidth: 1440,
     margin: '0 auto',
+    padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 80px',
+    boxSizing: 'border-box' as const,
+  };
+
+  const heroPx = {
+    maxWidth: 1440,
+    margin: '0 auto',
     padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 96px',
+    boxSizing: 'border-box' as const,
   };
 
   const heroFontSize   = isMobile ? 26 : isTablet ? 34 : 48;
@@ -65,7 +84,7 @@ export default function ContactUs() {
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(89.97deg, rgba(1,1,1,0.91) 36.4%, rgba(1,1,1,0) 108.78%)' }} />
-        <div style={{ position: 'relative', ...px, minHeight: isMobile ? 400 : 560, display: 'flex', alignItems: 'center' }}>
+        <div style={{ position: 'relative', ...heroPx, minHeight: isMobile ? 400 : 560, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 711, display: 'flex', flexDirection: 'column', gap: isMobile ? 32 : 60 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <FadeUp>
@@ -82,11 +101,19 @@ export default function ContactUs() {
             </div>
             <FadeUp delay={120}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: '#FFFFFF' }}>
+              <button
+                type="button"
+                onClick={() => setFormOpen(true)}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: '#FFFFFF' }}
+              >
                 Show us the problem
                 <img alt="" src={imgArrowForward} style={{ width: 24, height: 24 }} />
               </button>
-              <button style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: red }}>
+              <button
+                type="button"
+                onClick={() => router.push('/case-studies')}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: red }}
+              >
                 See how we work
               </button>
             </div>
@@ -97,7 +124,7 @@ export default function ContactUs() {
 
       {/* ── OUR PHILOSOPHY ───────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 36, paddingTop: isMobile ? 32 : 60,  paddingBottom: isMobile ? 32 : 60 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FadeUp duration={500}><Tag label="OUR PHILOSPHY" /></FadeUp>
             <FadeUp>
@@ -134,7 +161,7 @@ export default function ContactUs() {
 
       {/* ── CONTACT FORM ─────────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 24, paddingTop: 0, paddingBottom: 0 }}>
           <FadeUp>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: h2FontSize, lineHeight: h2LineHeight, color: dark, margin: 0, maxWidth: 583 }}>
@@ -187,7 +214,7 @@ export default function ContactUs() {
                   { value: 'digital-experience',     label: 'Digital Experience Design' },
                   { value: 'product-engineering',    label: 'Product Engineering' },
                   { value: 'quality-engineering',    label: 'Quality Engineering' },
-                  { value: 'cloud-modernization',    label: 'Cloud & Product Modernization' },
+                  { value: 'cloud-consulting-support',    label: 'Cloud Consulting & Support' },
                 ]}
               />
             </div>
@@ -249,7 +276,7 @@ export default function ContactUs() {
 
       {/* ── OFFICE LOCATIONS ─────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 0 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 0, paddingTop: isMobile ? 32 : 60,  paddingBottom: isMobile ? 32 : 60 }}>
           <div style={{ backgroundColor: dark1, padding: isMobile ? '32px 20px' : isTablet ? '40px 32px' : 56, display: 'flex', flexDirection: 'column', gap: 36, position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', top: 0, left: 0, width: 118, height: 10, background: red, pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', top: 0, left: 0, width: 10, height: 118, background: red, pointerEvents: 'none' }} />
@@ -289,15 +316,58 @@ export default function ContactUs() {
       </section>
 
       {/* ── CTA BANNER ───────────────────────────────────────────────────────── */}
-      <CTABanner
-        size="large"
-        label="LET'S WORK ON IT TOGETHER"
-        heading="Ready to accelerate your digital & AI journey ?"
-        body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-        primaryCta="Schedule a Strategy Session"
-        secondaryCta="Contact Us"
-      />
+      <section>
+        <div style={{ ...px, paddingTop: 0, paddingBottom: 0 }}>
+          <CTABanner
+            size="large"
+            label="LET'S WORK ON IT TOGETHER"
+            heading="Ready to accelerate your digital & AI journey ?"
+            body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
+            primaryCta="Schedule a Strategy Session"
+            secondaryCta="Contact Us"
+            style={{ width: '100%', maxWidth: 'none' }}
+          />
+        </div>
+      </section>
       <div style={{ height: isMobile ? 48 : 80 }} />
+
+      {formOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setFormOpen(false);
+          }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: isMobile ? 16 : 24,
+            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
+          <ContactFormPopUp
+            topic="TECHNOSSUS"
+            onClose={() => setFormOpen(false)}
+            onSubmit={(data) => {
+              setFormOpen(false);
+              console.log('Contact form submitted:', data);
+            }}
+            style={{
+              width: isMobile ? 'calc(100vw - 32px)' : isTablet ? 'calc(100vw - 64px)' : 860,
+              maxWidth: isMobile ? '100%' : isTablet ? 720 : 860,
+              maxHeight: isMobile || isTablet ? '90vh' : 'none',
+              overflowY: isMobile || isTablet ? 'auto' : 'visible',
+              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.4)',
+            }}
+          />
+        </div>
+      )}
     </>
   );
 }
+

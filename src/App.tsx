@@ -28,7 +28,7 @@ export default function App() {
         <Route path="/services/digital-experience-design" element={<DigitalExperience />} />
         <Route path="/services/product-engineering" element={<ProductEngineering />} />
         <Route path="/services/quality-engineering" element={<QualityEngineering />} />
-        <Route path="/services/cloud-product-modernization" element={<CloudModernization />} />
+        <Route path="/services/cloud-consulting-support" element={<CloudModernization />} />
         <Route path="/industries/healthcare" element={<Healthcare />} />
         <Route path="/industries/financial-services" element={<FinancialServices />} />
         <Route path="/industries/hitech-saas" element={<HiTechSaaS />} />
@@ -40,3 +40,4 @@ export default function App() {
     </Routes>
   );
 }
+

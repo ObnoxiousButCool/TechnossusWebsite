@@ -421,7 +421,7 @@ export default function ProductEngineering() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Product Engineering", active: true },
             ]}
           />
@@ -441,22 +441,9 @@ export default function ProductEngineering() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                {"PRODUCT ENGINEERING"}
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   Great products don't stall because the idea was wrong. They
@@ -485,7 +472,14 @@ export default function ProductEngineering() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the problem"
@@ -1005,7 +999,7 @@ export default function ProductEngineering() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -1020,7 +1014,14 @@ export default function ProductEngineering() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1040,7 +1041,7 @@ export default function ProductEngineering() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}

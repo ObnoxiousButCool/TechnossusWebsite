@@ -486,7 +486,7 @@ function DesktopAccordion({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: 24,
+          gap: 12,
           alignItems: "stretch",
           flexShrink: 0,
           width: "min(573px, 48%)",

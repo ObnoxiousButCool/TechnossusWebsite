@@ -26,7 +26,7 @@ const ROUTES = [
   { path: '/services/digital-experience-design',    priority: '0.8', changefreq: 'monthly' },
   { path: '/services/product-engineering',          priority: '0.8', changefreq: 'monthly' },
   { path: '/services/quality-engineering',          priority: '0.8', changefreq: 'monthly' },
-  { path: '/services/cloud-product-modernization',  priority: '0.8', changefreq: 'monthly' },
+  { path: '/services/cloud-consulting-support',  priority: '0.8', changefreq: 'monthly' },
   { path: '/industries/healthcare',                 priority: '0.7', changefreq: 'monthly' },
   { path: '/industries/financial-services',         priority: '0.7', changefreq: 'monthly' },
   { path: '/industries/hitech-saas',                priority: '0.7', changefreq: 'monthly' },
@@ -62,3 +62,4 @@ Disallow: /assets/logos/
 
 writeFileSync(resolve(root, 'dist', 'robots.txt'), robots, 'utf-8');
 console.log('✅  dist/robots.txt written');
+
