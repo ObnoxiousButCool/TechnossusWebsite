@@ -30,6 +30,7 @@ interface CardDarkSmallProps {
   icon?: React.ReactNode;
   title?: string;
   description?: string;
+  disableHover?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -166,11 +167,13 @@ export function Card(props: CardProps) {
 
   // ── Dark / Small ─────────────────────────────────────────────────────────
   if (props.mode === 'dark' && props.type === 'small') {
+    const hoverEnabled = !props.disableHover;
+
     return (
       <div
         className={props.className}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onMouseEnter={hoverEnabled ? () => setIsHovered(true) : undefined}
+        onMouseLeave={hoverEnabled ? () => setIsHovered(false) : undefined}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -181,11 +184,11 @@ export function Card(props: CardProps) {
           padding: 33,
           width: '100%',
           boxSizing: 'border-box',
-          cursor: 'pointer',
-          transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
-          boxShadow: isHovered ? '0 12px 32px rgba(0,0,0,0.25)' : 'none',
+          cursor: hoverEnabled ? 'pointer' : 'default',
+          transform: hoverEnabled && isHovered ? 'translateY(-4px)' : 'translateY(0)',
+          boxShadow: hoverEnabled && isHovered ? '0 12px 32px rgba(0,0,0,0.25)' : 'none',
           transition: 'transform 0.25s ease, box-shadow 0.25s ease',
-          willChange: 'transform',
+          willChange: hoverEnabled ? 'transform' : 'auto',
           ...props.style,
         }}
       >
@@ -646,6 +649,16 @@ export function Card(props: CardProps) {
         className={props.className}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onClick={props.onArrow}
+        onKeyDown={(event) => {
+          if (!props.onArrow) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            props.onArrow();
+          }
+        }}
+        role={props.onArrow ? 'button' : undefined}
+        tabIndex={props.onArrow ? 0 : undefined}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -653,7 +666,7 @@ export function Card(props: CardProps) {
           backgroundColor: '#FFFFFF',
           width: '100%',
           boxSizing: 'border-box',
-          cursor: 'pointer',
+          cursor: props.onArrow ? 'pointer' : 'default',
           transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
           boxShadow: isHovered ? '0 8px 24px rgba(0,0,0,0.08)' : 'none',
           transition: 'transform 0.25s ease, box-shadow 0.25s ease',
@@ -676,7 +689,14 @@ export function Card(props: CardProps) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end' }}>
-            <button onClick={props.onArrow} aria-label="View more" style={{ border: `1px solid ${red}`, borderRadius: 9999, backgroundColor: 'transparent', width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0, flexShrink: 0 }}>
+            <button
+              onClick={(event) => {
+                event.stopPropagation();
+                props.onArrow?.();
+              }}
+              aria-label="View more"
+              style={{ border: `1px solid ${red}`, borderRadius: 9999, backgroundColor: 'transparent', width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0, flexShrink: 0 }}
+            >
               <img alt="" src={imgContainerSvg} style={{ width: 16, height: 16, display: 'block' }} />
             </button>
           </div>
