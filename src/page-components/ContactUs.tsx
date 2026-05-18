@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag }            from '../../components/Tag';
 import { TextInputField } from '../../components/TextInputField';
 import { CTABanner }      from '../../components/CTABanner';
+import { ContactFormPopUp } from '../../components/ContactFormPopUp';
 import { FadeUp }         from '../../components/Animate/FadeUp';
 import { colors, fontFamily } from '../../ts/tokens';
 import { useBreakpoint }  from '../../ts/breakpoints';
@@ -35,9 +37,18 @@ const locations = [
 ];
 
 export default function ContactUs() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
   const [form, setForm] = useState({ name: '', email: '', phone: '', interest: '', message: '' });
   const [consent, setConsent] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.style.overflow = formOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [formOpen]);
 
   const px = {
     maxWidth: 1440,
@@ -90,11 +101,19 @@ export default function ContactUs() {
             </div>
             <FadeUp delay={120}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: '#FFFFFF' }}>
+              <button
+                type="button"
+                onClick={() => setFormOpen(true)}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: '#FFFFFF' }}
+              >
                 Show us the problem
                 <img alt="" src={imgArrowForward} style={{ width: 24, height: 24 }} />
               </button>
-              <button style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: red }}>
+              <button
+                type="button"
+                onClick={() => router.push('/case-studies')}
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, color: red }}
+              >
                 See how we work
               </button>
             </div>
@@ -311,6 +330,43 @@ export default function ContactUs() {
         </div>
       </section>
       <div style={{ height: isMobile ? 48 : 80 }} />
+
+      {formOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setFormOpen(false);
+          }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: isMobile ? 16 : 24,
+            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
+          <ContactFormPopUp
+            topic="TECHNOSSUS"
+            onClose={() => setFormOpen(false)}
+            onSubmit={(data) => {
+              setFormOpen(false);
+              console.log('Contact form submitted:', data);
+            }}
+            style={{
+              width: isMobile ? 'calc(100vw - 32px)' : isTablet ? 'calc(100vw - 64px)' : 860,
+              maxWidth: isMobile ? '100%' : isTablet ? 720 : 860,
+              maxHeight: isMobile || isTablet ? '90vh' : 'none',
+              overflowY: isMobile || isTablet ? 'auto' : 'visible',
+              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.4)',
+            }}
+          />
+        </div>
+      )}
     </>
   );
 }
