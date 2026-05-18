@@ -83,7 +83,7 @@ const CornerBR = () => (
 export default function Home() {
   const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
-  const sectionGap = isMobile ? 48 : isTablet ? 60 : 80;
+  const sectionGap = isMobile ? 48 : isTablet ? 60 : 60;
 
   const inner: React.CSSProperties = {
     maxWidth: 1440,

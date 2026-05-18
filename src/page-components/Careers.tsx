@@ -124,7 +124,7 @@ export default function Careers() {
 
   return (
     <>
-      <main style={{ display: 'flex', flexDirection: 'column', gap: 80 }}>
+      <main style={{ display: 'flex', flexDirection: 'column', gap: 60 }}>
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
       <section style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
         <img
@@ -349,7 +349,7 @@ export default function Careers() {
         </div>
       </section>
       </main>
-      <div style={{ height: 80 }} />
+      <div style={{ height: 60 }} />
     </>
   );
 }

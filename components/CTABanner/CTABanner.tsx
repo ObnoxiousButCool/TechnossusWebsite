@@ -131,6 +131,7 @@ export function CTABanner({
           margin: "0 auto",
           position: "relative",
           boxSizing: "border-box",
+          marginTop: isMobile ? 0 : 16,
           ...style,
         }}
       >
