@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag }         from '../../components/Tag';
 import { Leader }      from '../../components/Leader';
 import { Testimonial } from '../../components/Testimonial';
@@ -71,6 +72,7 @@ const testimonials: Array<{ quote: string; name: string; title: string; color: '
 ];
 
 export default function AboutUs() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
   const isCompact = isMobile || isTablet;
 
@@ -263,6 +265,7 @@ export default function AboutUs() {
             body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
             primaryCta="Schedule a Strategy Session"
             secondaryCta="Contact Us"
+            onSecondary={() => router.push('/contact')}
             style={{ width: '100%', maxWidth: 'none' }}
           />
         </div>
