@@ -244,6 +244,7 @@ export default function Insights() {
               </div>
             )}
           </div>
+        </div>
       </section>
 
 
