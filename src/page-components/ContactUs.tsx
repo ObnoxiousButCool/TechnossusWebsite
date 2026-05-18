@@ -42,7 +42,15 @@ export default function ContactUs() {
   const px = {
     maxWidth: 1440,
     margin: '0 auto',
+    padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 80px',
+    boxSizing: 'border-box' as const,
+  };
+
+  const heroPx = {
+    maxWidth: 1440,
+    margin: '0 auto',
     padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 96px',
+    boxSizing: 'border-box' as const,
   };
 
   const heroFontSize   = isMobile ? 26 : isTablet ? 34 : 48;
@@ -65,7 +73,7 @@ export default function ContactUs() {
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(89.97deg, rgba(1,1,1,0.91) 36.4%, rgba(1,1,1,0) 108.78%)' }} />
-        <div style={{ position: 'relative', ...px, minHeight: isMobile ? 400 : 560, display: 'flex', alignItems: 'center' }}>
+        <div style={{ position: 'relative', ...heroPx, minHeight: isMobile ? 400 : 560, display: 'flex', alignItems: 'center' }}>
           <div style={{ maxWidth: 711, display: 'flex', flexDirection: 'column', gap: isMobile ? 32 : 60 }}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <FadeUp>
@@ -97,7 +105,7 @@ export default function ContactUs() {
 
       {/* ── OUR PHILOSOPHY ───────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 36 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 36, paddingTop: isMobile ? 32 : 60,  paddingBottom: isMobile ? 32 : 60 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FadeUp duration={500}><Tag label="OUR PHILOSPHY" /></FadeUp>
             <FadeUp>
@@ -134,7 +142,7 @@ export default function ContactUs() {
 
       {/* ── CONTACT FORM ─────────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 24, paddingTop: 0, paddingBottom: 0 }}>
           <FadeUp>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <h2 style={{ fontFamily: serif, fontWeight: 500, fontSize: h2FontSize, lineHeight: h2LineHeight, color: dark, margin: 0, maxWidth: 583 }}>
@@ -249,7 +257,7 @@ export default function ContactUs() {
 
       {/* ── OFFICE LOCATIONS ─────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 0 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 0, paddingTop: isMobile ? 32 : 60,  paddingBottom: isMobile ? 32 : 60 }}>
           <div style={{ backgroundColor: dark1, padding: isMobile ? '32px 20px' : isTablet ? '40px 32px' : 56, display: 'flex', flexDirection: 'column', gap: 36, position: 'relative', overflow: 'hidden' }}>
             <div style={{ position: 'absolute', top: 0, left: 0, width: 118, height: 10, background: red, pointerEvents: 'none' }} />
             <div style={{ position: 'absolute', top: 0, left: 0, width: 10, height: 118, background: red, pointerEvents: 'none' }} />
@@ -289,14 +297,19 @@ export default function ContactUs() {
       </section>
 
       {/* ── CTA BANNER ───────────────────────────────────────────────────────── */}
-      <CTABanner
-        size="large"
-        label="LET'S WORK ON IT TOGETHER"
-        heading="Ready to accelerate your digital & AI journey ?"
-        body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-        primaryCta="Schedule a Strategy Session"
-        secondaryCta="Contact Us"
-      />
+      <section>
+        <div style={{ ...px, paddingTop: 0, paddingBottom: 0 }}>
+          <CTABanner
+            size="large"
+            label="LET'S WORK ON IT TOGETHER"
+            heading="Ready to accelerate your digital & AI journey ?"
+            body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
+            primaryCta="Schedule a Strategy Session"
+            secondaryCta="Contact Us"
+            style={{ width: '100%', maxWidth: 'none' }}
+          />
+        </div>
+      </section>
       <div style={{ height: isMobile ? 48 : 80 }} />
     </>
   );

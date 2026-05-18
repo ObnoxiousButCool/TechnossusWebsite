@@ -760,8 +760,8 @@ DENIALS 11% → 9% ON $4B REVENUE"
                 image={imgCaseStudy}
                 hideImageOnTablet
                 stats={[
-                  { value: '$50M+', label: 'TOTAL COST SAVING' },
-                  { value: '20,000+', label: 'ORDERS PLACED SUCCESSFULLY' },
+                  { value: '$1.5M+', label: 'ANNUAL LABOR SAVINGS' },
+                  { value: '11% → 9%', label: 'DENIALS ON $4B REVENUE' },
                 ]}
                 primaryLabel="View Case Study"
                 secondaryLabel="View All"
