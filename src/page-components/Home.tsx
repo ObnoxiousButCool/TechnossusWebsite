@@ -161,7 +161,7 @@ export default function Home() {
   ];
   const quickPickLinks = [
     { label: 'AI Adoption Strategy', href: '/services/ai-business-transformation' },
-    { label: 'Modernize Platforms', href: '/services/cloud-product-modernization' },
+    { label: 'Modernize Platforms', href: '/services/cloud-consulting-support' },
     { label: 'Data Analytics', href: '/services/data-intelligence-analytics' },
     { label: 'Healthcare IT', href: '/industries/healthcare' },
     { label: 'Product Engineering', href: '/services/product-engineering' },
@@ -724,7 +724,7 @@ export default function Home() {
             <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 16, marginTop: 36 }}>
               {[
                 { title: 'AI Led Transformation', description: 'Revolutionizing enterprise workflows through custom LLM integration and proprietary cognitive automation engines designed for scale.', image: imgSvcAI },
-                { title: 'Cloud & Product Modernization', description: 'Lift, refactor, and run smarter, migrating monoliths to cloud-native architectures without sacrificing reliability.', image: imgSvcCloud },
+                { title: 'Cloud Consulting & Support', description: 'Lift, refactor, and run smarter, migrating monoliths to cloud-native architectures without sacrificing reliability.', image: imgSvcCloud },
                 { title: 'Data Intelligence & Analytics', description: 'Closing the gap between data and decision with conversational analytics, predictive intelligence, governance, and unstructured data.', image: imgSvcData },
                 { title: 'Digital Experience Design', description: 'Crafting human-centric interfaces for complex technical systems, balancing utility with an uncompromising editorial aesthetic.', image: imgSvcDigital },
                 { title: 'Product Engineering & Sustained Operations', description: 'From first prototype to scaled platform, we support discovery, integration, modernization, and continuous delivery with your team.', image: imgSvcProduct },
@@ -956,3 +956,4 @@ DENIALS 11% → 9% ON $4B REVENUE"
     </main>
   );
 }
+

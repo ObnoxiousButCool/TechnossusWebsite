@@ -33,7 +33,7 @@ const ROUTES = [
   '/services/digital-experience-design',
   '/services/product-engineering',
   '/services/quality-engineering',
-  '/services/cloud-product-modernization',
+  '/services/cloud-consulting-support',
   '/industries/healthcare',
   '/industries/financial-services',
   '/industries/hitech-saas',
@@ -96,3 +96,4 @@ async function prerender() {
 }
 
 prerender();
+

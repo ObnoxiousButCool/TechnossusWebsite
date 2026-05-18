@@ -11,7 +11,7 @@ export const contactFormTopicsByRoute: Record<string, string> = {
   '/industries/healthcare': 'Healthcare',
   '/industries/hitech-saas': 'HiTech / SaaS',
   '/services/ai-business-transformation': 'AI-Led Business Transformation',
-  '/services/cloud-product-modernization': 'Cloud & Product Modernization',
+  '/services/cloud-consulting-support': 'Cloud Consulting & Support',
   '/services/data-intelligence-analytics': 'Data Intelligence & Analytics',
   '/services/digital-experience-design': 'Digital Experience Design',
   '/services/product-engineering': 'Product Engineering',
@@ -28,8 +28,8 @@ export function getContactFormTopicForRoute(pathname?: string | null) {
   if (!pathname) return undefined;
 
   const normalized = normalizePathname(pathname);
-  console.log("normalized pathname:", normalized);
   return Object.prototype.hasOwnProperty.call(contactFormTopicsByRoute, normalized)
     ? contactFormTopicsByRoute[normalized] || "TECHNOSSUS"
     : undefined;
 }
+

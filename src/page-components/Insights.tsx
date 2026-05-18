@@ -48,7 +48,7 @@ const caseStudies: CaseStudy[] = [
 ];
 
 const industries = ['Healthcare', 'Financial Services', 'HiTech / SaaS'];
-const services = ['AI Led Business Transformation', 'Data Intelligence & Analytics', 'Digital Experience Design', 'Product Engineering', 'Quality Engineering', 'Cloud & Product Modernization'];
+const services = ['AI Led Business Transformation', 'Data Intelligence & Analytics', 'Digital Experience Design', 'Product Engineering', 'Quality Engineering', 'Cloud Consulting & Support'];
 
 const PAGE_SIZE = 6;
 
@@ -244,6 +244,7 @@ export default function Insights() {
               </div>
             )}
           </div>
+        </div>
       </section>
 
 
@@ -626,3 +627,4 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
     </div>
   );
 }
+

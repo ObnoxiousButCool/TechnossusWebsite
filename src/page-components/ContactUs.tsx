@@ -187,7 +187,7 @@ export default function ContactUs() {
                   { value: 'digital-experience',     label: 'Digital Experience Design' },
                   { value: 'product-engineering',    label: 'Product Engineering' },
                   { value: 'quality-engineering',    label: 'Quality Engineering' },
-                  { value: 'cloud-modernization',    label: 'Cloud & Product Modernization' },
+                  { value: 'cloud-consulting-support',    label: 'Cloud Consulting & Support' },
                 ]}
               />
             </div>
@@ -301,3 +301,4 @@ export default function ContactUs() {
     </>
   );
 }
+

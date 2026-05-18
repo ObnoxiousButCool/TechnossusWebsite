@@ -47,7 +47,7 @@ const defaultNavItems: NavItem[] = [
     href: '/services',
     children: [
       { label: 'AI Led Business Transformation',  href: '/services/ai-business-transformation' },
-      { label: 'Cloud & Product Modernization',   href: '/services/cloud-product-modernization' },
+      { label: 'Cloud Consulting & Support',   href: '/services/cloud-consulting-support' },
       { label: 'Data Intelligence & Analytics',   href: '/services/data-intelligence-analytics' },
       { label: 'Digital Experience Design',       href: '/services/digital-experience-design' },
       { label: 'Product Engineering',             href: '/services/product-engineering' },
@@ -669,3 +669,4 @@ export function MainHeader({
 }
 
 export default MainHeader;
+
