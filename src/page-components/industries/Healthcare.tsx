@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState }  from 'react';
 import { Tag } from '../../../components/Tag';
 import { Breadcrumb } from '../../../components/Breadcrumb';
 import { Accordion } from '../../../components/Accordion';
@@ -16,6 +16,7 @@ import imgHero from '../../../assets/Industries/Healthcare.png';
 import mobileImgOfferings from '../../../assets/Industries/offerings-image/Healthcare_Mobile.png';
 import imgHealthcareOfferings from '../../../assets/Industries/offerings-image/Healthcare_offerings.png';
 import imgCollaborators from '../../../assets/Website_images 2/Logo.png';
+import { ContactFormPopUp } from '../../../components/ContactFormPopUp';
 
 const imgCardPhoto = '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png';
 
@@ -23,6 +24,7 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = '#ED2939';
 const dark1 = '#1B1B1B';
+const resolvedTopic = 'Healthcare Enquiry';
 // `imgHealthcareOfferings` imported above from assets folder
 
 const CornerTL = () => (
@@ -89,6 +91,7 @@ const featuredCards = [
 
 export default function Healthcare() {
   const { isMobile, isTablet } = useBreakpoint();
+  const [formOpen, setFormOpen] = useState(false);
 
   const inner: React.CSSProperties = {
     maxWidth: 1440,
@@ -169,8 +172,8 @@ export default function Healthcare() {
 
               <FadeUp delay={120}>
                 <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                  <Button variant="primary" label="Talk to Our Team" href="#" />
-                  <Button variant="secondary" label="Explore Our Work" href="#proof" />
+                  <Button variant="primary" label="Talk to Our Team" onClick={() => setFormOpen(true)} />
+                  <Button variant="secondary" label="Explore Our Work" href="/case-studies" />
                 </div>
               </FadeUp>
             </div>
@@ -389,7 +392,7 @@ export default function Healthcare() {
                 >If any of these describe where your team is right now, we should talk.
                 </p> */}
               </div>
-              <a href="#" style={{ fontFamily: sans, fontSize: 14, color: red, textDecoration: 'underline', whiteSpace: 'nowrap', flexShrink: 0 }}>View All</a>
+              <a href="/case-studies" style={{ fontFamily: sans, fontSize: 14, color: red, textDecoration: 'underline', whiteSpace: 'nowrap', flexShrink: 0 }}>View All</a>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: 20 }}>
               <style>{`[data-excerpt-normal] p, [data-excerpt-normal] [class*=excerpt] { font-weight: 400 !important; }`}</style>
@@ -445,6 +448,36 @@ export default function Healthcare() {
         />
       </div>
       <div style={{ height: isMobile ? 48 : 80 }} />
+
+      {/* ── CONTACT FORM POPUP ── */}
+      {formOpen && (
+        <div style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(0,0,0,0.5)',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: isMobile ? 16 : 32,
+        }}>
+          <ContactFormPopUp
+            topic={resolvedTopic}
+            onClose={() => setFormOpen(false)}
+            onSubmit={(data) => {
+              setFormOpen(false);
+            }}
+            style={{
+              width: isMobile ? 'calc(100vw - 32px)' : isTablet ? 'calc(100vw - 64px)' : 860,
+              maxWidth: isMobile ? '100%' : isTablet ? 720 : 860,
+              maxHeight: isMobile || isTablet ? '90vh' : 'none',
+              overflowY: isMobile || isTablet ? 'auto' : 'visible',
+              boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+            }}
+          />
+        </div>
+      )}
+
     </main>
   );
 }
