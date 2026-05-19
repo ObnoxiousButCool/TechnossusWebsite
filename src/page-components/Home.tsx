@@ -685,7 +685,7 @@ export default function Home() {
         </div>
       </section>
       {/* ── COLLABORATORS ────────────────────────────────────────────────────── */}
-      <section style={{ background: '#fff', marginTop: isMobile ? sectionGap : 0 }}>
+      <section style={{ background: '#fff', marginTop: isMobile ? sectionGap : 60 }}>
         <div style={{
           maxWidth: 1440, margin: '0 auto',
           padding: isMobile ? '0 20px' : isTablet ? '0 32px' : '0 80px',
