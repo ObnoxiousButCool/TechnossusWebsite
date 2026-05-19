@@ -14,6 +14,7 @@ export interface SearchBarProps {
   value?: string;
   onChange?: (value: string) => void;
   onSubmit?: (value: string) => void;
+  disabled?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -23,6 +24,7 @@ export function SearchBar({
   value: controlledValue,
   onChange,
   onSubmit,
+  disabled = false,
   className,
   style,
 }: SearchBarProps) {
@@ -37,10 +39,23 @@ export function SearchBar({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (disabled) return;
     onSubmit?.(value);
   };
 
   return (
+    <>
+    <style>{`
+      .technossus-search-input::placeholder {
+        color: #949494;
+        opacity: 1;
+      }
+
+      .technossus-search-input:disabled {
+        -webkit-text-fill-color: #383838;
+        opacity: 1;
+      }
+    `}</style>
     <form
       onSubmit={handleSubmit}
       className={className}
@@ -59,14 +74,13 @@ export function SearchBar({
         paddingTop: 21,
         paddingBottom: 21,
         width: '100%',
-        maxWidth: 1152,
         overflow: 'hidden',
         boxSizing: 'border-box',
         ...style,
       }}
     >
       {/* Left: star icon + input */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative', flexShrink: 0 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, position: 'relative', flex: 1, minWidth: 0 }}>
         {/* Figma-provided AI star icon */}
         <div style={{ width: 20, height: 20, position: 'relative', flexShrink: 0 }}>
           <img
@@ -77,9 +91,11 @@ export function SearchBar({
         </div>
 
         <input
+          className="technossus-search-input"
           type="text"
           value={value}
           onChange={handleChange}
+          disabled={disabled}
           placeholder={placeholder}
           aria-label="AI search"
           style={{
@@ -90,9 +106,10 @@ export function SearchBar({
             fontWeight: 500,
             fontSize: 16,
             lineHeight: '24px',
-            color: '#949494',
-            width: 'auto',
-            minWidth: 200,
+            color: '#383838',
+            width: '100%',
+            minWidth: 0,
+            cursor: disabled ? 'not-allowed' : 'text',
           }}
         />
       </div>
@@ -101,16 +118,18 @@ export function SearchBar({
       <button
         type="submit"
         aria-label="Submit search"
+        disabled={disabled}
         style={{
           backgroundColor: '#1E1E1E',
           borderRadius: 22,
           border: 'none',
-          cursor: 'pointer',
+          cursor: disabled ? 'not-allowed' : 'pointer',
           display: 'flex',
           alignItems: 'center',
           overflow: 'hidden',
           padding: 8,
           flexShrink: 0,
+          opacity: disabled ? 0.65 : 1,
         }}
       >
         <div style={{ width: 24, height: 24, position: 'relative' }}>
@@ -122,6 +141,7 @@ export function SearchBar({
         </div>
       </button>
     </form>
+    </>
   );
 }
 

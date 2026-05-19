@@ -243,6 +243,9 @@ export default function Home() {
     { label: 'Healthcare IT', href: '/industries/healthcare' },
     { label: 'Product Engineering', href: '/services/product-engineering' },
   ];
+  const openChatBot = (initialValue = '') => {
+    router.push(`/chat-bot?prompt=${encodeURIComponent(initialValue)}`);
+  };
   const whatIsAiStudioItems = [
     {
       num: '01',
@@ -543,7 +546,26 @@ export default function Home() {
                 gap: 12,
                 padding: isMobile ? '0 10px 0 14px' : '0 17px 0 25px',
                 boxSizing: 'border-box',
+                cursor: 'text',
               }}>
+                <button
+                  type="button"
+                  aria-label="Open chatbot"
+                  onClick={() => openChatBot('')}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 12,
+                    width: '100%',
+                    height: '100%',
+                    padding: 0,
+                    border: 'none',
+                    background: 'transparent',
+                    cursor: 'text',
+                    minWidth: 0,
+                  }}
+                >
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
                   <Image src={imgSearchAiStar} alt="" width={20} height={20} style={{ flexShrink: 0 }} />
                   <span style={{
@@ -564,6 +586,7 @@ export default function Home() {
                 }}>
                   <Image src={imgSearchSend} alt="Send" width={isMobile ? 20 : 24} height={isMobile ? 20 : 24} />
                 </div>
+                </button>
               </div>
 
               {/* Quick picks */}
@@ -588,7 +611,7 @@ export default function Home() {
                     WebkitOverflowScrolling: 'touch',
                   }}>
                     {quickPickLinks.map((chip) => (
-                      <button key={chip.label} onClick={() => router.push(chip.href)} style={{
+                      <button key={chip.label} onClick={() => openChatBot(chip.label)} style={{
                         display: 'inline-flex', alignItems: 'center',
                         height: isMobile ? 42 : isQuickPickScrollable ? 44 : 48,
                         padding: isMobile ? '0 14px' : isQuickPickScrollable ? '0 16px' : '0 20px',
