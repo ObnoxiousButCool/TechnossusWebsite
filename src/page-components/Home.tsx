@@ -169,6 +169,12 @@ export default function Home() {
         scrollSnapAlign: 'start',
       }
     : {};
+  const whyTechnossusCardStyle: React.CSSProperties = shouldPeekCards
+    ? {
+        flex: `0 0 ${isMobile ? '92%' : '70%'}`,
+        scrollSnapAlign: 'start',
+      }
+    : {};
   const testimonialPeekCardStyle: React.CSSProperties = shouldPeekCards
     ? {
         flex: `0 0 ${isMobile ? '76%' : '52%'}`,
@@ -524,8 +530,8 @@ export default function Home() {
               {/* AI Search bar */}
               <div style={{
                 background: '#fff',
-                height: isMobile ? 44 : 65,
-                minHeight: isMobile ? 44 : 65,
+                height: isMobile ? 48 : 65,
+                minHeight: isMobile ? 48 : 65,
                 borderRadius: 9999,
                 border: '1px solid #F5F5F5',
                 boxShadow: '0px 1px 2px 0px rgba(0,0,0,0.05)',
@@ -990,7 +996,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                     { icon: imgIconEnhance, title: 'Consulting Meets Engineering', description: 'We own the intersection of consultative thinking and expert engineering, strategy you can act on, and systems your team can defend in front of a board.' },
                     { icon: imgIconScale, title: 'Outcomes That Land', description: "Investment accountability is part of delivery. What you approved is what gets built, and every decision traces back to the outcome it was meant to shape." },
                   ].map(card => (
-                    <div key={card.title} style={tabletPeekCardStyle}>
+                    <div key={card.title} style={whyTechnossusCardStyle}>
                       <Card
                         mode="dark"
                         type="small"
