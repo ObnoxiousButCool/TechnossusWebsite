@@ -148,7 +148,8 @@ export function MainFooter({
   className = "",
   style,
 }: MainFooterProps) {
-  const { isMobile, isTablet } = useBreakpoint();
+  const { width, isMobile, isTablet } = useBreakpoint();
+  const isFooterTablet = !isMobile && width < 1280;
 
   return (
     <footer
@@ -157,13 +158,13 @@ export function MainFooter({
         backgroundColor: "#0B0B0B",
         display: "flex",
         flexDirection: "column",
-        gap: isMobile ? 32 : 48,
+        gap: isMobile ? 32 : isFooterTablet ? 32 : 48,
         alignItems: "flex-start",
         overflow: "hidden",
-        paddingBottom: isMobile ? 48 : 80,
+        paddingBottom: isMobile ? 48 : isFooterTablet ? 56 : 80,
         paddingTop: isMobile ? 40 : 52,
-        paddingLeft: isMobile ? 16 : isTablet ? 32 : 96,
-        paddingRight: isMobile ? 16 : isTablet ? 32 : 96,
+        paddingLeft: isMobile ? 16 : isFooterTablet ? 32 : 96,
+        paddingRight: isMobile ? 16 : isFooterTablet ? 32 : 96,
         position: "relative",
         width: "100%",
         boxSizing: "border-box",
@@ -204,10 +205,10 @@ export function MainFooter({
           display: "flex",
           flexDirection: isMobile ? "column" : "row",
           alignItems: "flex-start",
-          justifyContent: "space-between",
+          justifyContent: isFooterTablet ? "flex-start" : "space-between",
           width: "100%",
           position: "relative",
-          gap: isMobile ? 32 : 0,
+          gap: isMobile ? 32 : isFooterTablet ? 16 : 0,
         }}
       >
         {/* Brand column */}
@@ -216,7 +217,7 @@ export function MainFooter({
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            width: isMobile ? "100%" : 275,
+            width: isMobile ? "100%" : isFooterTablet ? 210 : 275,
             alignSelf: "stretch",
             flexShrink: 0,
           }}
@@ -236,7 +237,7 @@ export function MainFooter({
                 position: "relative",
                 overflow: "hidden",
                 flexShrink: 0,
-                width: 195.7,
+                width: isFooterTablet ? 180 : 195.7,
               }}
             >
               <div
@@ -309,8 +310,8 @@ export function MainFooter({
               style={{
                 fontFamily: sans,
                 fontWeight: 500,
-                fontSize: 14,
-                lineHeight: "20px",
+                fontSize: isFooterTablet ? 12 : 14,
+                lineHeight: isFooterTablet ? "18px" : "20px",
                 color: gray300,
                 margin: 0,
                 width: "100%",
@@ -326,7 +327,7 @@ export function MainFooter({
           <div
             style={{
               display: "flex",
-              gap: 16,
+              gap: isFooterTablet ? 8 : 16,
               alignItems: "center",
               marginTop: 24,
             }}
@@ -343,9 +344,12 @@ export function MainFooter({
           style={{
             display: "flex",
             flexWrap: isMobile ? "wrap" : "nowrap",
-            gap: isMobile ? 32 : 48,
+            gap: isMobile ? 32 : isFooterTablet ? 0 : 48,
             alignItems: "flex-start",
             width: isMobile ? "100%" : undefined,
+            flex: isFooterTablet ? "1 1 auto" : undefined,
+            minWidth: isFooterTablet ? 0 : undefined,
+            justifyContent: isFooterTablet ? "space-between" : undefined,
           }}
         >
           {linkGroups.map((group) => (
@@ -356,15 +360,23 @@ export function MainFooter({
                 flexDirection: "column",
                 gap: 24,
                 alignItems: "flex-start",
-                flexShrink: 0,
+                flexShrink: 1,
+                width: isFooterTablet
+                  ? group.heading === "OUR SERVICES"
+                    ? 154
+                    : group.heading === "INDUSTRIES"
+                      ? 120
+                      : 96
+                  : undefined,
+                minWidth: isFooterTablet ? 0 : undefined,
               }}
             >
               <p
                 style={{
                   fontFamily: sans,
                   fontWeight: 600,
-                  fontSize: 14,
-                  lineHeight: "20px",
+                  fontSize: isFooterTablet ? 12 : 14,
+                  lineHeight: isFooterTablet ? "18px" : "20px",
                   color: gray200,
                   margin: 0,
                   whiteSpace: "nowrap",
@@ -376,7 +388,7 @@ export function MainFooter({
                 style={{
                   display: "flex",
                   flexDirection: "column",
-                  gap: 12,
+                  gap: isFooterTablet ? 8 : 12,
                   width: group.heading === "OUR OFFERINGS" ? 216 : undefined,
                 }}
               >
@@ -395,15 +407,16 @@ export function MainFooter({
               gap: 24,
               alignItems: "flex-start",
               flexShrink: 0,
-              width: isMobile ? "100%" : 273,
+              width: isMobile ? "100%" : isFooterTablet ? 190 : 273,
+              minWidth: isFooterTablet ? 0 : undefined,
             }}
           >
             <p
               style={{
                 fontFamily: sans,
                 fontWeight: 600,
-                fontSize: 14,
-                lineHeight: "20px",
+                fontSize: isFooterTablet ? 12 : 14,
+                lineHeight: isFooterTablet ? "18px" : "20px",
                 color: gray200,
                 margin: 0,
               }}
@@ -414,12 +427,12 @@ export function MainFooter({
               style={{
                 display: "flex",
                 flexDirection: "column",
-                gap: 12,
+                gap: isFooterTablet ? 8 : 12,
                 width: "100%",
               }}
             >
               {/* Email */}
-              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <div style={{ display: "flex", gap: isFooterTablet ? 8 : 12, alignItems: "center" }}>
                 <img
                   alt=""
                   src={imgMail}
@@ -434,8 +447,9 @@ export function MainFooter({
                   style={{
                     fontFamily: sans,
                     fontWeight: 500,
-                    fontSize: 14,
-                    lineHeight: "20px",
+                    fontSize: isFooterTablet ? 12 : 14,
+                    lineHeight: isFooterTablet ? "18px" : "20px",
+                    overflowWrap: "anywhere",
                     color: gray500,
                   }}
                 >
@@ -443,7 +457,7 @@ export function MainFooter({
                 </span>
               </div>
               {/* Phone */}
-              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+              <div style={{ display: "flex", gap: isFooterTablet ? 8 : 12, alignItems: "center" }}>
                 <img
                   alt=""
                   src={imgCall}
@@ -458,8 +472,8 @@ export function MainFooter({
                   style={{
                     fontFamily: sans,
                     fontWeight: 500,
-                    fontSize: 14,
-                    lineHeight: "20px",
+                    fontSize: isFooterTablet ? 12 : 14,
+                    lineHeight: isFooterTablet ? "18px" : "20px",
                     color: gray500,
                   }}
                 >
@@ -468,7 +482,7 @@ export function MainFooter({
               </div>
               {/* Location */}
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                <div style={{ display: "flex", gap: isFooterTablet ? 8 : 12, alignItems: "center" }}>
                   <img
                     alt=""
                     src={imgLocationOn}
@@ -483,8 +497,8 @@ export function MainFooter({
                     style={{
                       fontFamily: sans,
                       fontWeight: 500,
-                      fontSize: 14,
-                      lineHeight: "20px",
+                      fontSize: isFooterTablet ? 12 : 14,
+                      lineHeight: isFooterTablet ? "18px" : "20px",
                       color: gray500,
                     }}
                   >
@@ -496,7 +510,7 @@ export function MainFooter({
                     display: "flex",
                     flexDirection: "column",
                     gap: 8,
-                    paddingLeft: 28,
+                    paddingLeft: isFooterTablet ? 24 : 28,
                   }}
                 >
                   {[
@@ -509,8 +523,8 @@ export function MainFooter({
                       style={{
                         fontFamily: sans,
                         fontWeight: 500,
-                        fontSize: 14,
-                        lineHeight: "20px",
+                        fontSize: isFooterTablet ? 12 : 14,
+                        lineHeight: isFooterTablet ? "18px" : "20px",
                         color: gray500,
                       }}
                     >
@@ -533,15 +547,15 @@ export function MainFooter({
           justifyContent: "space-between",
           width: "100%",
           position: "relative",
-          gap: isMobile ? 16 : 0,
+          gap: isMobile ? 16 : isFooterTablet ? 12 : 0,
         }}
       >
         <span
           style={{
             fontFamily: sans,
             fontWeight: 500,
-            fontSize: 14,
-            lineHeight: "20px",
+            fontSize: isFooterTablet ? 12 : 14,
+            lineHeight: isFooterTablet ? "18px" : "20px",
             color: gray500,
             whiteSpace: "nowrap",
           }}
@@ -551,7 +565,7 @@ export function MainFooter({
         <div
           style={{
             display: "flex",
-            gap: isMobile ? 16 : 32,
+            gap: isMobile ? 16 : isFooterTablet ? 16 : 32,
             alignItems: "center",
             flexWrap: "wrap",
           }}
@@ -567,8 +581,8 @@ export function MainFooter({
               style={{
                 fontFamily: sans,
                 fontWeight: 500,
-                fontSize: 14,
-                lineHeight: "20px",
+                fontSize: isFooterTablet ? 12 : 14,
+                lineHeight: isFooterTablet ? "18px" : "20px",
                 color: gray500,
                 textDecoration: "none",
                 whiteSpace: "nowrap",

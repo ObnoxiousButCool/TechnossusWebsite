@@ -88,8 +88,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "CLOUD FINOPS & AI TOKEN OPTIMIZATION",
-      heading:
-        "Your cloud bill has line items nobody on your team can explain.",
+      heading: "Turn FinOps Into a Competitive Advantage",
       body: [
         "A resource provisioned for a project that pivoted. An environment spun up for testing that never came down. A model integration whose tokens kept flowing after the project moved on. We bring FinOps discipline and AI token governance together in a single practice — because the pattern is the same, and separating them means solving half the problem.",
         "29% of enterprise cloud spend is wasted annually — a rate held between 27–32% every year since 2019. We build the visibility and ownership model that changes that permanently.",
@@ -102,7 +101,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "MULTI-CLOUD RESILIENCE ENGINEERING",
-      heading: "One vendor's outage shouldn't be your outage.",
+      heading: "Design Infrastructure That Survives Disruption.",
       body: [
         "Most multi-cloud environments grew organically — a workload here, an acquisition there. The result is an estate that runs across clouds without being designed for it. We architect for portability, failover, and resilience across AWS, Azure, and GCP — so your infrastructure can absorb disruption at the provider level without passing it to your business.",
         "73% of organizations now run hybrid or multi-cloud environments. Most weren't designed for it from day one.",
@@ -115,7 +114,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "AUTONOMOUS CLOUD OPERATIONS & AI/MLOPS",
-      heading: "Your team didn't sign up to babysit infrastructure.",
+      heading: "Reduce Operational Noise. Increase Reliability.",
       body: [
         "Monitoring alerts that fire at 2am. Scaling decisions made manually. MLOps pipelines that require human intervention at every stage. We implement self-healing infrastructure, intelligent observability, and AI-assisted operations so your engineers focus on architecture and business logic — not keeping the lights on.",
         "AIOps and MLOps convergence is now the primary DevOps investment priority for enterprises scaling AI workloads.",
@@ -128,7 +127,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "CLOUD-HOSTED AI GOVERNANCE & COMPLIANCE",
-      heading: "Govern the models. Own the outcomes.",
+      heading: "AI Governance for a Regulated Future.",
       body: [
         "Regulatory pressure on AI is accelerating — the EU AI Act, state-level legislation, and sector-specific requirements are arriving faster than most governance frameworks were designed to absorb. We implement model lifecycle controls, audit trails, policy enforcement, and compliance architecture directly into your cloud environment.",
         "47% of large enterprises now have a dedicated AI governance team or leader — up sharply as regulatory requirements moved from horizon to reality.",
@@ -141,7 +140,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "CLOUD SECURITY & COMPLIANCE FOR AI",
-      heading: "Be the one in the room who already knows the answer.",
+      heading: "Policy-Driven Security for Modern Cloud.",
       body: [
         "Security posture in AI-era cloud environments isn't just about perimeter controls. It's about zero-trust architecture, DevSecOps pipelines that enforce policy at every deployment, and AI-specific security patterns for inference endpoints and model access. Defensible by design, not by documentation.",
         "Cloud security and AI-specific compliance controls rank as the top buyer concern in enterprise cloud engagements — above cost optimization and above performance.",
@@ -153,7 +152,7 @@ const accordionItems: AccordionItem[] = [
 const howCards = [
   {
     title: "Your team stays in the driver's seat.",
-    body: "We work alongside your engineers — not instead of them. Architecture decisions, tooling choices, and operational patterns are built with your team's input, not handed down.",
+    body: "We work alongside your engineers, not instead of them. Architecture decisions, tooling choices, and operational patterns are built with your team's input, not handed down.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -183,7 +182,7 @@ const howCards = [
   },
   {
     title: "Knowledge transfers as we build.",
-    body: "Every session is a working session. Every optimization is explained. Your engineers leave each phase understanding what was built and why.",
+    body: "Every session is a working session. Every optimization is explained. Your engineers leave each phase understanding what was built and why, not dependent on us to maintain it..",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -213,7 +212,7 @@ const howCards = [
   },
   {
     title: "We work within your existing cloud governance.",
-    body: "We assess what's already in place, strengthen it, and build on it — so your organization's processes stay intact while your capability grows.",
+    body: "We assess what's already in place, strengthen it, and build on it, so your organization's processes stay intact while your capability grows.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -243,7 +242,7 @@ const howCards = [
   },
   {
     title: "The optimization holds after we leave.",
-    body: "We build the hygiene practices, not just the outcome. FinOps discipline, cost attribution, and governance patterns are operational habits your team carries forward.",
+    body: "We build the hygiene practices, not just the outcome. FinOps discipline, cost attribution, and governance patterns are operational habits your team carries forward, not dashboards that gather dust.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -284,13 +283,13 @@ const proofCards = [
     tags: "MARKETING • ANALYTICS & VOICE",
     title: "Cloud-Based Analytics and Voice-Driven Brand Insights",
     excerpt:
-      "A cloud-based data visualization and voice-enabled experience was prototyped to help marketers access brand performance insights faster and more intuitively — reducing analysis time from days to minutes.",
+      "A cloud-based data visualization and voice-enabled experience was prototyped to help marketers access brand performance insights faster and more intuitively, reducing analysis time from days to minutes.",
   },
   {
     tags: "HEALTHCARE • ARCHITECTURE DESIGN",
     title: "Proof of Concept Minimizes Project Risk",
     excerpt:
-      "A cloud-based reference architecture was designed and validated to reduce risk in a multi-million-dollar healthcare digital transformation initiative — before a single production line was written.",
+      "A cloud-based reference architecture was designed and validated to reduce risk in a multi-million-dollar healthcare digital transformation initiative, before a single production line was written.",
   },
 ];
 
@@ -430,7 +429,7 @@ export default function CloudModernization() {
                     margin: 0,
                   }}
                 >
-                  Complexity crept in quietly — through architectural decisions
+                  Complexity crept in quietly, through architectural decisions
                   that made sense at the time, containerized environments that
                   multiplied infrastructure overhead, and AI workloads nobody
                   fully priced. We work alongside your team to untangle what's
@@ -449,13 +448,13 @@ export default function CloudModernization() {
                 >
                   <Button
                     variant="primary"
-                    label="Show us the Bill"
+                    label="Show us the bill"
                     onClick={() => setFormOpen(true)}
                   />
                   <Button
                     variant="secondary"
-                    label="See How We Work"
-                    href="#"
+                    label="See how we work"
+                    href="/case-studies"
                   />
                 </div>
               </FadeUp>
@@ -593,8 +592,8 @@ export default function CloudModernization() {
                   }}
                 >
                   {[
-                    "The move from monolithic systems to microservices and containerized architectures wasn't a mistake — it was the right call, endorsed by every major platform and best-practice framework. What nobody fully modeled was the operational weight that came with it. More services meant more infrastructure to provision, monitor, patch, and govern. Complexity accumulated quietly, one well-intentioned architectural decision at a time.",
-                    "AI has added an entirely new layer to an environment already carrying more than it showed. Inference endpoints, vector databases, GPU compute, and token consumption don't behave like traditional workloads. We work alongside your team to bring visibility to what's running, governance to what's being added, and architecture that can carry both — without starting over.",
+                    "The move from monolithic systems to microservices and containerized architectures wasn't a mistake, it was the right call, endorsed by every major platform and best-practice framework. What nobody fully modeled was the operational weight that came with it. More services meant more infrastructure to provision, monitor, patch, and govern. Complexity accumulated quietly, one well-intentioned architectural decision at a time.",
+                    "AI has added an entirely new layer to an environment already carrying more than it showed. Inference endpoints, vector databases, GPU compute, and token consumption don't behave like traditional workloads. We work alongside your team to bring visibility to what's running, governance to what's being added, and architecture that can carry both, without starting over and without leaving your engineers to figure it out alone.",
                   ].map((p, i) => (
                     <p
                       key={i}
@@ -625,15 +624,15 @@ export default function CloudModernization() {
                 {[
                   {
                     num: "29%",
-                    desc: "of enterprise cloud spend is wasted annually — a rate held between 27–32% every year since 2019, ticked up in 2026 as AI workloads added new cost complexity.",
+                    desc: "of enterprise cloud spend is wasted annually, a rate held between 27–32% every year since 2019, ticked up in 2026 as AI workloads added new cost complexity.",
                   },
                   {
                     num: "73%",
-                    desc: "of organizations run hybrid or multi-cloud — most weren't architecturally designed for it from the start.",
+                    desc: "of organizations run hybrid or multi-cloud, most weren't architecturally designed for it from the start.",
                   },
                   {
                     num: "84%",
-                    desc: "of enterprises report AI costs cutting gross margins — only 15% can forecast those costs within ±10%.",
+                    desc: "of enterprises report AI costs cutting gross margins, only 15% can forecast those costs within ±10%.",
                   },
                   {
                     num: "Zero",
@@ -724,7 +723,7 @@ export default function CloudModernization() {
                 }}
               >
                 {[
-                  "The pattern is familiar: a consultant reduces the bill, optimizes the architecture, hands off runbooks — and six months later the costs are back. Not because the work was wrong. Because the capability didn't transfer. We build embedded into your team, not alongside it. Every FinOps practice, every governance layer, every automation — your engineers are in the room, learning as it happens.",
+                  "The pattern is familiar: a consultant reduces the bill, optimizes the architecture, hands off runbooks and six months later the costs are back. Not because the work was wrong. Because the capability didn't transfer. We build embedded into your team, not alongside it. Every FinOps practice, every governance layer, every automation, your engineers are in the room, learning as it happens.",
                   "We've maintained a 90%+ client retention rate not because engagements are sticky, but because the outcomes are. More than half our cloud engagements extend because clients want to go deeper, not because they have to.",
                 ].map((p, i) => (
                   <p
@@ -1019,10 +1018,10 @@ export default function CloudModernization() {
         <CTABanner
           size="large"
           label="LET'S WORK ON IT TOGETHER"
-          heading="Ready to accelerate your digital & AI journey?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session →"
-          secondaryCta="Contact Us"
+          heading="Bring us your toughest cloud problem."
+          body="We'll invest two days understanding your environment , your architecture, your cost profile, your team's current capabilities , and come back within a week with a concrete approach. No proposal theater. No 200-slide assessment deck. Just clarity on what's actually happening and what to do about it."
+          primaryCta="Bring us your problems"
+          secondaryCta="Explore solution"
           secondaryHref="/contact"
           style={{ width: "100%", margin: 0 }}
         />
@@ -1066,4 +1065,3 @@ export default function CloudModernization() {
     </>
   );
 }
-

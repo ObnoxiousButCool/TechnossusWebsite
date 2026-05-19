@@ -76,6 +76,11 @@ export function Button({
         onMouseLeave={() => setIsHovered(false)}
       >
         <span>{content ?? "Explore Solutions"}</span>
+        <img
+          alt=""
+          src={imgArrowForward}
+          style={{ width: 24, height: 24, display: "block", flexShrink: 0 }}
+        />
       </Tag>
     );
   }
