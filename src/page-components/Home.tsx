@@ -85,6 +85,7 @@ export default function Home() {
   const { width, isMobile, isTablet } = useBreakpoint();
   const sectionGap = isMobile ? 48 : isTablet ? 60 : 60;
   const isQuickPickScrollable = width < 1280;
+  const shouldCenterQuickPicks = width >= 1024;
   const isAiStudioTablet = !isMobile && width < 1280;
   const shouldStackAiStudio = isMobile || isAiStudioTablet;
   const shouldShowStatsImage = !isMobile;
@@ -171,13 +172,13 @@ export default function Home() {
     : {};
   const whyTechnossusCardStyle: React.CSSProperties = shouldPeekCards
     ? {
-        flex: `0 0 ${isMobile ? '92%' : '70%'}`,
+        flex: `0 0 ${isMobile ? '92%' : '40%'}`,
         scrollSnapAlign: 'start',
       }
     : {};
   const testimonialPeekCardStyle: React.CSSProperties = shouldPeekCards
     ? {
-        flex: `0 0 ${isMobile ? '76%' : '52%'}`,
+        flex: `0 0 ${isMobile ? '88%' : '52%'}`,
         scrollSnapAlign: 'start',
       }
     : {};
@@ -195,8 +196,10 @@ export default function Home() {
     : {};
   const aiStudioCardStyle: React.CSSProperties = shouldStackAiStudio
     ? {
-        flex: '0 0 90%',
+        flex: `0 0 ${isMobile ? '90%' : '40%'}`,
         scrollSnapAlign: 'start',
+        alignSelf: 'stretch',
+        display: 'flex',
       }
     : {};
   const heroSlides = [
@@ -576,8 +579,8 @@ export default function Home() {
                   </div>
                   <div data-home-scroll style={{
                     display: 'flex', alignItems: 'center',
-                    justifyContent: isQuickPickScrollable ? 'flex-start' : 'center',
-                    gap: isMobile ? 10 : 16,
+                    justifyContent: shouldCenterQuickPicks ? 'center' : 'flex-start',
+                    gap: isMobile ? 8 : isQuickPickScrollable ? 10 : 16,
                     flexWrap: isQuickPickScrollable ? 'nowrap' : 'wrap',
                     overflowX: isQuickPickScrollable ? 'auto' : undefined,
                     overflowY: 'hidden',
@@ -587,11 +590,11 @@ export default function Home() {
                     {quickPickLinks.map((chip) => (
                       <button key={chip.label} onClick={() => router.push(chip.href)} style={{
                         display: 'inline-flex', alignItems: 'center',
-                        height: isMobile ? 42 : 48,
-                        padding: isMobile ? '0 16px' : '0 20px',
+                        height: isMobile ? 42 : isQuickPickScrollable ? 44 : 48,
+                        padding: isMobile ? '0 14px' : isQuickPickScrollable ? '0 16px' : '0 20px',
                         borderRadius: 37,
                         background: '#383838', border: 'none',
-                        fontFamily: sans, fontSize: isMobile ? 14 : 16, fontWeight: 500,
+                        fontFamily: sans, fontSize: isMobile ? 12 : isQuickPickScrollable ? 14 : 16, fontWeight: 500,
                         color: '#fff', cursor: 'pointer', lineHeight: '24px',
                         whiteSpace: 'nowrap',
                         flex: '0 0 auto',
@@ -729,7 +732,7 @@ export default function Home() {
                 flexDirection: shouldStackAiStudio ? 'column' : 'row',
                 gap: isMobile ? 32 : isAiStudioTablet ? 36 : 52,
                 alignItems: 'flex-start',
-                padding: isMobile ? '24px 0 0' : '40px 0 0',
+                padding: isMobile ? '24px 0 0' : '0px 0 0',
                 marginBottom: 36,
               }}
             >
@@ -791,6 +794,9 @@ export default function Home() {
                         paddingTop: 12,
                         paddingBottom: 12,
                         boxSizing: 'border-box',
+                        height: shouldStackAiStudio ? '100%' : undefined,
+                        display: 'flex',
+                        flexDirection: 'column',
                       }}
                     >
                       <Image
@@ -963,19 +969,19 @@ DENIALS 11% → 9% ON $4B REVENUE"
       {/* ── WHY TECHNOSSUS ───────────────────────────────────────────────────── */}
       <section style={sectionBlock('#fff')}>
         <div style={inner}>
-          <FadeUp duration={500}><Tag label="INSIGHTS" style={{marginBottom: 16}} /></FadeUp>
+          <FadeUp duration={500}><Tag label="TECHNOSSUS" style={{marginBottom: 16}} /></FadeUp>
           <div style={{ background: dark2, position: 'relative', overflow: 'hidden', width: '100%' }}>
             {!isMobile && <CornerTL />}
             {!isMobile && <CornerBR />}
-            <div style={panelInner}>
+            <div style={{ ...panelInner, padding: isMobile ? '40px 20px' : width < 1280 ? '56px 56px' : panelInner.padding }}>
               <FadeUp>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 0, marginBottom: 36 }}>
                   <h2 style={{
                     fontFamily: serif,
                     fontSize: shSize, lineHeight: shLine,
-                    fontWeight: 500, color: red, margin: 0,
+                    fontWeight: 500, color: '#FFFFFF', margin: 0,
                   }}>
-                    Why Technossus
+                    Why <span style={{ color: red }}>Technossus</span>
                   </h2>
                   <p style={{
                     fontFamily: sans, fontSize: isMobile ? 15 : 18, fontWeight: 500,
@@ -1080,7 +1086,6 @@ DENIALS 11% → 9% ON $4B REVENUE"
             primaryCta="Schedule a Strategy Session"
             secondaryCta="Contact Us"
             onSecondary={() => router.push('/contact')}
-            centerOnMobile
             style={{ width: '100%', maxWidth: 'none' }}
           />
         </div>

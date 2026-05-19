@@ -131,6 +131,7 @@ export function MainHeader({
 }: MainHeaderProps) {
   const { width, isMobile } = useBreakpoint();
   const useMobileNav = isMobile || width < 1280;
+  const headerPaddingX = isMobile ? 20 : width < 1024 ? 32 : 80;
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [dropdownMounted, setDropdownMounted] = useState<string | null>(null);
@@ -288,10 +289,11 @@ export function MainHeader({
             alignItems: 'center',
             justifyContent: 'center',
             paddingBottom: 1,
-            paddingLeft: 96,
-            paddingRight: 96,
+            paddingLeft: headerPaddingX,
+            paddingRight: headerPaddingX,
             width: '100%',
-            maxWidth: '100%',
+            maxWidth: 1440,
+            margin: '0 auto',
             boxSizing: 'border-box',
             position: 'relative',
           }}
@@ -441,12 +443,13 @@ export function MainHeader({
           >
             <div
               style={{
-                maxWidth: 1248,
+                maxWidth: 1440,
                 margin: '0 auto',
-                padding: '0 96px',
+                padding: `0 ${headerPaddingX}px`,
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
                 gap: '40px 80px',
+                boxSizing: 'border-box',
               }}
             >
               {active.children.map((child) => (
@@ -466,9 +469,11 @@ export function MainHeader({
             justifyContent: 'center',
             height: 80,
             paddingBottom: 1,
-            paddingLeft: 20,
-            paddingRight: 20,
+            paddingLeft: headerPaddingX,
+            paddingRight: headerPaddingX,
             width: '100%',
+            maxWidth: 1440,
+            margin: '0 auto',
             boxSizing: 'border-box',
           }}
         >
@@ -507,8 +512,8 @@ export function MainHeader({
             alignItems: 'center',
             paddingBottom: 25,
             paddingTop: 24,
-            paddingLeft: 20,
-            paddingRight: 20,
+            paddingLeft: headerPaddingX,
+            paddingRight: headerPaddingX,
             borderBottom: '1px solid #E5E7EB',
             width: '100%',
             maxWidth: '100%',

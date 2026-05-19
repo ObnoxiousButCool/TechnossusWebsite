@@ -190,7 +190,7 @@ export function Card(props: CardProps) {
           alignItems: 'flex-start',
           backgroundColor: '#1E1E1E',
           border: '1px solid #5C5C5C',
-          padding: 33,
+          padding: isMobile ? 24 : 33,
           width: '100%',
           boxSizing: 'border-box',
           cursor: hoverEnabled ? 'pointer' : 'default',

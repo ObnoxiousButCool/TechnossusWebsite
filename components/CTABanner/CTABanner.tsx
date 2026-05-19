@@ -74,6 +74,7 @@ export function CTABanner({
   const shouldCenterMobile = isMobile && centerOnMobile;
   const shouldStretchSmallMobile = isMobile && fullWidthMobileAction;
   const shouldUseTabletLargeLayout = !isMobile && width < 1280;
+  const shouldCompactSmallCta = fullWidthMobileAction && width < 1280;
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -118,9 +119,11 @@ export function CTABanner({
           flexDirection: "column",
           alignItems: shouldCenterMobile ? "center" : "flex-start",
           padding: isMobile
-            ? shouldCenterMobile ? "36px 16px" : "40px 24px"
-            : isTablet
-              ? "48px 40px"
+            ? "40px 32px"
+            : shouldUseTabletLargeLayout
+              ? "48px 24px"
+              : isTablet
+                ? "48px 40px"
               : "56px 68px",
           width: isMobile
             ? "calc(100% - 40px)"
@@ -253,8 +256,8 @@ export function CTABanner({
               style={{
                 fontFamily: serif,
                 fontWeight: 600,
-                fontSize: isMobile ? 28 : isTablet ? 30 : 32,
-                lineHeight: isMobile ? "34px" : "36px",
+                fontSize: isMobile ? 24 : isTablet ? 30 : 32,
+                lineHeight: isMobile ? "30px" : "36px",
                 color: "#FFFFFF",
                 margin: 0,
                 width: "100%",
@@ -268,8 +271,8 @@ export function CTABanner({
                 style={{
                   fontFamily: sans,
                   fontWeight: 500,
-                  fontSize: isMobile ? 15 : 16,
-                  lineHeight: isMobile ? "22px" : "24px",
+                  fontSize: isMobile ? 14 : 16,
+                  lineHeight: isMobile ? "20px" : "24px",
                   color: "#F5F5F5",
                   margin: 0,
                   width: "100%",
@@ -465,8 +468,8 @@ export function CTABanner({
             style={{
               fontFamily: serif,
               fontWeight: 600,
-              fontSize: isMobile ? 22 : isTablet ? 26 : 32,
-              lineHeight: isMobile ? "30px" : "36px",
+              fontSize: shouldCompactSmallCta ? (isMobile ? 18 : 20) : isMobile ? 22 : isTablet ? 26 : 32,
+              lineHeight: shouldCompactSmallCta ? (isMobile ? "26px" : "28px") : isMobile ? "30px" : "36px",
               color: "#FFFFFF",
               margin: 0,
             }}
@@ -478,8 +481,8 @@ export function CTABanner({
               style={{
                 fontFamily: sans,
                 fontWeight: 500,
-                fontSize: isMobile ? 14 : 18,
-                lineHeight: "24px",
+                fontSize: shouldCompactSmallCta ? (isMobile ? 12 : 13) : isMobile ? 14 : 18,
+                lineHeight: shouldCompactSmallCta ? (isMobile ? "18px" : "20px") : "24px",
                 color: "#F5F5F5",
                 margin: 0,
               }}
