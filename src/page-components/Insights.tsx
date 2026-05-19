@@ -1,22 +1,27 @@
-'use client';
+"use client";
 
-import React, { useState, useRef, useEffect } from 'react';
-import { Breadcrumb } from '../../components/Breadcrumb';
-import { Tag } from '../../components/Tag';
-import { CTABanner } from '../../components/CTABanner';
-import { FadeUp } from '../../components/Animate/FadeUp';
-import { useBreakpoint } from '../../ts/breakpoints';
+import React, { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { Breadcrumb } from "../../components/Breadcrumb";
+import { Tag } from "../../components/Tag";
+import { Button } from "../../components/Button";
+import { CTABanner } from "../../components/CTABanner";
+import { ContactFormPopUp } from "../../components/ContactFormPopUp";
+import { FadeUp } from "../../components/Animate/FadeUp";
+import { useBreakpoint } from "../../ts/breakpoints";
+import { getContactFormTopicForRoute } from "../../components/CTABanner/contactFormTopics";
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
-const red = '#ED2939';
-const dark1 = '#1B1B1B';
+const red = "#ED2939";
+const black = "#1E1E1E";
+const dark1 = "#1B1B1B";
 
 // ─── Asset URLs ───────────────────────────────────────────────────────────────
-const imgHero = '/assets/d16e5b610d1fff4d128bb7e9580d630eb3fa03e8.png';
-const imgCardDefault = '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png';
-const imgChevron = '/assets/83feb004fa8d4ad578fcccdd2d4ee67a5041135b.svg';
+const imgHero = "/assets/d16e5b610d1fff4d128bb7e9580d630eb3fa03e8.png";
+const imgCardDefault = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
+const imgChevron = "/assets/83feb004fa8d4ad578fcccdd2d4ee67a5041135b.svg";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 interface CaseStudy {
@@ -30,31 +35,146 @@ interface CaseStudy {
 
 const caseStudies: CaseStudy[] = [
   // Healthcare
-  { tags: 'HEALTHCARE • MOBILE PLATFORM', industry: 'Healthcare', service: 'Product Engineering', title: 'Mobile Platform Increases Company Value for Healthcare Benefits Provider', excerpt: 'A leading healthcare benefits provider needed a mobile strategy to extend services to brokers, employers, and end users. Technossus delivered a scalable platform with seamless data integration across insurers, brokers, and enterprise systems.', slug: 'healthcare-mobile-platform' },
-  { tags: 'HEALTHCARE • CRM INTEGRATION', industry: 'Healthcare', service: 'Product Engineering', title: 'CRM with Complex External Integrations Launches On Time', excerpt: 'A leading healthcare insurance provider needed a CRM integrating data from state and federal platforms under evolving regulatory requirements and a fixed go-live deadline. Delivered on time with real-time access to customer data.' },
-  { tags: 'HEALTHCARE • ALM & GOVERNANCE', industry: 'Healthcare', service: 'Quality Engineering', title: 'ALM Expertise Drives Successful Large-Scale Digital Transformation', excerpt: 'A major U.S. healthcare provider needed to coordinate a complex multi-vendor digital platform transformation. Technossus established enterprise-wide ALM processes and governance frameworks, improving visibility and reducing risk.' },
-  { tags: 'LIFE SCIENCES • CLINICAL PLATFORM', industry: 'Healthcare', service: 'Product Engineering', title: 'Clinical Trial Platform Accelerates Drug Development Timelines', excerpt: 'A leading pharmaceutical company conducting multi-site clinical trials across 30+ countries needed a unified digital platform to manage trial data, patient recruitment, and regulatory compliance from a single source of truth.', slug: 'clinical-trial-platform' },
-  { tags: 'LIFE SCIENCES • LAB PLATFORM', industry: 'Healthcare', service: 'Product Engineering', title: 'Unified Lab Platform Reduces Licensing Costs and Improves Throughput', excerpt: 'Helix replaced three fragmented lab systems with one higher-performing LIMS, reducing licensing fees, eliminating manual labor through standardized integrations, and enabling greater testing throughput without adding staff.' },
-  { tags: 'HEALTHCARE • STREAMING DATA', industry: 'Healthcare', service: 'Data Intelligence & Analytics', title: 'Streaming Analytics Enables Real-Time Visibility Across Patient Flow', excerpt: 'A healthcare organization needed live visibility into patient data as it was generated. A streaming analytics platform now feeds clinical dashboards in real time, enabling immediate action on delays, risks, and bottlenecks.' },
-  { tags: 'HEALTHCARE • REVENUE CYCLE', industry: 'Healthcare', service: 'AI Led Business Transformation', title: 'Revenue Cycle Automation Reduces Denials and Improves Cash Flow', excerpt: 'Intelligent pre-submission validation catches errors before claims are submitted, routes exceptions automatically, and gives finance teams a real-time view from service to payment — improving collections and reducing revenue leakage.' },
+  {
+    tags: "HEALTHCARE • MOBILE PLATFORM",
+    industry: "Healthcare",
+    service: "Product Engineering",
+    title:
+      "Mobile Platform Increases Company Value for Healthcare Benefits Provider",
+    excerpt:
+      "A leading healthcare benefits provider needed a mobile strategy to extend services to brokers, employers, and end users. Technossus delivered a scalable platform with seamless data integration across insurers, brokers, and enterprise systems.",
+    slug: "healthcare-mobile-platform",
+  },
+  {
+    tags: "HEALTHCARE • CRM INTEGRATION",
+    industry: "Healthcare",
+    service: "Product Engineering",
+    title: "CRM with Complex External Integrations Launches On Time",
+    excerpt:
+      "A leading healthcare insurance provider needed a CRM integrating data from state and federal platforms under evolving regulatory requirements and a fixed go-live deadline. Delivered on time with real-time access to customer data.",
+  },
+  {
+    tags: "HEALTHCARE • ALM & GOVERNANCE",
+    industry: "Healthcare",
+    service: "Quality Engineering",
+    title: "ALM Expertise Drives Successful Large-Scale Digital Transformation",
+    excerpt:
+      "A major U.S. healthcare provider needed to coordinate a complex multi-vendor digital platform transformation. Technossus established enterprise-wide ALM processes and governance frameworks, improving visibility and reducing risk.",
+  },
+  {
+    tags: "LIFE SCIENCES • CLINICAL PLATFORM",
+    industry: "Healthcare",
+    service: "Product Engineering",
+    title: "Clinical Trial Platform Accelerates Drug Development Timelines",
+    excerpt:
+      "A leading pharmaceutical company conducting multi-site clinical trials across 30+ countries needed a unified digital platform to manage trial data, patient recruitment, and regulatory compliance from a single source of truth.",
+    slug: "clinical-trial-platform",
+  },
+  {
+    tags: "LIFE SCIENCES • LAB PLATFORM",
+    industry: "Healthcare",
+    service: "Product Engineering",
+    title:
+      "Unified Lab Platform Reduces Licensing Costs and Improves Throughput",
+    excerpt:
+      "Helix replaced three fragmented lab systems with one higher-performing LIMS, reducing licensing fees, eliminating manual labor through standardized integrations, and enabling greater testing throughput without adding staff.",
+  },
+  {
+    tags: "HEALTHCARE • STREAMING DATA",
+    industry: "Healthcare",
+    service: "Data Intelligence & Analytics",
+    title:
+      "Streaming Analytics Enables Real-Time Visibility Across Patient Flow",
+    excerpt:
+      "A healthcare organization needed live visibility into patient data as it was generated. A streaming analytics platform now feeds clinical dashboards in real time, enabling immediate action on delays, risks, and bottlenecks.",
+  },
+  {
+    tags: "HEALTHCARE • REVENUE CYCLE",
+    industry: "Healthcare",
+    service: "AI Led Business Transformation",
+    title: "Revenue Cycle Automation Reduces Denials and Improves Cash Flow",
+    excerpt:
+      "Intelligent pre-submission validation catches errors before claims are submitted, routes exceptions automatically, and gives finance teams a real-time view from service to payment — improving collections and reducing revenue leakage.",
+  },
   // Financial Services
-  { tags: 'FINTECH • MORTGAGE PLATFORM', industry: 'Financial Services', service: 'Product Engineering', title: 'Unified Mortgage Platform Enables Scalable Lending Operations', excerpt: 'A leading financial services organization needed to unify multiple acquired mortgage systems into a single, seamless experience. Technossus built a unified platform connecting fragmented systems, improving data flow and simplifying workflows.' },
-  { tags: 'INVESTMENT BANKING • DATA', industry: 'Financial Services', service: 'Data Intelligence & Analytics', title: 'Automated Data Validation Improves Decision Confidence', excerpt: 'A global investment bank depended on manual validation of financial dashboards, resulting in slow reporting cycles. An automated validation framework now continuously tests data across systems, automating 95% of validation scenarios.' },
-  { tags: 'INSURANCE • DIGITAL EXPERIENCE', industry: 'Financial Services', service: 'Digital Experience Design', title: 'Insurance Brokerage Achieves 30% Faster Quote Turnaround', excerpt: 'A leading insurance broker lacked a fast, intuitive way to generate quotes. A mobile-first QuoteLite portal with real-time quoting capabilities reduced turnaround time by ~30% and improved broker productivity.' },
+  {
+    tags: "FINTECH • MORTGAGE PLATFORM",
+    industry: "Financial Services",
+    service: "Product Engineering",
+    title: "Unified Mortgage Platform Enables Scalable Lending Operations",
+    excerpt:
+      "A leading financial services organization needed to unify multiple acquired mortgage systems into a single, seamless experience. Technossus built a unified platform connecting fragmented systems, improving data flow and simplifying workflows.",
+  },
+  {
+    tags: "INVESTMENT BANKING • DATA",
+    industry: "Financial Services",
+    service: "Data Intelligence & Analytics",
+    title: "Automated Data Validation Improves Decision Confidence",
+    excerpt:
+      "A global investment bank depended on manual validation of financial dashboards, resulting in slow reporting cycles. An automated validation framework now continuously tests data across systems, automating 95% of validation scenarios.",
+  },
+  {
+    tags: "INSURANCE • DIGITAL EXPERIENCE",
+    industry: "Financial Services",
+    service: "Digital Experience Design",
+    title: "Insurance Brokerage Achieves 30% Faster Quote Turnaround",
+    excerpt:
+      "A leading insurance broker lacked a fast, intuitive way to generate quotes. A mobile-first QuoteLite portal with real-time quoting capabilities reduced turnaround time by ~30% and improved broker productivity.",
+  },
   // HiTech & SaaS
-  { tags: 'HEALTHTECH • PRODUCT REDESIGN', industry: 'HiTech / SaaS', service: 'Digital Experience Design', title: 'Connected Product Experience Improves Adoption — App Rating 1.4 to 3.4', excerpt: 'A migraine treatment companion app was redesigned around real user conditions. Onboarding steps reduced from 13 to 7. Bluetooth reliability re-engineered. App rating improved from 1.4 to 3.4.' },
-  { tags: 'SECURITY • COMPUTER VISION', industry: 'HiTech / SaaS', service: 'AI Led Business Transformation', title: 'Real-Time Visual Intelligence Enables 10ms Plate Recognition', excerpt: 'An edge-to-alert computer vision pipeline ingested live video from cameras, drones, and moving patrol cars — detecting vehicles, extracting license plate data via OCR, and matching against watchlist databases in near real time.' },
-  { tags: 'GOVTECH • WORKFLOW AUTOMATION', industry: 'HiTech / SaaS', service: 'AI Led Business Transformation', title: 'Workflow Automation Clears 100% of Operational Backlog in 24 Hours', excerpt: 'A high-volume traffic offence reporting workflow was automated from email intake to PDF review, validation, API lookups, and system submission — clearing the entire historical backlog in a single 24-hour cycle with 1000% efficiency improvement.' },
+  {
+    tags: "HEALTHTECH • PRODUCT REDESIGN",
+    industry: "HiTech / SaaS",
+    service: "Digital Experience Design",
+    title:
+      "Connected Product Experience Improves Adoption — App Rating 1.4 to 3.4",
+    excerpt:
+      "A migraine treatment companion app was redesigned around real user conditions. Onboarding steps reduced from 13 to 7. Bluetooth reliability re-engineered. App rating improved from 1.4 to 3.4.",
+  },
+  {
+    tags: "SECURITY • COMPUTER VISION",
+    industry: "HiTech / SaaS",
+    service: "AI Led Business Transformation",
+    title: "Real-Time Visual Intelligence Enables 10ms Plate Recognition",
+    excerpt:
+      "An edge-to-alert computer vision pipeline ingested live video from cameras, drones, and moving patrol cars — detecting vehicles, extracting license plate data via OCR, and matching against watchlist databases in near real time.",
+  },
+  {
+    tags: "GOVTECH • WORKFLOW AUTOMATION",
+    industry: "HiTech / SaaS",
+    service: "AI Led Business Transformation",
+    title: "Workflow Automation Clears 100% of Operational Backlog in 24 Hours",
+    excerpt:
+      "A high-volume traffic offence reporting workflow was automated from email intake to PDF review, validation, API lookups, and system submission — clearing the entire historical backlog in a single 24-hour cycle with 1000% efficiency improvement.",
+  },
 ];
 
-const industries = ['Healthcare', 'Financial Services', 'HiTech / SaaS'];
-const services = ['AI Led Business Transformation', 'Data Intelligence & Analytics', 'Digital Experience Design', 'Product Engineering', 'Quality Engineering', 'Cloud Consulting & Support'];
+const industries = ["Healthcare", "Financial Services", "HiTech / SaaS"];
+const services = [
+  "AI Led Business Transformation",
+  "Data Intelligence & Analytics",
+  "Digital Experience Design",
+  "Product Engineering",
+  "Quality Engineering",
+  "Cloud Consulting & Support",
+];
 
 const PAGE_SIZE = 6;
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function Insights() {
   const { isMobile, isTablet } = useBreakpoint();
+  const pathname = usePathname();
+  const [formOpen, setFormOpen] = useState(false);
+  const resolvedContactTopic =
+    getContactFormTopicForRoute(pathname) ?? "Case Studies";
+
+  useEffect(() => {
+    document.body.style.overflow = formOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [formOpen]);
 
   const [selectedIndustry, setSelectedIndustry] = useState<string | null>(null);
   const [selectedService, setSelectedService] = useState<string | null>(null);
@@ -68,20 +188,26 @@ export default function Insights() {
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClick(e: MouseEvent) {
-      if (industryRef.current && !industryRef.current.contains(e.target as Node)) {
+      if (
+        industryRef.current &&
+        !industryRef.current.contains(e.target as Node)
+      ) {
         setIndustryOpen(false);
       }
-      if (serviceRef.current && !serviceRef.current.contains(e.target as Node)) {
+      if (
+        serviceRef.current &&
+        !serviceRef.current.contains(e.target as Node)
+      ) {
         setServiceOpen(false);
       }
     }
-    document.addEventListener('mousedown', handleClick);
-    return () => document.removeEventListener('mousedown', handleClick);
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const industry = params.get('industry');
+    const industry = params.get("industry");
 
     if (industry && industries.includes(industry)) {
       setSelectedIndustry(industry);
@@ -90,7 +216,7 @@ export default function Insights() {
   }, []);
 
   // Filter logic
-  const filtered = caseStudies.filter(cs => {
+  const filtered = caseStudies.filter((cs) => {
     if (selectedIndustry && cs.industry !== selectedIndustry) return false;
     if (selectedService && cs.service !== selectedService) return false;
     return true;
@@ -106,27 +232,29 @@ export default function Insights() {
 
   // ─── Layout helpers ────────────────────────────────────────────────────────
   const sectionGap = isMobile ? 48 : isTablet ? 60 : 80;
-  const horizontalPadding = isMobile ? '0 16px' : isTablet ? '0 32px' : '0 80px';
+  const horizontalPadding = isMobile
+    ? "0 16px"
+    : isTablet
+      ? "0 32px"
+      : "0 80px";
 
   const inner: React.CSSProperties = {
     maxWidth: 1440,
-    margin: '0 auto',
+    margin: "0 auto",
     padding: horizontalPadding,
   };
 
-  const heroPadding = isMobile ? '32px 16px 0' : isTablet ? '40px 32px 0' : '40px 80px 0';
-
-  const cols3 = isMobile ? '1fr' : isTablet ? 'repeat(2,1fr)' : 'repeat(3,1fr)';
-  const cardGap = isMobile ? 24 : 48;
+  const cols3 = isMobile ? "1fr" : isTablet ? "repeat(2,1fr)" : "repeat(3,1fr)";
+  const cardGap = isMobile ? 24 : 20;
 
   // ─── Dropdown style helpers ────────────────────────────────────────────────
   const dropdownMenuStyle: React.CSSProperties = {
-    position: 'absolute',
-    top: '100%',
+    position: "absolute",
+    top: "100%",
     left: 0,
-    background: '#fff',
-    border: '1px solid #E8E8E8',
-    boxShadow: '0 4px 16px rgba(0,0,0,0.1)',
+    background: "#fff",
+    border: "1px solid #E8E8E8",
+    boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
     zIndex: 100,
     minWidth: 200,
     marginTop: 4,
@@ -134,111 +262,123 @@ export default function Insights() {
 
   function optionStyle(active: boolean): React.CSSProperties {
     return {
-      display: 'block',
-      width: '100%',
-      textAlign: 'left',
-      padding: '12px 16px',
+      display: "block",
+      width: "100%",
+      textAlign: "left",
+      padding: "12px 16px",
       fontFamily: sans,
       fontSize: 14,
-      border: 'none',
-      cursor: 'pointer',
-      color: active ? red : '#383838',
-      background: active ? '#F5F5F5' : 'transparent',
+      border: "none",
+      cursor: "pointer",
+      color: active ? black : "#383838",
+      background: active ? "#F5F5F5" : "transparent",
       fontWeight: active ? 600 : 500,
-      boxSizing: 'border-box',
+      boxSizing: "border-box",
     };
   }
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────────────────── */}
-      <section style={{ background: '#fff' }}>
+      {/* ── HERO ── */}
+      <section style={{ background: "#fff" }}>
         <div
           style={{
             maxWidth: 1440,
-            margin: '0 auto',
-            padding: heroPadding,           // '40px 80px 0' on desktop — the 40px IS the gap from header
-            boxSizing: 'border-box',
+            margin: "0 auto",
+            padding: isMobile
+              ? "32px 16px 48px"
+              : isTablet
+                ? "40px 32px 60px"
+                : "40px 80px 80px",
           }}
         >
-          {/* Breadcrumb sits here — top of container, 40px below header */}
           <Breadcrumb
             items={[
-              { label: 'Home', href: '/' },
-              { label: 'Insights', active: true },
+              { label: "Home", href: "/" },
+              { label: "Insights", active: true },
             ]}
           />
-
-          {/* Hero flex row — pushed down with marginTop */}
           <div
             style={{
-              display: 'flex',
-              flexDirection: isMobile ? 'column' : 'row',
-              alignItems: isMobile ? 'flex-start' : 'center',
-              gap: isMobile ? 32 : isTablet ? 40 : 80,
-              marginTop: isMobile ? 24 : 40,   // space between breadcrumb and hero content
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: isMobile ? "flex-start" : "center",
+              gap: isMobile ? 32 : 60,
+              marginTop: 40,
             }}
           >
-            {/* Left: text — Breadcrumb removed from here */}
             <div
               style={{
-                flex: '1 1 0',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 24,
-                minWidth: 0,
+                flex: 2,
+                display: "flex",
+                flexDirection: "column",
+                gap: 16,
               }}
             >
               <FadeUp>
                 <h1
                   style={{
                     fontFamily: serif,
-                    fontWeight: 600,
-                    fontSize: isMobile ? 28 : isTablet ? 40 : 48,
-                    lineHeight: isMobile ? '36px' : isTablet ? '48px' : '56px',
-                    color: '#1E1E1E',
+                    fontWeight: 500,
+                    fontSize: isMobile ? 26 : isTablet ? 34 : 40,
+                    lineHeight: isMobile ? "34px" : isTablet ? "42px" : "52px",
+                    color: "#424242",
                     margin: 0,
                   }}
                 >
-                  Real outcomes, delivered with{' '}
-                  <span style={{ color: red }}>precision.</span>
+                  Can you really trust the market to make your decisions{" "}
+                  <span style={{ color: red }}>for you?</span>
                 </h1>
               </FadeUp>
-
               <FadeUp delay={80}>
                 <p
                   style={{
                     fontFamily: sans,
+                    fontSize: isMobile ? 14 : 18,
                     fontWeight: 500,
-                    fontSize: 18,
-                    lineHeight: '24px',
-                    color: '#5C5C5C',
+                    lineHeight: 1.7,
+                    color: "#1E1E1E",
                     margin: 0,
                   }}
                 >
-                  Explore how Technossus has helped healthcare, financial services, and technology organizations solve their most complex engineering challenges.
+                  Explore practical thinking on product, cloud, data, AI, and
+                  engineering strategy. Written for teams trying to move faster,
+                  govern better, and make smarter bets through all the noise.
                 </p>
               </FadeUp>
+              <FadeUp delay={120}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
+                  <Button
+                    variant="primary"
+                    label="Show us the problem"
+                    onClick={() => setFormOpen(true)}
+                  />
+                  <Button
+                    variant="secondary"
+                    label="See how we work"
+                    href="/case-studies"
+                  />
+                </div>
+              </FadeUp>
             </div>
-
-
-            {/* <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-              <Button variant="primary" label="Talk to Our Team" href="/contact" />
-              <Button variant="secondary" label="Explain Our Work" href="#case-studies" />
-            </div> */}
-
-
-            {/* Right: image — unchanged */}
             {!isMobile && (
-              <div style={{ flexShrink: 0 }}>
+              <div style={{ flex: "0 0 501px", width: 501 }}>
                 <img
                   src={imgHero}
-                  alt="AI digital human"
+                  alt="Insights"
                   style={{
-                    width: isTablet ? 360 : 540,
-                    height: isTablet ? 360 : 540,
-                    objectFit: 'contain',
-                    display: 'block',
+                    width: 501,
+                    maxWidth: "100%",
+                    height: 400,
+                    objectFit: "cover",
+                    display: "block",
                   }}
                 />
               </div>
@@ -247,21 +387,18 @@ export default function Insights() {
         </div>
       </section>
 
-
-
-      {/* ── CASE STUDIES ──────────────────────────────────────────────────────── */}
-      <section id="case-studies" style={{ background: '#fff', marginTop: isMobile ? 40 : 0 }}>
+      {/* ── CASE STUDIES ── */}
+      <section id="case-studies" style={{ background: "#fff" }}>
         <div style={inner}>
-
           {/* Tag */}
           <Tag label="PROOF" />
 
           {/* Filter bar */}
           <div
             style={{
-              display: 'flex',
-              flexWrap: 'wrap',
-              alignItems: 'center',
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
               gap: 8,
               marginTop: 16,
               marginBottom: 48,
@@ -269,60 +406,69 @@ export default function Insights() {
           >
             {/* All Case Studies */}
             <button
-              onClick={() => { setSelectedIndustry(null); setSelectedService(null); }}
+              onClick={() => {
+                setSelectedIndustry(null);
+                setSelectedService(null);
+              }}
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
                 height: 48,
-                padding: '8px 24px',
-                background: (!selectedIndustry && !selectedService) ? red : '#fff',
-                color: (!selectedIndustry && !selectedService) ? '#fff' : red,
-                border: `1px solid ${red}`,
+                padding: "8px 24px",
+                background:
+                  !selectedIndustry && !selectedService ? black : "#fff",
+                color: !selectedIndustry && !selectedService ? "#fff" : black,
+                border: `1px solid ${black}`,
                 fontFamily: sans,
                 fontWeight: 600,
                 fontSize: 14,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                boxSizing: 'border-box',
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                boxSizing: "border-box",
               }}
             >
-              All Case Studies
+              All insights and Industries
             </button>
 
             {/* Industry dropdown */}
-            <div ref={industryRef} style={{ position: 'relative' }}>
+            <div ref={industryRef} style={{ position: "relative" }}>
               <button
-                onClick={() => { setIndustryOpen(o => !o); setServiceOpen(false); }}
+                onClick={() => {
+                  setIndustryOpen((o) => !o);
+                  setServiceOpen(false);
+                }}
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
+                  display: "inline-flex",
+                  alignItems: "center",
                   height: 48,
                   paddingLeft: 24,
                   paddingRight: 18,
-                  background: selectedIndustry ? red : '#fff',
-                  color: selectedIndustry ? '#fff' : red,
-                  border: `1px solid ${red}`,
+                  background: selectedIndustry ? black : "#fff",
+                  color: selectedIndustry ? "#fff" : black,
+                  border: `1px solid ${black}`,
                   fontFamily: sans,
                   fontWeight: selectedIndustry ? 600 : 500,
                   fontSize: 14,
-                  cursor: 'pointer',
+                  cursor: "pointer",
                   gap: 8,
-                  whiteSpace: 'nowrap',
-                  boxSizing: 'border-box',
+                  whiteSpace: "nowrap",
+                  boxSizing: "border-box",
                 }}
               >
-                {selectedIndustry ?? 'Industry'}
+                {selectedIndustry ?? "Industry"}
                 <img
                   src={imgChevron}
                   alt=""
                   style={{
                     width: 16,
                     height: 16,
-                    transform: 'rotate(90deg)',
-                    display: 'block',
+                    transform: "rotate(90deg)",
+                    display: "block",
                     flexShrink: 0,
-                    filter: selectedIndustry ? 'brightness(0) invert(1)' : 'invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)',
+                    // filter: selectedIndustry
+                    //   ? "brightness(0) invert(1)"
+                    //   : "invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)",
                   }}
                 />
               </button>
@@ -331,16 +477,22 @@ export default function Insights() {
                   {selectedIndustry && (
                     <button
                       style={optionStyle(false)}
-                      onClick={() => { setSelectedIndustry(null); setIndustryOpen(false); }}
+                      onClick={() => {
+                        setSelectedIndustry(null);
+                        setIndustryOpen(false);
+                      }}
                     >
                       All Industries
                     </button>
                   )}
-                  {industries.map(ind => (
+                  {industries.map((ind) => (
                     <button
                       key={ind}
                       style={optionStyle(selectedIndustry === ind)}
-                      onClick={() => { setSelectedIndustry(ind); setIndustryOpen(false); }}
+                      onClick={() => {
+                        setSelectedIndustry(ind);
+                        setIndustryOpen(false);
+                      }}
                     >
                       {ind}
                     </button>
@@ -350,38 +502,43 @@ export default function Insights() {
             </div>
 
             {/* Service dropdown */}
-            <div ref={serviceRef} style={{ position: 'relative' }}>
+            <div ref={serviceRef} style={{ position: "relative" }}>
               <button
-                onClick={() => { setServiceOpen(o => !o); setIndustryOpen(false); }}
+                onClick={() => {
+                  setServiceOpen((o) => !o);
+                  setIndustryOpen(false);
+                }}
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
+                  display: "inline-flex",
+                  alignItems: "center",
                   height: 48,
                   paddingLeft: 24,
                   paddingRight: 18,
-                  background: selectedService ? red : '#fff',
-                  color: selectedService ? '#fff' : red,
-                  border: `1px solid ${red}`,
+                  background: selectedService ? black : "#fff",
+                  color: selectedService ? "#fff" : black,
+                  border: `1px solid ${black}`,
                   fontFamily: sans,
                   fontWeight: selectedService ? 600 : 500,
                   fontSize: 14,
-                  cursor: 'pointer',
+                  cursor: "pointer",
                   gap: 8,
-                  whiteSpace: 'nowrap',
-                  boxSizing: 'border-box',
+                  whiteSpace: "nowrap",
+                  boxSizing: "border-box",
                 }}
               >
-                {selectedService ?? 'Service'}
+                {selectedService ?? "Service"}
                 <img
                   src={imgChevron}
                   alt=""
                   style={{
                     width: 16,
                     height: 16,
-                    transform: 'rotate(90deg)',
-                    display: 'block',
+                    transform: "rotate(90deg)",
+                    display: "block",
                     flexShrink: 0,
-                    filter: selectedService ? 'brightness(0) invert(1)' : 'invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)',
+                    // filter: selectedService
+                    //   ? "brightness(0) invert(1)"
+                    //   : "invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)",
                   }}
                 />
               </button>
@@ -390,16 +547,22 @@ export default function Insights() {
                   {selectedService && (
                     <button
                       style={optionStyle(false)}
-                      onClick={() => { setSelectedService(null); setServiceOpen(false); }}
+                      onClick={() => {
+                        setSelectedService(null);
+                        setServiceOpen(false);
+                      }}
                     >
                       All Services
                     </button>
                   )}
-                  {services.map(svc => (
+                  {services.map((svc) => (
                     <button
                       key={svc}
                       style={optionStyle(selectedService === svc)}
-                      onClick={() => { setSelectedService(svc); setServiceOpen(false); }}
+                      onClick={() => {
+                        setSelectedService(svc);
+                        setServiceOpen(false);
+                      }}
                     >
                       {svc}
                     </button>
@@ -413,7 +576,7 @@ export default function Insights() {
           {visible.length > 0 ? (
             <div
               style={{
-                display: 'grid',
+                display: "grid",
                 gridTemplateColumns: cols3,
                 gap: cardGap,
               }}
@@ -428,9 +591,9 @@ export default function Insights() {
                 fontFamily: sans,
                 fontSize: 16,
                 fontWeight: 500,
-                color: '#5C5C5C',
-                textAlign: 'center',
-                padding: '48px 0',
+                color: "#5C5C5C",
+                textAlign: "center",
+                padding: "48px 0",
               }}
             >
               No case studies match the selected filters.
@@ -439,16 +602,22 @@ export default function Insights() {
 
           {/* Load More */}
           {hasMore && (
-            <div style={{ display: 'flex', justifyContent: 'center', marginTop: 48 }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                marginTop: 48,
+              }}
+            >
               <button
-                onClick={() => setVisibleCount(c => c + PAGE_SIZE)}
+                onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
+                  display: "inline-flex",
+                  alignItems: "center",
                   gap: 8,
-                  background: 'transparent',
-                  border: 'none',
-                  cursor: 'pointer',
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
                   fontFamily: sans,
                   fontWeight: 600,
                   fontSize: 16,
@@ -463,10 +632,11 @@ export default function Insights() {
                   style={{
                     width: 16,
                     height: 16,
-                    transform: 'rotate(90deg)',
-                    display: 'block',
+                    transform: "rotate(90deg)",
+                    display: "block",
                     flexShrink: 0,
-                    filter: 'invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)',
+                    filter:
+                      "invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)",
                   }}
                 />
               </button>
@@ -475,22 +645,62 @@ export default function Insights() {
         </div>
       </section>
 
-      {/* ── CTA BANNER ────────────────────────────────────────────────────────── */}
-      <section style={{ marginTop: sectionGap }}>
-        <div style={inner}>
-          <CTABanner
-            size="large"
-            label="LET'S WORK ON IT TOGETHER"
-            heading="Ready to become our next success story?"
-            body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-            primaryCta="Schedule a Strategy Session"
-            secondaryCta="Contact Us"
-            style={{ width: '100%', maxWidth: 'none' }}
+      {/* ── CTA BANNER ── */}
+      <div
+        style={{
+          maxWidth: 1440,
+          margin: "0 auto",
+          padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
+          marginTop: isMobile ? 48 : 80,
+        }}
+      >
+        <CTABanner
+          size="large"
+          label="LET'S WORK ON IT TOGETHER"
+          heading="Need a perspective that fits your reality?"
+          body="If one of these ideas connects to a challenge you’re facing, let’s talk through what it means in your context—and what a practical next step could look like."
+          primaryCta="Talk to an Expert"
+          style={{ width: "100%", maxWidth: "100%", margin: 0 }}
+        />
+        <div style={{ height: isMobile ? 48 : 80 }} />
+      </div>
+
+      {/* ── CONTACT FORM MODAL ── */}
+      {formOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setFormOpen(false);
+          }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            backgroundColor: "rgba(0,0,0,0.6)",
+            backdropFilter: "blur(4px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 9999,
+            padding: 16,
+          }}
+        >
+          <ContactFormPopUp
+            topic={resolvedContactTopic}
+            onClose={() => setFormOpen(false)}
+            onSubmit={(data) => {
+              setFormOpen(false);
+              console.log("Contact form submitted:", data);
+            }}
+            style={{
+              maxWidth: "100%",
+              maxHeight: "90vh",
+              overflowY: "auto",
+              boxShadow: "0 24px 64px rgba(0,0,0,0.4)",
+            }}
           />
         </div>
-      </section>
-
-      <div style={{ height: isMobile ? 48 : 80 }} />
+      )}
     </>
   );
 }
@@ -498,16 +708,16 @@ export default function Insights() {
 // ─── CaseStudyCard ────────────────────────────────────────────────────────────
 function CaseStudyCard({ cs }: { cs: CaseStudy }) {
   const sans = '"General Sans", system-ui, -apple-system, sans-serif';
-  const red = '#ED2939';
+  const red = "#ED2939";
 
   return (
     <div
       style={{
-        display: 'flex',
-        flexDirection: 'column',
-        background: '#fff',
-        boxShadow: '0 1px 4px rgba(0,0,0,0.06)',
-        overflow: 'hidden',
+        display: "flex",
+        flexDirection: "column",
+        background: "#fff",
+        boxShadow: "0 1px 4px rgba(0,0,0,0.06)",
+        overflow: "hidden",
       }}
     >
       {/* Card image */}
@@ -515,10 +725,10 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
         src={imgCardDefault}
         alt={cs.title}
         style={{
-          width: '100%',
+          width: "100%",
           height: 260,
-          objectFit: 'cover',
-          display: 'block',
+          objectFit: "cover",
+          display: "block",
           flexShrink: 0,
         }}
       />
@@ -526,11 +736,11 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
       {/* Card body */}
       <div
         style={{
-          display: 'flex',
-          flexDirection: 'column',
+          display: "flex",
+          flexDirection: "column",
           gap: 12,
-          padding: '24px 0px 28px',
-          flex: '1 1 auto',
+          padding: "24px 0px 28px",
+          flex: "1 1 auto",
         }}
       >
         {/* Tags */}
@@ -539,9 +749,9 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
             fontFamily: sans,
             fontWeight: 600,
             fontSize: 14,
-            color: '#949494',
+            color: "#949494",
             margin: 0,
-            lineHeight: '20px',
+            lineHeight: "20px",
           }}
         >
           {cs.tags}
@@ -553,8 +763,8 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
             fontFamily: sans,
             fontWeight: 600,
             fontSize: 20,
-            lineHeight: '28px',
-            color: '#383838',
+            lineHeight: "28px",
+            color: "#383838",
             margin: 0,
           }}
         >
@@ -567,8 +777,8 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
             fontFamily: sans,
             fontWeight: 500,
             fontSize: 16,
-            lineHeight: '24px',
-            color: '#5C5C5C',
+            lineHeight: "24px",
+            color: "#5C5C5C",
             margin: 0,
           }}
         >
@@ -581,21 +791,21 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
             <a
               href={`/insights/${cs.slug}`}
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
                 height: 56,
                 width: 180,
-                background: 'transparent',
+                background: "transparent",
                 border: `1px solid ${red}`,
                 color: red,
                 fontFamily: sans,
                 fontWeight: 600,
                 fontSize: 16,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                boxSizing: 'border-box',
-                textDecoration: 'none',
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                boxSizing: "border-box",
+                textDecoration: "none",
               }}
             >
               View case study
@@ -603,20 +813,20 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
           ) : (
             <button
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
                 height: 56,
                 width: 180,
-                background: 'transparent',
+                background: "transparent",
                 border: `1px solid ${red}`,
                 color: red,
                 fontFamily: sans,
                 fontWeight: 600,
                 fontSize: 16,
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                boxSizing: 'border-box',
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+                boxSizing: "border-box",
               }}
             >
               View case study
@@ -627,4 +837,3 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
     </div>
   );
 }
-
