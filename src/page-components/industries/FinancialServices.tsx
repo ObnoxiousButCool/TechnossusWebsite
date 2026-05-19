@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Tag } from '../../../components/Tag';
 import { Breadcrumb } from '../../../components/Breadcrumb';
 import { Accordion } from '../../../components/Accordion';
@@ -16,6 +16,7 @@ import imgHero from '../../../assets/Industries/BSFI.png';
 import mobileImgOfferings from '../../../assets/Industries/offerings-image/BFSI_mobile.png';
 import imgFinancialOfferings from '../../../assets/Industries/offerings-image/BSFI_offerings.png';
 import imgCollaborators from '../../../assets/Website_images 2/Logo.png';
+import { ContactFormPopUp } from '@components/ContactFormPopUp';
 
 const imgCardPhoto = '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png';
 
@@ -23,7 +24,7 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = '#ED2939';
 const dark1 = '#1B1B1B';
-// `imgFinancialOfferings` imported above from assets folder
+const resolvedTopic = 'Financial Services Enquiry';
 
 const CornerTL = () => (
   <>
@@ -89,6 +90,7 @@ const featuredCards = [
 
 export default function FinancialServices() {
   const { isMobile, isTablet } = useBreakpoint();
+  const [formOpen, setFormOpen] = useState(false);
 
   const inner: React.CSSProperties = {
     maxWidth: 1440,
@@ -167,7 +169,7 @@ export default function FinancialServices() {
 
               <FadeUp delay={120}>
                 <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                  <Button variant="primary" label="Talk to Our Team" href="#" />
+                  <Button variant="primary" label="Talk to Our Team" onClick={() => setFormOpen(true)} />
                   <Button variant="secondary" label="Explore Our Work" href="#proof" />
                 </div>
               </FadeUp>
@@ -341,32 +343,32 @@ export default function FinancialServices() {
 
       </div>
 
-{/* ── FINANCIAL SERVICES OFFERINGS IMAGE ── */}
-<section style={{
-  background: '#fff',
-  maxWidth: 1440,
-  margin: '0 auto',
-  boxSizing: 'border-box',
-  padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0',
-}}>
-  <Tag label="WHAT WE BUILD WITH YOU" variant="dark" />
+      {/* ── FINANCIAL SERVICES OFFERINGS IMAGE ── */}
+      <section style={{
+        background: '#fff',
+        maxWidth: 1440,
+        margin: '0 auto',
+        boxSizing: 'border-box',
+        padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0',
+      }}>
+        <Tag label="WHAT WE BUILD WITH YOU" variant="dark" />
 
-  <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0' }}>
-    {isMobile ? (
-      <img
-        src={resolveImageSrc(mobileImgOfferings)}
-        alt="Financial services offerings"
-        style={{ width: '100%', display: 'block' }}
-      />
-    ) : (
-      <img
-        src={resolveImageSrc(imgFinancialOfferings)}
-        alt="Financial services offerings"
-        style={{ width: '100%', display: 'block' }}
-      />
-    )}
-  </div>
-</section>
+        <div style={{ maxWidth: 1440, margin: '0 auto', boxSizing: 'border-box', padding: isMobile ? '48px 16px 0' : isTablet ? '60px 32px 0' : '60px 80px 0' }}>
+          {isMobile ? (
+            <img
+              src={resolveImageSrc(mobileImgOfferings)}
+              alt="Financial services offerings"
+              style={{ width: '100%', display: 'block' }}
+            />
+          ) : (
+            <img
+              src={resolveImageSrc(imgFinancialOfferings)}
+              alt="Financial services offerings"
+              style={{ width: '100%', display: 'block' }}
+            />
+          )}
+        </div>
+      </section>
 
       {/* ── PROOF / CASE STUDIES ── */}
       <div style={{
@@ -449,6 +451,37 @@ export default function FinancialServices() {
         />
       </div>
       <div style={{ height: isMobile ? 48 : 80 }} />
+
+      {/* ── CONTACT FORM POPUP ── */}
+      {formOpen && (
+        <div style={{
+          position: 'fixed',
+          inset: 0,
+          background: 'rgba(0,0,0,0.5)',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: isMobile ? 16 : 32,
+        }}>
+          <ContactFormPopUp
+            topic={resolvedTopic}
+            onClose={() => setFormOpen(false)}
+            onSubmit={(data) => {
+              setFormOpen(false);
+              console.log('Contact form submitted:', data);
+            }}
+            style={{
+              width: isMobile ? 'calc(100vw - 32px)' : isTablet ? 'calc(100vw - 64px)' : 860,
+              maxWidth: isMobile ? '100%' : isTablet ? 720 : 860,
+              maxHeight: isMobile || isTablet ? '90vh' : 'none',
+              overflowY: isMobile || isTablet ? 'auto' : 'visible',
+              boxShadow: '0 24px 64px rgba(0,0,0,0.4)',
+            }}
+          />
+        </div>
+      )}
+
     </main>
   );
 }
