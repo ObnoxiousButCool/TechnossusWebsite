@@ -645,7 +645,7 @@ export default function AIStudio() {
                   excerpt={card.excerpt}
                   ctaLabel="See How We Work"
                   style={{ height: isMobile ? 'auto' : isTablet ? 550 : 550, border: '1px solid #E1E0E0', }}
-                  excerptStyle={{ color: '#5C5C5C', weight: 400 }}
+                  excerptStyle={{ color: '#5C5C5C', fontWeight: 400 }}
                 />
               </FadeUp>
             ))}

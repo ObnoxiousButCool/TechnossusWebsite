@@ -82,13 +82,18 @@ const CornerBR = () => (
 // ─── Page ─────────────────────────────────────────────────────────────────────
 export default function Home() {
   const router = useRouter();
-  const { isMobile, isTablet } = useBreakpoint();
+  const { width, isMobile, isTablet } = useBreakpoint();
   const sectionGap = isMobile ? 48 : isTablet ? 60 : 60;
+  const isQuickPickScrollable = width < 1280;
+  const isAiStudioTablet = !isMobile && width < 1280;
+  const shouldStackAiStudio = isMobile || isAiStudioTablet;
+  const shouldShowStatsImage = !isMobile;
+  const isCompactStatsImage = width < 1280;
 
   const inner: React.CSSProperties = {
     maxWidth: 1440,
     margin: '0 auto',
-    padding: isMobile ? '0 12px' : isTablet ? '0 32px' : '0 80px',
+    padding: isMobile ? '0 20px' : isTablet ? '0 32px' : '0 80px',
     boxSizing: 'border-box',
   };
 
@@ -100,9 +105,10 @@ export default function Home() {
   const panelInner: React.CSSProperties = {
     maxWidth: 1440,
     margin: '0 auto',
-    padding: isMobile ? '40px 12px' : isTablet ? '60px 32px' : '80px 80px',
+    padding: isMobile ? '40px 20px' : isTablet ? '60px 32px' : '80px 80px',
   };
   const darkPanelPadding = isMobile ? '32px 16px' : isTablet ? '48px 32px' : 56;
+  const aiStudioPanelPadding = isMobile ? '32px 16px' : isAiStudioTablet ? '48px 32px' : 56;
 
   const h1Size = isMobile ? 28 : isTablet ? 36 : 48;
   const h1Line = isMobile ? '36px' : isTablet ? '44px' : '56px';
@@ -111,9 +117,11 @@ export default function Home() {
   const shLine = isMobile ? '32px' : isTablet ? '38px' : '40px';
   const statsImageWidth = isTablet ? 420 : 608;
   const statsImageHeight = isTablet ? 313 : 453;
+  const resolvedStatsImageWidth = isCompactStatsImage ? 300 : statsImageWidth;
+  const resolvedStatsImageHeight = isCompactStatsImage ? 224 : statsImageHeight;
 
   const cols3 = isMobile ? '1fr' : isTablet ? 'repeat(2,1fr)' : 'repeat(3,1fr)';
-  const mobileGutter = 12;
+  const mobileGutter = 20;
   const fullBleedStyle: React.CSSProperties = isMobile
     ? {
         width: `calc(100% + ${mobileGutter * 2}px)`,
@@ -125,6 +133,66 @@ export default function Home() {
         maxWidth: '100vw',
         marginLeft: 'calc(50% - 50vw)',
       };
+  const shouldScrollCards = isMobile || isTablet;
+  const shouldPeekCards = isMobile || width < 1280;
+  const horizontalScroller: React.CSSProperties = shouldScrollCards
+    ? {
+        display: 'flex',
+        gap: isMobile ? 16 : 24,
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        paddingBottom: 8,
+        scrollSnapType: 'x mandatory',
+        WebkitOverflowScrolling: 'touch',
+      }
+    : {};
+  const horizontalCardStyle: React.CSSProperties = shouldScrollCards
+    ? {
+        flex: `0 0 ${isMobile ? 'calc(100vw - 40px)' : 'calc(100vw - 64px)'}`,
+        scrollSnapAlign: 'start',
+      }
+    : {};
+  const peekScroller: React.CSSProperties = shouldPeekCards
+    ? {
+        display: 'flex',
+        gap: isMobile ? 16 : 24,
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        paddingBottom: 8,
+        scrollSnapType: 'x mandatory',
+        WebkitOverflowScrolling: 'touch',
+      }
+    : {};
+  const tabletPeekCardStyle: React.CSSProperties = shouldPeekCards
+    ? {
+        flex: `0 0 ${isMobile ? 'calc(100vw - 40px)' : '70%'}`,
+        scrollSnapAlign: 'start',
+      }
+    : {};
+  const testimonialPeekCardStyle: React.CSSProperties = shouldPeekCards
+    ? {
+        flex: `0 0 ${isMobile ? '76%' : '52%'}`,
+        scrollSnapAlign: 'start',
+      }
+    : {};
+  const aiStudioCardScrollerStyle: React.CSSProperties = shouldStackAiStudio
+    ? {
+        display: 'flex',
+        gap: isMobile ? 16 : 24,
+        overflowX: 'auto',
+        overflowY: 'hidden',
+        paddingBottom: 8,
+        scrollSnapType: 'x mandatory',
+        WebkitOverflowScrolling: 'touch',
+        width: '100%',
+      }
+    : {};
+  const aiStudioCardStyle: React.CSSProperties = shouldStackAiStudio
+    ? {
+        flex: '0 0 90%',
+        scrollSnapAlign: 'start',
+      }
+    : {};
   const heroSlides = [
     {
       heading: 'Shape the ',
@@ -258,6 +326,16 @@ export default function Home() {
 
   return (
     <main style={{ width: '100%', maxWidth: '100%', overflowX: 'hidden' }}>
+      <style>{`
+        [data-home-scroll] {
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+        }
+
+        [data-home-scroll]::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
       <section style={{ background: '#fff', overflow: 'hidden' }}>
         <div style={inner}>
@@ -319,7 +397,7 @@ export default function Home() {
                       position: 'absolute', top: 0, left: '50%',
                       transform: 'translateX(-50%)',
                       width: '100%', maxWidth: 1440, height: '100%',
-                      padding: isMobile ? '56px 12px' : isTablet ? '60px 32px' : '110px 98px',
+                      padding: isMobile ? '56px 20px' : isTablet ? '60px 32px' : '110px 98px',
                       zIndex: 2,
                       display: 'flex', alignItems: 'flex-start',
                       boxSizing: 'border-box',
@@ -433,7 +511,7 @@ export default function Home() {
           <div style={{
             background: '#010101',
             ...fullBleedStyle,
-            padding: isMobile ? '24px 12px' : isTablet ? '24px 32px' : '32px 24px',
+            padding: isMobile ? '24px 20px' : isTablet ? '24px 32px' : '32px 24px',
             display: 'flex', flexDirection: 'column', gap: 24,
             boxSizing: 'border-box',
           }}>
@@ -446,14 +524,15 @@ export default function Home() {
               {/* AI Search bar */}
               <div style={{
                 background: '#fff',
-                minHeight: isMobile ? 58 : 65,
-                borderRadius: isMobile ? 24 : 9999,
+                height: isMobile ? 44 : 65,
+                minHeight: isMobile ? 44 : 65,
+                borderRadius: 9999,
                 border: '1px solid #F5F5F5',
                 boxShadow: '0px 1px 2px 0px rgba(0,0,0,0.05)',
                 display: 'flex', alignItems: 'center',
                 justifyContent: 'space-between',
                 gap: 12,
-                padding: isMobile ? '12px 12px 12px 16px' : '0 17px 0 25px',
+                padding: isMobile ? '0 10px 0 14px' : '0 17px 0 25px',
                 boxSizing: 'border-box',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
@@ -461,52 +540,60 @@ export default function Home() {
                   <span style={{
                     fontFamily: sans, fontSize: isMobile ? 13 : 16, fontWeight: 500,
                     color: '#949494', lineHeight: isMobile ? '18px' : '24px',
-                    overflowWrap: 'anywhere',
+                    overflow: isMobile || isTablet ? 'hidden' : undefined,
+                    textOverflow: isMobile || isTablet ? 'ellipsis' : undefined,
+                    whiteSpace: isMobile || isTablet ? 'nowrap' : undefined,
+                    overflowWrap: isMobile || isTablet ? undefined : 'anywhere',
                   }}>
                     Ask about services, industries, solutions, or case studies
                   </span>
                 </div>
                 <div style={{
-                  background: dark2, borderRadius: 22, padding: 8,
+                  background: dark2, borderRadius: 22, padding: isMobile ? 6 : 8,
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   flexShrink: 0,
                 }}>
-                  <Image src={imgSearchSend} alt="Send" width={24} height={24} />
+                  <Image src={imgSearchSend} alt="Send" width={isMobile ? 20 : 24} height={isMobile ? 20 : 24} />
                 </div>
               </div>
 
               {/* Quick picks */}
-              {!isMobile && (
-                <>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                     <span style={{ flex: 1, height: 1, background: '#383838' }} />
                     <span style={{
-                      fontFamily: sans, fontSize: 18, fontWeight: 500,
+                      fontFamily: sans, fontSize: isMobile ? 14 : 18, fontWeight: 500,
                       color: '#ADADAD', whiteSpace: 'nowrap', lineHeight: '24px',
                     }}>
                       Quick picks to get you started
                     </span>
                     <span style={{ flex: 1, height: 1, background: '#383838' }} />
                   </div>
-                  <div style={{
+                  <div data-home-scroll style={{
                     display: 'flex', alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: 16, flexWrap: 'wrap',
+                    justifyContent: isQuickPickScrollable ? 'flex-start' : 'center',
+                    gap: isMobile ? 10 : 16,
+                    flexWrap: isQuickPickScrollable ? 'nowrap' : 'wrap',
+                    overflowX: isQuickPickScrollable ? 'auto' : undefined,
+                    overflowY: 'hidden',
+                    paddingBottom: isQuickPickScrollable ? 4 : 0,
+                    WebkitOverflowScrolling: 'touch',
                   }}>
                     {quickPickLinks.map((chip) => (
                       <button key={chip.label} onClick={() => router.push(chip.href)} style={{
                         display: 'inline-flex', alignItems: 'center',
-                        height: 48, padding: '0 20px', borderRadius: 37,
+                        height: isMobile ? 42 : 48,
+                        padding: isMobile ? '0 16px' : '0 20px',
+                        borderRadius: 37,
                         background: '#383838', border: 'none',
-                        fontFamily: sans, fontSize: 16, fontWeight: 500,
+                        fontFamily: sans, fontSize: isMobile ? 14 : 16, fontWeight: 500,
                         color: '#fff', cursor: 'pointer', lineHeight: '24px',
+                        whiteSpace: 'nowrap',
+                        flex: '0 0 auto',
                       }}>
                         {chip.label}
                       </button>
                     ))}
                   </div>
-                </>
-              )}
             </div>
           </div>
         </div>
@@ -520,17 +607,17 @@ export default function Home() {
             <h2 style={{
               fontFamily: serif,
               fontSize: shSize, lineHeight: shLine,
-              fontWeight: 500, color: red,
+              fontWeight: 500, color: '#1E1E1E',
               marginTop: 16, marginBottom: 0,
             }}>
-              Trusted by leaders.
+              Trusted by <span style={{ color: red }}>leaders.</span>
             </h2>
           </FadeUp>
 
           <div style={{
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
-            gap: isMobile ? 40 : 0,
+            gap: isMobile ? 40 : isCompactStatsImage ? 16 : 0,
             alignItems: 'flex-start',
             marginTop: isMobile ? 32 : 67,
             position: 'relative',
@@ -540,26 +627,47 @@ export default function Home() {
             <div style={{
               flex: isMobile ? undefined : '0 0 524px',
               background: '#F9F9F9',
-              padding: 24,
+              padding: isMobile ? 16 : 24,
               display: 'grid',
-              gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-              gap: isMobile ? 24 : '32px 76px',
+              gridTemplateColumns: isMobile ? 'repeat(2, minmax(0, 1fr))' : '1fr 1fr',
+              gap: isMobile ? 16 : '32px 76px',
               width: isMobile ? '100%' : undefined,
               boxSizing: 'border-box',
             }}>
-              <Stats value="250+" label="CONSULTANTS" style={isMobile ? { whiteSpace: 'normal' } : undefined} />
-              <Stats value="150+" label="GLOBAL CLIENTS" style={isMobile ? { whiteSpace: 'normal' } : undefined} />
-              <Stats value="15+" label="YEARS EXPERIENCE" style={isMobile ? { whiteSpace: 'normal' } : undefined} />
-              <Stats value="98%" label="CLIENT RETENTION" style={isMobile ? { whiteSpace: 'normal' } : undefined} />
+              <Stats value="250+" label="CONSULTANTS" style={isMobile ? { whiteSpace: 'normal' } : undefined} valueStyle={isMobile ? { fontSize: 32, lineHeight: '38px' } : undefined} labelStyle={isMobile ? { fontSize: 12, lineHeight: '18px' } : undefined} />
+              <Stats value="150+" label="GLOBAL CLIENTS" style={isMobile ? { whiteSpace: 'normal' } : undefined} valueStyle={isMobile ? { fontSize: 32, lineHeight: '38px' } : undefined} labelStyle={isMobile ? { fontSize: 12, lineHeight: '18px' } : undefined} />
+              <Stats value="15+" label="YEARS EXPERIENCE" style={isMobile ? { whiteSpace: 'normal' } : undefined} valueStyle={isMobile ? { fontSize: 32, lineHeight: '38px' } : undefined} labelStyle={isMobile ? { fontSize: 12, lineHeight: '18px' } : undefined} />
+              <Stats value="98%" label="CLIENT RETENTION" style={isMobile ? { whiteSpace: 'normal' } : undefined} valueStyle={isMobile ? { fontSize: 32, lineHeight: '38px' } : undefined} labelStyle={isMobile ? { fontSize: 12, lineHeight: '18px' } : undefined} />
             </div>
 
             {/* Globe + arc composition — single inline SVG so image href resolves in DOM */}
-            {!isMobile && (
-              <DecorativeOverlay top={isTablet ? -40 : -80} right={0} width={statsImageWidth} height={statsImageHeight}>
+            {shouldShowStatsImage && isCompactStatsImage && (
+              <Image
+                src={imgStatsComposed}
+                alt=""
+                aria-hidden
+                width={160}
+                height={119}
+                style={{
+                  width: 160,
+                  height: 'auto',
+                  objectFit: 'contain',
+                  flexShrink: 0,
+                  marginTop: 24,
+                }}
+              />
+            )}
+            {shouldShowStatsImage && !isCompactStatsImage && (
+              <DecorativeOverlay
+                top={isTablet ? -40 : -80}
+                right={0}
+                width={resolvedStatsImageWidth}
+                height={resolvedStatsImageHeight}
+              >
                 <DecorativeImage
                   src={imgStatsComposed}
                   top={0} left={0}
-                  width={statsImageWidth} height={statsImageHeight}
+                  width={resolvedStatsImageWidth} height={resolvedStatsImageHeight}
                   objectFit="contain"
                 />
               </DecorativeOverlay>
@@ -568,10 +676,10 @@ export default function Home() {
         </div>
       </section>
       {/* ── COLLABORATORS ────────────────────────────────────────────────────── */}
-      <section style={{ background: '#fff' }}>
+      <section style={{ background: '#fff', marginTop: isMobile ? sectionGap : 0 }}>
         <div style={{
           maxWidth: 1440, margin: '0 auto',
-          padding: isMobile ? '0 12px' : isTablet ? '0 32px' : '0 80px',
+          padding: isMobile ? '0 20px' : isTablet ? '0 32px' : '0 80px',
           display: 'flex', flexDirection: 'column',
           alignItems: 'center', gap: 16,
         }}>
@@ -600,26 +708,26 @@ export default function Home() {
 
 
        {/* ── AI STUDIO ────────────────────────────────────────────────────────── */}
-      <section style={sectionBlock('#fff')}>
+      <section style={{ ...sectionBlock('#fff'), marginTop: isMobile ? sectionGap + 10 : sectionGap }}>
         <div style={inner}>
           <FadeUp duration={500}><Tag label="AI STUDIO" style={{ marginBottom: 16 }} /></FadeUp>
           <div style={{
             backgroundColor: dark2,
-            padding: darkPanelPadding,
+            padding: aiStudioPanelPadding,
             boxSizing: 'border-box',
             overflow: 'hidden',
           }}>
             <div
               style={{
                 display: 'flex',
-                flexDirection: isMobile || isTablet ? 'column' : 'row',
-                gap: isMobile ? 32 : isTablet ? 36 : 52,
+                flexDirection: shouldStackAiStudio ? 'column' : 'row',
+                gap: isMobile ? 32 : isAiStudioTablet ? 36 : 52,
                 alignItems: 'flex-start',
                 padding: isMobile ? '24px 0 0' : '40px 0 0',
                 marginBottom: 36,
               }}
             >
-              <FadeUp style={{ flexShrink: 0, maxWidth: isMobile || isTablet ? '100%' : 560 }}>
+              <FadeUp style={{ flexShrink: 0, maxWidth: shouldStackAiStudio ? '100%' : 560 }}>
                 <h2 style={{
                   fontFamily: serif,
                   fontSize: isMobile ? 28 : 36,
@@ -654,16 +762,21 @@ export default function Home() {
               </FadeUp>
 
               <div
-                style={{
+                data-home-scroll
+                style={shouldStackAiStudio ? aiStudioCardScrollerStyle : {
                   display: 'grid',
-                  gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
-                  gap: isMobile ? 16 : 24,
-                  flex: isMobile || isTablet ? undefined : 1,
-                  width: isMobile || isTablet ? '100%' : undefined,
+                  gridTemplateColumns: 'repeat(2, 1fr)',
+                  gap: 24,
+                  flex: shouldStackAiStudio ? undefined : 1,
+                  width: shouldStackAiStudio ? '100%' : undefined,
                 }}
               >
                 {whatIsAiStudioItems.map((item, i) => (
-                  <FadeUp key={item.num} delay={i * 80}>
+                  <FadeUp
+                    key={item.num}
+                    delay={i * 80}
+                    style={shouldStackAiStudio ? aiStudioCardStyle : undefined}
+                  >
                     <article
                       style={{
                         borderLeft: '1px solid #ADADAD',
@@ -760,6 +873,11 @@ $1.5M+ ANNUAL LABOR SAVINGS
 DENIALS 11% → 9% ON $4B REVENUE"
                 image={imgCaseStudy}
                 hideImageOnTablet
+                categoryStyle={isMobile || isTablet ? { fontSize: 12, lineHeight: '18px' } : undefined}
+                headingStyle={isMobile || isTablet ? { fontSize: isMobile ? 22 : 28, lineHeight: isMobile ? '30px' : '34px' } : undefined}
+                bodyStyle={isMobile || isTablet ? { fontSize: isMobile ? 14 : 15, lineHeight: isMobile ? '22px' : '23px' } : undefined}
+                statValueStyle={isMobile || isTablet ? { fontSize: isMobile ? 24 : 28, lineHeight: '32px' } : undefined}
+                statLabelStyle={isMobile || isTablet ? { fontSize: 12, lineHeight: '18px' } : undefined}
                 stats={[
                   { value: '$1.5M+', label: 'ANNUAL LABOR SAVINGS' },
                   { value: '11% → 9%', label: 'DENIALS ON $4B REVENUE' },
@@ -781,13 +899,13 @@ DENIALS 11% → 9% ON $4B REVENUE"
           <FadeUp>
             <div style={{
               display: 'flex',
-              flexDirection: isMobile ? 'column' : 'row',
-              alignItems: isMobile ? 'flex-start' : 'flex-end',
+              flexDirection: 'row',
+              alignItems: 'flex-end',
               justifyContent: 'space-between',
-              gap: 8,
+              gap: 12,
               marginTop: 16, marginBottom: 32,
             }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1, minWidth: 0 }}>
                 <h2 style={{
                   fontFamily: serif,
                   fontSize: shSize, lineHeight: shLine,
@@ -813,22 +931,23 @@ DENIALS 11% → 9% ON $4B REVENUE"
           </FadeUp>
 
           <FadeUp delay={60}>
-            <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 32 }}>
+            <div data-home-scroll={shouldScrollCards ? true : undefined} style={shouldScrollCards ? horizontalScroller : { display: 'grid', gridTemplateColumns: cols3, gap: 32 }}>
               {[
                 { tags: 'FINTECH • PLATFORM MODERNIZATION', title: 'Architecting a High-Frequency Trading Engine for Global Markets', excerpt: 'We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40% using event-driven microservices and localized data centers.' },
                 { tags: 'HEALTHCARE • AI AUTOMATION', title: 'Automating Prior Auth with AI: 60% Faster Approvals in Clinical Workflows', excerpt: 'A payer-provider integration that cut prior authorization turnaround from days to hours by embedding AI decision layers into existing clinical systems.' },
                 { tags: 'DATA ENGINEERING • ANALYTICS', title: 'Building a Real-Time Analytics Platform for Enterprise Decision Intelligence', excerpt: 'How we replaced a batch-heavy data warehouse with a streaming architecture that delivers insights 14x faster across 12 business units.' },
               ].map((card, i) => (
-                <Card
-                  key={i}
-                  mode="light"
-                  type="insights"
-                  image={imgCardPhoto}
-                  tags={card.tags}
-                  title={card.title}
-                  excerpt={card.excerpt}
-                  ctaLabel="Read More"
-                />
+                <div key={i} style={horizontalCardStyle}>
+                  <Card
+                    mode="light"
+                    type="insights"
+                    image={imgCardPhoto}
+                    tags={card.tags}
+                    title={card.title}
+                    excerpt={card.excerpt}
+                    ctaLabel="Read More"
+                  />
+                </div>
               ))}
             </div>
           </FadeUp>
@@ -862,7 +981,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
               </FadeUp>
 
               <FadeUp delay={60}>
-                <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 24 }}>
+                <div data-home-scroll={shouldPeekCards ? true : undefined} style={shouldPeekCards ? peekScroller : { display: 'grid', gridTemplateColumns: cols3, gap: 24 }}>
                   {[
                     { icon: imgIconScale, title: 'Coherence at Scale', description: 'Governance, decision intelligence, and architecture stay coherent as you grow — so AI investment, data platforms, and products move in the same direction, not against each other.' },
                     { icon: imgIconOutcome, title: 'Embedded Delivery', description: "We work as an extension of your team, your governance, your cadence, your decisions. Engineers are embedded in your delivery, not parachuted in to disappear." },
@@ -871,16 +990,19 @@ DENIALS 11% → 9% ON $4B REVENUE"
                     { icon: imgIconEnhance, title: 'Consulting Meets Engineering', description: 'We own the intersection of consultative thinking and expert engineering, strategy you can act on, and systems your team can defend in front of a board.' },
                     { icon: imgIconScale, title: 'Outcomes That Land', description: "Investment accountability is part of delivery. What you approved is what gets built, and every decision traces back to the outcome it was meant to shape." },
                   ].map(card => (
-                    <Card
-                      key={card.title}
-                      mode="dark"
-                      type="small"
-                      icon={<Image src={card.icon} alt="" width={28} height={28} style={{ width: 'auto', height: 28 }} />}
-                      title={card.title}
-                      description={card.description}
-                      disableHover
-                      style={{border:"1px solid #FFFFFF08"}}
-                    />
+                    <div key={card.title} style={tabletPeekCardStyle}>
+                      <Card
+                        mode="dark"
+                        type="small"
+                        icon={<Image src={card.icon} alt="" width={28} height={28} style={{ width: 'auto', height: 28 }} />}
+                        title={card.title}
+                        description={card.description}
+                        disableHover
+                        titleStyle={isMobile || isTablet ? { fontSize: isMobile ? 18 : 20, lineHeight: isMobile ? '26px' : '28px' } : undefined}
+                        descriptionStyle={isMobile || isTablet ? { fontSize: isMobile ? 14 : 15, lineHeight: isMobile ? '22px' : '23px' } : undefined}
+                        style={{border:"1px solid #FFFFFF08"}}
+                      />
+                    </div>
                   ))}
                 </div>
               </FadeUp>
@@ -899,9 +1021,9 @@ DENIALS 11% → 9% ON $4B REVENUE"
               <h2 style={{
                 fontFamily: serif,
                 fontSize: shSize, lineHeight: shLine,
-                fontWeight: 500, color: red, margin: 0,
+                fontWeight: 500, color: '#1E1E1E', margin: 0,
               }}>
-                Hear what our clients have to say.
+                Hear what <span style={{ color: red }}>our clients have to say.</span>
               </h2>
               <p style={{
                 fontFamily: sans, fontSize: isMobile ? 15 : 18, fontWeight: 500,
@@ -912,13 +1034,14 @@ DENIALS 11% → 9% ON $4B REVENUE"
             </div>
           </FadeUp>
 
-          <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: isMobile ? 16 : 24 }}>
+          <div data-home-scroll={shouldPeekCards ? true : undefined} style={shouldPeekCards ? peekScroller : { display: 'grid', gridTemplateColumns: cols3, gap: 24 }}>
             <Testimonial
               color="white"
               quote={`"Flawless rollout of New Relic with no downtime and no change window allows CommonSpirit Health deep understanding of consumer experience. Net savings on overall costs by delivering projects with half of the requested staff, 'Ridiculously Qualified Team.'"`}
               authorName="Jeffrey Harker"
               authorTitle="System Manager Cloud Engineering"
               authorImage={imgAuthorJeffrey}
+              style={testimonialPeekCardStyle}
             />
             <Testimonial
               color="red"
@@ -926,6 +1049,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
               authorName="Anita Salgado"
               authorTitle="Senior Business Systems Analyst"
               authorImage={imgAuthorAnita}
+              style={testimonialPeekCardStyle}
             />
             <Testimonial
               color="white"
@@ -933,6 +1057,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
               authorName="Tyler Zucchiatti"
               authorTitle="Director, Software Development – Middleware & Integration"
               authorImage={imgAuthorTyler}
+              style={testimonialPeekCardStyle}
             />
           </div>
         </div>

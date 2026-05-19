@@ -129,7 +129,8 @@ export function MainHeader({
   className = '',
   style,
 }: MainHeaderProps) {
-  const { isMobile } = useBreakpoint();
+  const { width, isMobile } = useBreakpoint();
+  const useMobileNav = isMobile || width < 1280;
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [dropdownMounted, setDropdownMounted] = useState<string | null>(null);
@@ -261,7 +262,7 @@ export function MainHeader({
     <header
       ref={headerRef}
       className={className}
-      data-node-id={isMobile ? '85:590' : '38:842'}
+      data-node-id={useMobileNav ? '85:590' : '38:842'}
       style={{
         backgroundColor: '#FFFFFF',
         borderBottom: '1px solid #EEEEEE',
@@ -270,7 +271,7 @@ export function MainHeader({
         zIndex: 1000,
         width: '100%',
         maxWidth: '100%',
-        overflowX: isMobile ? 'hidden' : 'visible',
+        overflowX: useMobileNav ? 'hidden' : 'visible',
         overflowY: 'visible',
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.07)' : 'none',
         transition: 'box-shadow 0.3s ease',
@@ -278,7 +279,7 @@ export function MainHeader({
       }}
     >
       {/* ── Desktop header bar ── */}
-      {!isMobile && (
+      {!useMobileNav && (
         <div
           style={{
             display: 'flex',
@@ -416,7 +417,7 @@ export function MainHeader({
       )}
 
       {/* ── Desktop mega menu with CSS Grid and animation ── */}
-      {!isMobile && dropdownMounted && (() => {
+      {!useMobileNav && dropdownMounted && (() => {
         const active = navItems.find(i => i.label === dropdownMounted);
         if (!active?.children) return null;
 
@@ -457,7 +458,7 @@ export function MainHeader({
       })()}
 
       {/* ── Mobile default bar ── */}
-      {isMobile && !mobileOpen && (
+      {useMobileNav && !mobileOpen && (
         <div
           style={{
             display: 'flex',
@@ -491,7 +492,7 @@ export function MainHeader({
       )}
 
       {/* ── Mobile expanded menu ── */}
-      {isMobile && mobileOpen && (
+      {useMobileNav && mobileOpen && (
         <div
           style={{
             position: 'fixed',
