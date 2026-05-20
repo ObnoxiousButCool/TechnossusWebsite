@@ -1072,7 +1072,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
           <div data-home-scroll={shouldPeekCards ? true : undefined} style={shouldPeekCards ? peekScroller : { display: 'grid', gridTemplateColumns: cols3, gap: 24 }}>
             <Testimonial
               color="white"
-              quote={`"Flawless rollout of New Relic with no downtime and no change window allows CommonSpirit Health deep understanding of consumer experience. Net savings on overall costs by delivering projects with half of the requested staff, 'Ridiculously Qualified Team.'"`}
+              quote={`"Flawless rollout of New Relic with no downtime and no change window allows CommonSpirit Health deep understanding of consumer experience. Not savings on overall costs by delivering projects with half of the requested staff, 'Ridiculously Qualified Team.'"`}
               authorName="Jeffrey Harker"
               authorTitle="System Manager Cloud Engineering"
               authorImage={imgAuthorJeffrey}

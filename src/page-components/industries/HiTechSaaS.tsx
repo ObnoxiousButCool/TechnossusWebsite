@@ -95,8 +95,9 @@ const solutionItems: AccordionItem[] = [
       heading:
         "A technically strong product can still fail to earn adoption if the experience doesn't match how users actually work.",
       body: [
-        "We help redesign the experience around the user's real context, especially true where stress, urgency, accessibility, or low tolerance for friction affects product use.",
-        "Impact: Reduced onboarding friction • Simplified complex user journeys • Improved product trust and usability • More intuitive self-service experiences • Products that feel like useful extensions of the user's workflow, not tools they have to fight.",
+        'When a product is technically strong but difficult for users to trust, navigate, or adopt, we help redesign the experience around the user’s real context. This is especially true where stress, urgency, accessibility, or low tolerance for friction affects product use.',
+        'Impact: Reduced onboarding friction; simplified complex user journeys; improved product trust and usability; created more intuitive self-service and companion experiences; helped products feel less like tools and more like useful extensions of the user’s workflow.',
+        'Capabilities: Digital Experience Design | Product Engineering | UX Modernization | Mobile App Development | Human-Centered Product Strategy.'
       ],
     },
   },
@@ -110,8 +111,9 @@ const solutionItems: AccordionItem[] = [
       heading:
         "When platforms operate in high-stakes environments, downtime is not acceptable.",
       body: [
-        "We help build resilient architectures that continue performing under pressure, supporting offline-first and zero-drop system behavior, reducing dependency on fragile connectivity, and strengthening background processing and telemetry flows.",
-        "Impact: Improved reliability across live environments • Supported offline-first system behavior • Strengthened background processing • Helped digital products perform consistently in real-world conditions.",
+        'When platforms operate in high-stakes environments where downtime, weak connectivity, or system instability is not acceptable, we help build resilient architectures that continue performing under pressure.',
+        'Impact: Improved reliability across live environments; supported offline-first and zero-drop system behavior; reduced dependency on fragile connectivity; strengthened background processing and telemetry flows; helped digital products perform consistently in real-world conditions.',
+        'Capabilities: Product Engineering | Cloud & Platform Modernization | Resilient Architecture | Mobile Engineering | Quality Engineering',
       ],
     },
   },
@@ -125,33 +127,18 @@ const solutionItems: AccordionItem[] = [
       heading:
         "When teams need to identify, classify, detect, or act on visual information faster than manual review allows.",
       body: [
-        "We build computer vision systems that turn images, video feeds, and edge-device inputs into actionable intelligence. From live video ingestion to license plate recognition to automated matching against watchlist databases, detection at 10ms precision for faster field response.",
-        "Impact: Reduced manual monitoring effort • Accelerated detection and response times • Real-time alerting from live visual inputs • Improved accuracy in high-volume review environments.",
+        'When teams need to identify, classify, detect, or act on visual information faster than manual review allows, we help build computer vision systems that turn images, video feeds, and edge-device inputs into actionable intelligence.',
+        'Impact: Reduced manual monitoring effort; accelerated detection and response times; supported real-time alerting from live visual inputs; improved accuracy in high-volume review environments; enabled automated recognition workflows across distributed systems.',
+        'Capabilities: AI & Intelligent Systems | Computer Vision | Edge AI | Product Engineering | Data Engineering',
       ],
     },
   },
 ];
 
 const featuredCards = [
-  {
-    tags: "HEALTHTECH • PRODUCT REDESIGN",
-    title:
-      "Connected Product Experience Improves Adoption, App Rating 1.4 to 3.4",
-    excerpt:
-      "A migraine treatment companion app was redesigned around real user conditions. Onboarding steps reduced from 13 to 7. Bluetooth reliability re-engineered. App rating improved from 1.4 to 3.4, shifting from a buggy remote to a trusted companion.",
-  },
-  {
-    tags: "SECURITY • COMPUTER VISION",
-    title: "Real-Time Visual Intelligence Enables 10ms Plate Recognition",
-    excerpt:
-      "An edge-to-alert computer vision pipeline ingested live video from cameras, drones, and moving patrol cars, detecting vehicles, extracting license plate data via OCR, and matching against watchlist databases in near real time.",
-  },
-  {
-    tags: "GOVTECH • WORKFLOW AUTOMATION",
-    title: "Workflow Automation Clears 100% of Operational Backlog in 24 Hours",
-    excerpt:
-      "A high-volume traffic offence reporting workflow was automated from email intake to PDF review, validation, API lookups, and system submission, clearing the entire historical backlog in a single 24-hour cycle with 1000% efficiency improvement.",
-  },
+  { tags: 'HEALTHTECH • PRODUCT REDESIGN', title: 'Connected Product Experience Improves Adoption', excerpt: 'We redesigned a migraine treatment companion app around real user conditions, simplifying onboarding, improving connected-device reliability, and making the experience easier to use during acute pain states.' },
+  { tags: 'SECURITY • COMPUTER VISION', title: 'Real-Time Visual Intelligence Accelerates Field Response', excerpt: 'Our team built an edge-to-alert computer vision pipeline that ingested live video from fixed cameras, drones, and moving patrol cars, then detected vehicles, extracted license plate data through OCR, and matched results against a watchlist database.' },
+  { tags: 'GOVTECH • WORKFLOW AUTOMATION', title: 'Workflow Automation Clears Operational Backlogs', excerpt: 'We automated a high-volume traffic offence reporting workflow involving email intake, PDF review, validation checks, public API lookups, business rules, and system submission.' },
 ];
 
 // const successCards = [
@@ -190,13 +177,9 @@ export default function HiTechSaaS() {
     color: color ?? "#1E1E1E",
   });
 
-  const cols3 = isMobile
-    ? "1fr"
-    : isTablet
-      ? "repeat(2, 1fr)"
-      : "repeat(3, 1fr)";
-  const cols2 = isMobile ? "1fr" : "repeat(2, 1fr)";
-  const featuredCardHeight = isMobile ? "auto" : isTablet ? 560 : 580;
+  const cols3 = isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)';
+  const cols2 = isMobile ? '1fr' : 'repeat(2, 1fr)';
+  const featuredCardHeight = isMobile ? 'auto' : isTablet ? 520 : 520;
   const handleCaseStudiesCta = () => {
     window.location.href = "/case-studies";
   };
@@ -275,17 +258,9 @@ export default function HiTechSaaS() {
               </FadeUp>
 
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-                  <Button
-                    variant="primary"
-                    label="Explore HiTech & SaaS Solutions"
-                    onClick={() => setFormOpen(true)}
-                  />
-                  <Button
-                    variant="secondary"
-                    label="Explore Our Work"
-                    href="/case-studies"
-                  />
+                <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+                  <Button variant="primary" label="Explore HiTech & SaaS Solutions" href="/case-studies" />
+                  <Button variant="secondary" label="Talk to Our Team" onClick={() => setFormOpen(true)} />
                 </div>
               </FadeUp>
             </div>
@@ -683,13 +658,11 @@ export default function HiTechSaaS() {
               }}
             >
               <div>
-                <h1 style={d1("#fff")}>
-                  The work speaks{" "}
-                  <span style={{ color: red }}>for itself.</span>
-                </h1>
-                {/* <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 10 }}
-                >Real outcomes from HiTech and SaaS organizations we've partnered with.
-                </p> */}
+                <h1 style={d1('#fff')}>Featured <span style={{ color: red }}>Case Studies.</span></h1>
+                <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 8 }}
+                >
+                  The best digital transformation work does not always look dramatic from the outside. Sometimes the real win is that the product becomes easier to use, teams move faster, systems stop getting in the way, and the business gains more control.
+                </p>
               </div>
               <a
                 href="/case-studies"

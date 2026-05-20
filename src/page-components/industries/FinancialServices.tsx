@@ -25,7 +25,9 @@ const serif = '"Roboto Serif", Georgia, serif';
 const red = '#ED2939';
 const dark1 = '#1B1B1B';
 const resolvedTopic = 'Financial Services Enquiry';
-
+const handleSecondaryCta = () => {
+  window.location.href = '/case-studies';
+};
 const CornerTL = () => (
   <>
     <div style={{ position: 'absolute', top: 0, left: 0, width: 118, height: 10, background: red, pointerEvents: 'none', zIndex: 2 }} />
@@ -49,8 +51,10 @@ const solutionItems: AccordionItem[] = [
       serviceLabel: 'INTELLIGENT DOCUMENT INTAKE',
       heading: 'Manual processing of loan applications, claims documents, and KYC forms creates bottlenecks that compound across every workflow.',
       body: [
-        'We built an AI-powered intake system that automatically ingests, extracts, validates, and routes data across underwriting, claims, and transaction workflows in real time. OCR, NLP, and deep learning extract structured data from unstructured inputs with high accuracy.',
-        'Impact: Faster processing across underwriting and claims • Reduced manual data entry • Improved data accuracy • Accelerated decisioning • Enhanced customer and broker experience.',
+
+        'When financial and insurance operations depend on unstructured inputs, loan applications, claims documents, KYC forms, emails, and PDFs; manual processing slows decisioning, increases errors, and creates operational bottlenecks. To solve that, we built an AI-powered intake system that automatically ingests, extracts, validates, and routes data across underwriting, claims, and transaction workflows in real time.',
+        'Impact: Faster processing and turnaround across underwriting and claims, reduced manual data entry and operational effort, improved data accuracy and consistency, accelerated decisioning across processes and enhanced customer and broker experience.',
+'Capabilities: OCR | NLP| Deep Learning | RPA | Microservices | APIs | Data Pipelines | Stream Processing | Cloud Computing'
       ],
     },
   },
@@ -62,8 +66,10 @@ const solutionItems: AccordionItem[] = [
       serviceLabel: 'REAL-TIME FRAUD DETECTION',
       heading: 'Fraud patterns evolve faster than rule-based systems can adapt.',
       body: [
-        'We build intelligent fraud detection systems that operate in real time across transactions, channels, and customer journeys, using AI and ML models that update as patterns change, not just when rules are rewritten.',
-        'Impact: Improved fraud detection accuracy with fewer false positives • Real-time transaction monitoring and intervention • Reduced financial loss and operational risk • Adaptive fraud models that evolve with new patterns.',
+
+        'When fraud patterns evolve faster than rule-based systems can adapt, we build intelligent fraud detection systems that operate in real time across transactions, channels, and customer journeys.',
+'Impact: Improved fraud detection accuracy with fewer false positives; enabled real-time transaction monitoring and intervention; reduced financial loss and operational risk; strengthened trust across digital payment and lending journeys; supported adaptive fraud models that evolve with new patterns.',
+'Capabilities: AI & Machine Learning | Fraud Analytics | Real-Time Data Processing | Decisioning Systems | Product Engineering',
       ],
     },
   },
@@ -75,8 +81,12 @@ const solutionItems: AccordionItem[] = [
       serviceLabel: 'CLAIMS & POLICY ORCHESTRATION',
       heading: 'When claims processing spans multiple systems, manual handoffs slow everything down.',
       body: [
-        'We built an orchestration platform that connected claims, policy administration, broker portals, and backend systems into a unified workflow layer, eliminating the friction that accumulates across system boundaries.',
-        'Impact: Accelerated underwriting and loan approvals • Improved consistency in risk evaluation • Reduced manual intervention • Real-time decisioning across channels • Scalable, data-driven financial operations.',
+
+        'When claims processing, policy changes, and broker-driven workflows span multiple systems, delays, manual handoffs, and fragmented data slow down operations. We built an orchestration platform that connected claims, policy administration, broker portals, and backend systems into a unified workflow layer.',
+'Impact: Accelerated underwriting and loan approvals; improved consistency and accuracy in risk evaluation; reduced manual intervention across decision workflows; enabled real-time decisioning across channels; supported scalable, data-driven financial operations.',
+'Capabilities:  APIs | Microservices | Event-Driven Architecture (EDA) | Integration Middleware | Rule Engines | Data Pipelines | Cloud Platforms',
+        // 'We built an orchestration platform that connected claims, policy administration, broker portals, and backend systems into a unified workflow layer, eliminating the friction that accumulates across system boundaries.',
+        // 'Impact: Accelerated underwriting and loan approvals • Improved consistency in risk evaluation • Reduced manual intervention • Real-time decisioning across channels • Scalable, data-driven financial operations.',
       ],
     },
   },
@@ -85,7 +95,7 @@ const solutionItems: AccordionItem[] = [
 const featuredCards = [
   { tags: 'FINTECH • MORTGAGE PLATFORM', title: 'Unified Mortgage Platform Enables Scalable Lending Operations', excerpt: 'A leading financial services organization needed to unify multiple acquired mortgage systems into a single, seamless experience. Technossus built a unified platform connecting fragmented systems, improving data flow and simplifying workflows across customers, brokers, and underwriters.' },
   { tags: 'INVESTMENT BANKING • DATA QUALITY', title: 'Automated Data Validation Improves Decision Confidence', excerpt: 'A global investment bank depended on manual validation of financial dashboards, resulting in slow reporting cycles. An automated validation framework now continuously tests data across systems, automating 95% of validation scenarios and significantly improving reporting accuracy.' },
-  { tags: 'INSURANCE • DIGITAL EXPERIENCE', title: 'Insurance Brokerage Achieves 30% Faster Quote Turnaround', excerpt: 'A leading insurance broker lacked a fast, intuitive way to generate quotes. A mobile-first QuoteLite portal with real-time quoting capabilities reduced turnaround time by ~30% and improved broker productivity and customer experience.' },
+  { tags: 'INSURANCE • DIGITAL EXPERIENCE', title: 'Insurance Brokerage Achieves 30% Faster Quote Turnaround', excerpt: 'A leading insurance broker lacked a fast, intuitive way to generate quotes, leading to delays and lost sales. Technossus designed and delivered a mobile-first QuoteLite portal with real-time quoting capabilities. This reduced turnaround time by ~30% and improved broker productivity and customer experience.' },
 ];
 
 export default function FinancialServices() {
@@ -120,7 +130,7 @@ export default function FinancialServices() {
 
   const cols3 = isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)';
   const cols2 = isMobile ? '1fr' : 'repeat(2, 1fr)';
-  const featuredCardHeight = isMobile ? 'auto' : isTablet ? 560 : 580;
+  const featuredCardHeight = isMobile ? 'auto' : isTablet ? 520 : 520;
   const handleCaseStudiesCta = () => {
     window.location.href = '/case-studies';
   };
@@ -156,8 +166,8 @@ export default function FinancialServices() {
 
               <FadeUp>
                 <h1 style={d1()}>
-                  Core financial systems are reliable. The complexity lies in{' '}
-                  <span style={{ color: red }}>integrations, decisioning, and product innovation.</span>
+                  Core financial systems are reliable; complexity lies in{' '}
+                  <span style={{ color: red }}>integrations, decision intelligence and product innovation.</span>
                 </h1>
               </FadeUp>
 
@@ -169,8 +179,8 @@ export default function FinancialServices() {
 
               <FadeUp delay={120}>
                 <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-                  <Button variant="primary" label="Talk to Our Team" onClick={() => setFormOpen(true)} />
-                  <Button variant="secondary" label="Explore Our Work" href="#proof" />
+                  <Button variant="primary" label="Explore Our Solutions" href="/case-studies" />
+                  <Button variant="secondary" label="Talk to Our Team" onClick={() => setFormOpen(true)} />
                 </div>
               </FadeUp>
             </div>
@@ -278,8 +288,9 @@ export default function FinancialServices() {
                 gap: 24,
               }}>
                 <h2 style={d2('#fff')}>
-                  Core systems are stable. The pressure is shifting to everything{' '}
-                  <span style={{ color: red }}>built on top of them.</span>
+                  Core financial systems are stable and reliable; but that’s no longer where the challenge sits.
+                  {/* Core systems are stable. The pressure is shifting to everything{' '}
+                  <span style={{ color: red }}>built on top of them.</span> */}
                 </h2>
                 {[
                   'Product layers, integrations, workflows, and data pipelines are under constant pressure to move faster, handle more, and stay secure at the same time. The expectation is clear: launch faster, respond in real time, integrate seamlessly, and stay secure under growing exposure.',
@@ -291,10 +302,10 @@ export default function FinancialServices() {
 
               <div style={{ flex: 1, display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: 20, alignItems: 'start' }}>
                 {[
-                  { title: 'Real-Time Risk & Decisioning', body: 'Underwriting, fraud detection, and credit decisions are no longer batch-driven. Decisions are expected instantly across all channels, without inconsistency or delay.' },
-                  { title: 'Continuous Releases on Core Systems', body: 'New lending products, insurance offerings, and customer features are being launched continuously while maintaining stability, compliance, and performance across core systems.' },
-                  { title: 'Adaptive Fraud & Threat Detection', body: 'Fraud is no longer rule-based or predictable. Systems need to detect and respond to evolving patterns in real time without increasing false positives or slowing legitimate transactions.' },
-                  { title: 'Expanding Ecosystems, Limited Control', body: 'Open banking, partner APIs, and embedded finance increase connectivity, but also complexity. Managing performance, data consistency, and security across this ecosystem is becoming harder.' },
+                  { title: 'Real-Time Risk & Decisioning', body: ' Underwriting, fraud detection, and credit decisions are no longer batch-driven. Decisions are expected instantly across all channels: web, mobile, broker, partner ecosystems, without inconsistency or delay.' },
+                  { title: 'Continuous Releases on Core Systems', body: 'New lending products, insurance offerings, and customer features are being launched continuously. The challenge is maintaining release velocity while ensuring stability, compliance, and performance across core systems.' },
+                  { title: 'Adaptive Fraud & Threat Detection', body: 'Fraud is no longer rule-based or predictable. Systems need to detect and respond to evolving patterns in real time, without increasing false positives or slowing down legitimate transactions.' },
+                  { title: 'Expanding Ecosystems, Limited Control', body: 'Open banking, partner APIs, third-party data providers, and embedded finance are increasing connectivity, but also complexity. Managing performance, data consistency, and security across this ecosystem is becoming harder.' },
                 ].map(card => (
                   <div key={card.title} style={{
                     background: '#1e1e1e',
@@ -395,7 +406,7 @@ export default function FinancialServices() {
                 >>Real outcomes from financial services organizations we've partnered with.
                 </p> */}
               </div>
-              <a href="#" style={{ fontFamily: sans, fontSize: 14, color: red, textDecoration: 'underline', whiteSpace: 'nowrap', flexShrink: 0 }}>View All</a>
+              <a href="/case-studies" style={{ fontFamily: sans, fontSize: 14, color: red, textDecoration: 'underline', whiteSpace: 'nowrap', flexShrink: 0 }}>View All</a>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: cols3, gap: 20 }}>
               <style>{`[data-excerpt-normal] p, [data-excerpt-normal] [class*=excerpt] { font-weight: 400 !important; }`}</style>
@@ -445,8 +456,9 @@ export default function FinancialServices() {
           label="LET'S WORK ON IT TOGETHER"
           heading="Start with what's actually slowing you down."
           body="Bring us the system, workflow, or decision point that isn't keeping up, we'll understand your architecture, dependencies, and data flow. Within days, you'll have a clear view of what's happening and what actually needs to change."
-          primaryCta="Explore Our Solutions"
-          secondaryCta="Talk to a Financial Expert"
+          primaryCta="Bring Us Your Problems"
+          secondaryCta="Explore Our Solutions"
+          onSecondary={handleSecondaryCta}
           style={{ width: '100%', maxWidth: '100%', margin: 0 }}
         />
       </div>
