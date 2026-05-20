@@ -13,9 +13,15 @@ import { FadeUp } from "../../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/Cloud consulting.png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoAdaptHealth from "../../../assets/Website_Images/Services/Client Logos/Cloud Consulting/AdaptHealth.png";
+import logoCefaly from "../../../assets/Website_Images/Services/Client Logos/Cloud Consulting/Cefaly.png";
+import logoFirstAmerican from "../../../assets/Website_Images/Services/Client Logos/Cloud Consulting/First American.png";
+import logoGlideWell from "../../../assets/Website_Images/Services/Client Logos/Cloud Consulting/GlideWell.png";
+import logoTechesteel from "../../../assets/Website_Images/Services/Client Logos/Cloud Consulting/techesteel.png";
+import logoWordAndBrown from "../../../assets/Website_Images/Services/Client Logos/Cloud Consulting/Word&Brown.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -23,6 +29,15 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const cloudModernizationLogos = [
+  { src: logoCefaly, alt: "Cefaly" },
+  { src: logoAdaptHealth, alt: "AdaptHealth" },
+  { src: logoTechesteel, alt: "Techesteel" },
+  { src: logoGlideWell, alt: "GlideWell" },
+  { src: logoFirstAmerican, alt: "First American" },
+  { src: logoWordAndBrown, alt: "Word & Brown" },
+];
 
 const CornerTL = () => (
   <>
@@ -503,34 +518,7 @@ export default function CloudModernization() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={cloudModernizationLogos} />
         </div>
       </section>
       <div style={{ height: isMobile ? 40 : 60 }} />
@@ -1022,7 +1010,7 @@ export default function CloudModernization() {
           body="We'll invest two days understanding your environment , your architecture, your cost profile, your team's current capabilities , and come back within a week with a concrete approach. No proposal theater. No 200-slide assessment deck. Just clarity on what's actually happening and what to do about it."
           primaryCta="Bring us your problems"
           secondaryCta="Explore solution"
-          secondaryHref="/contact"
+          secondaryHref="/case-studies"
           style={{ width: "100%", margin: 0 }}
         />
       </div>

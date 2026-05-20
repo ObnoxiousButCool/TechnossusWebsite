@@ -15,9 +15,13 @@ import { Card } from "../../../components/Card";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/Quality Eng..png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoAsianPaints from "../../../assets/Website_Images/Services/Client Logos/QE&A/AsianPaints.png";
+import logoLokey from "../../../assets/Website_Images/Services/Client Logos/QE&A/Lokey.png";
+import logoMDXHealth from "../../../assets/Website_Images/Services/Client Logos/QE&A/MDXHealth.png";
+import logoWordAndBrown from "../../../assets/Website_Images/Services/Client Logos/QE&A/Word&Brown.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -25,6 +29,13 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const qualityEngineeringLogos = [
+  { src: logoLokey, alt: "Lokey" },
+  { src: logoAsianPaints, alt: "Asian Paints" },
+  { src: logoMDXHealth, alt: "MDX Health" },
+  { src: logoWordAndBrown, alt: "Word & Brown" },
+];
 
 const CornerTL = () => (
   <>
@@ -452,7 +463,7 @@ export default function QualityEngineering() {
                   <Button
                     variant="secondary"
                     label="See how we work"
-                    href="#how"
+                    href="/case-studies"
                   />
                 </div>
               </FadeUp>
@@ -501,34 +512,7 @@ export default function QualityEngineering() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={qualityEngineeringLogos} />
         </div>
       </section>
       <div style={{ height: isMobile ? 40 : 60 }} />
@@ -1024,7 +1008,7 @@ export default function QualityEngineering() {
           body="We'll spend two days with your team, at no cost, digging into the quality challenge, evaluating your current practice, and coming back with a concrete path forward. Two days. No proposal theater. A real answer to a real problem."
           primaryCta="Bring us your problem"
           secondaryCta="Explore Solutions"
-          secondaryHref="/contact"
+          secondaryHref="/case-studies"
           style={{ width: "100%", margin: 0 }}
         />
       </div>
