@@ -401,7 +401,7 @@ export default function FinancialServices() {
           <div style={inner} >
             <div style={{ display: 'flex', alignItems: isMobile ? 'flex-start' : 'flex-end', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', gap: 16, marginTop: 0, marginBottom: 40 }}>
               <div>
-                <h1 style={d1('#fff')}>Results from the <span style={{ color: red }}>field.</span></h1>
+                <h1 style={d1('#fff')}>Case <span style={{ color: red }}>studies.</span></h1>
                 {/* <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 10 }}
                 >>Real outcomes from financial services organizations we've partnered with.
                 </p> */}

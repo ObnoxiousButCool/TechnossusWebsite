@@ -693,7 +693,7 @@ export default function Healthcare() {
             >
               <div>
                 <h1 style={d1("#fff")}>
-                  Featured <span style={{ color: red }}>case studies.</span>
+                  Case <span style={{ color: red }}> Studies.</span>
                 </h1>
                 {/* <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 10 }}
                 >If any of these describe where your team is right now, we should talk.

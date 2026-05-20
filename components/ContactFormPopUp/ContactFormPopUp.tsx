@@ -1,32 +1,28 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Tag }            from '../Tag';
+import { Tag } from '../Tag';
 import { TextInputField } from '../TextInputField';
-import { Checkbox }       from '../Checkbox';
+import { Checkbox } from '../Checkbox';
 import { useBreakpoint } from '../../ts/breakpoints';
 
 // Design tokens
-const sans  = '"General Sans", system-ui, -apple-system, sans-serif';
+const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
-const red   = '#ED2939';
+const red = '#ED2939';
 
 const areaOfInterestOptions = [
-  { value: 'AI-Led Business Transformation', label: 'AI-Led Business Transformation' },
-  { value: 'Cloud Consulting & Support', label: 'Cloud Consulting & Support' },
-  { value: 'Data Intelligence & Analytics', label: 'Data Intelligence & Analytics' },
-  { value: 'Digital Experience Design', label: 'Digital Experience Design' },
-  { value: 'Product Engineering', label: 'Product Engineering' },
-  { value: 'Quality Engineering & Verification', label: 'Quality Engineering & Verification' },
-  { value: 'AI Studio', label: 'AI Studio' },
-  { value: 'Healthcare', label: 'Healthcare' },
-  { value: 'Financial Services', label: 'Financial Services' },
-  { value: 'HiTech / SaaS', label: 'HiTech / SaaS' },
-  { value: 'Case Studies', label: 'Case Studies' },
-  { value: 'Careers', label: 'Careers' },
-  { value: 'About Technossus', label: 'About Technossus' },
-  { value: 'Financing Options', label: 'Financing Options' },
-  { value: 'General Inquiry', label: 'General Inquiry' },
+  { value: 'ai-transformation', label: 'AI-Led Business Transformation' },
+  { value: 'data-analytics', label: 'Cloud Consulting & Support' },
+  { value: 'digital-intelligence', label: 'Data Intelligence & Analytics' },
+  { value: 'digital-experience', label: 'Digital Experience Design' },
+  { value: 'product-engineering', label: 'Product Engineering' },
+  { value: 'quality-engineering', label: 'Quality Engineering & Automation' },
+  { value: 'financial-services', label: 'Financial Services' },
+  { value: 'healthcare-services', label: 'Healthcare Services' },
+  { value: 'hi-tech-saas-services', label: 'Hi-Tech and SaaS Services' },
+  { value: 'general-inquiry', label: 'General Inquiry' },
+  { value: 'careers', label: 'Careers' },
 ];
 
 function resolveAreaOfInterest(topic: string) {
@@ -81,16 +77,34 @@ export function ContactFormPopUp({
     consent: false,
   });
 
-  // Track which required fields have been submitted with empty values
-  const [errors, setErrors] = useState<{ name?: boolean; email?: boolean }>({});
+  // Track which required fields have been submitted with invalid/empty values
+  const [errors, setErrors] = useState<{ name?: boolean; email?: boolean; phone?: boolean; consent?: boolean }>({});
+
+  const NAME_MAX = 100;
+
+  function isValidEmail(email: string) {
+    // Basic, practical email validation
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  }
+
+  function validatePhoneValue(phone: string) {
+    if (!phone) return true; // phone is optional; if provided, validate format
+    const val = phone.trim();
+    // Allow either exactly 10 digits, or a leading + followed by 10-13 digits (country code + local)
+    const digitsOnly = /^\d{10}$/.test(val);
+    const plusCountry = /^\+\d{10,13}$/.test(val);
+    return digitsOnly || plusCountry;
+  }
 
   const handleSubmit = () => {
     const newErrors = {
-      name:  !form.name.trim(),
-      email: !form.email.trim(),
+      name: !form.name.trim(),
+      email: !isValidEmail(form.email),
+      phone: form.phone ? !validatePhoneValue(form.phone) : false,
+      consent: !form.consent,
     };
     setErrors(newErrors);
-    if (newErrors.name || newErrors.email) return;
+    if (newErrors.name || newErrors.email || newErrors.phone || newErrors.consent) return;
     onSubmit?.(form);
   };
 
@@ -171,7 +185,11 @@ export function ContactFormPopUp({
               required
               placeholder="What's this about"
               value={form.name}
-              onChange={(v) => { setForm(f => ({ ...f, name: v })); setErrors(e => ({ ...e, name: false })); }}
+              onChange={(v) => {
+                const sanitized = v.slice(0, NAME_MAX);
+                setForm(f => ({ ...f, name: sanitized }));
+                setErrors(e => ({ ...e, name: false }));
+              }}
               state={errors.name ? 'Error' : 'Default'}
               errorMessage={errors.name ? 'This field is required' : undefined}
               style={{ flex: 1 }}
@@ -196,7 +214,20 @@ export function ContactFormPopUp({
               type="tel"
               placeholder="+1 (949) 000-0000"
               value={form.phone}
-              onChange={(v) => setForm(f => ({ ...f, phone: v }))}
+              onChange={(v) => {
+                // Allow only digits and an optional leading +; enforce max lengths
+                let val = v.replace(/[^+\d]/g, '');
+                if (val.startsWith('+')) {
+                  const digits = val.slice(1).replace(/\D/g, '').slice(0, 13);
+                  val = '+' + digits;
+                } else {
+                  val = val.replace(/\D/g, '').slice(0, 10);
+                }
+                setForm(f => ({ ...f, phone: val }));
+                setErrors(e => ({ ...e, phone: false }));
+              }}
+              state={errors.phone ? 'Error' : 'Default'}
+              errorMessage={errors.phone ? 'Enter a valid phone: 10 digits or +countrycode' : undefined}
               style={{ flex: 1 }}
             />
             <TextInputField
@@ -245,12 +276,17 @@ export function ContactFormPopUp({
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', height: 40, width: '100%' }}>
           <Checkbox
             checked={form.consent}
-            onChange={(v: boolean) => setForm(f => ({ ...f, consent: v }))}
+            onChange={(v: boolean) => { setForm(f => ({ ...f, consent: v })); setErrors(e => ({ ...e, consent: false })); }}
             label="I agree to be contacted"
           />
-          <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 14, lineHeight: '20px', color: '#5C5C5C', margin: 0, flex: 1 }}>
-            I agree to be contacted by a Technossus representative regarding this request. Your data is never sold or shared.
-          </p>
+          <div style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>
+            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 14, lineHeight: '20px', color: '#5C5C5C', margin: 0 }}>
+              I agree to be contacted by a Technossus representative regarding this request. Your data is never sold or shared.
+            </p>
+            {errors.consent && (
+              <span style={{ color: '#B00020', fontSize: 13, marginTop: 6 }}>You must agree to be contacted to submit.</span>
+            )}
+          </div>
         </div>
       </div>
 

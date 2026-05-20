@@ -26,6 +26,9 @@ const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
 const resolvedTopic = "HiTech & SaaS Enquiry";
+const handleSecondaryCta = () => {
+  window.location.href = '/case-studies';
+};
 
 const CornerTL = () => (
   <>
@@ -658,11 +661,11 @@ export default function HiTechSaaS() {
               }}
             >
               <div>
-                <h1 style={d1('#fff')}>Featured <span style={{ color: red }}>Case Studies.</span></h1>
-                <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 8 }}
+                <h1 style={d1('#fff')}>Case <span style={{ color: red }}>Studies.</span></h1>
+                {/* <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 18, lineHeight: '24px', color: '#ffffff', marginTop: 8 }}
                 >
                   The best digital transformation work does not always look dramatic from the outside. Sometimes the real win is that the product becomes easier to use, teams move faster, systems stop getting in the way, and the business gains more control.
-                </p>
+                </p> */}
               </div>
               <a
                 href="/case-studies"
@@ -749,6 +752,7 @@ export default function HiTechSaaS() {
           body="Let’s look at the systems behind the product: the workflows, data, integrations, revenue operations, and customer experiences that decide whether growth feels smooth or strained."
           primaryCta="Talk to a HiTech & SaaS Expert"
           secondaryCta="Explore HiTech & SaaS Solutions"
+          onSecondary={handleSecondaryCta}
           style={{ width: "100%", maxWidth: "100%", margin: 0 }}
         />
       </div>
