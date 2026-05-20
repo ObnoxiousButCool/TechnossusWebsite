@@ -1,31 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
-import { Tag } from "../../../components/Tag";
-import { Breadcrumb } from "../../../components/Breadcrumb";
-import { Accordion } from "../../../components/Accordion";
-import { CTABanner } from "../../../components/CTABanner";
-import { Button } from "../../../components/Button";
-import { FadeUp } from "../../../components/Animate/FadeUp";
-import { Card } from "../../../components/Card";
-import { useBreakpoint } from "../../../ts/breakpoints";
-import type { AccordionItem } from "../../../components/Accordion";
-import { resolveImageSrc } from "../../../ts/imageSrc";
-import Image from "next/image";
-import imgHero from "../../../assets/Industries/Healthcare.png";
-import mobileImgOfferings from "../../../assets/Industries/offerings-image/Healthcare_mobile.png";
-import imgHealthcareOfferings from "../../../assets/Industries/offerings-image/Healthcare_offerings.png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
-import { ContactFormPopUp } from "../../../components/ContactFormPopUp";
+import React, { useState } from 'react';
+import { Tag } from '../../../components/Tag';
+import { Breadcrumb } from '../../../components/Breadcrumb';
+import { Accordion } from '../../../components/Accordion';
+import { CTABanner } from '../../../components/CTABanner';
+import { Button } from '../../../components/Button';
+import { FadeUp } from '../../../components/Animate/FadeUp';
+import { Card } from '../../../components/Card';
+import { useBreakpoint } from '../../../ts/breakpoints';
+import type { AccordionItem } from '../../../components/Accordion';
+import { resolveImageSrc } from '../../../ts/imageSrc';
+import Image from 'next/image';
+import imgHero from '../../../assets/Industries/Healthcare.png';
+import mobileImgOfferings from '../../../assets/Industries/offerings-image/Healthcare_Mobile.png';
+import imgHealthcareOfferings from '../../../assets/Industries/offerings-image/Healthcare_offerings.png';
+import imgCollaborators from '../../../assets/Website_images 2/Logo.png';
+import { ContactFormPopUp } from '../../../components/ContactFormPopUp';
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
 const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
-const red = "#ED2939";
-const dark1 = "#1B1B1B";
-const resolvedTopic = "Healthcare Enquiry";
-// `imgHealthcareOfferings` imported from assets folder
+const red = '#ED2939';
+const dark1 = '#1B1B1B';
+const resolvedTopic = 'Healthcare Enquiry';
+const handleSecondaryCta = () => {
+  window.location.href = '/case-studies';
+};
 
 const CornerTL = () => (
   <>
@@ -95,8 +97,13 @@ const solutionItems: AccordionItem[] = [
       heading:
         "One platform. Seamless lab operations. Scalable patient-centric workflows.",
       body: [
-        "Helix replaces fragmented legacy systems with a single, flexible solution that supports seamless integration, patient-centric workflows, and scalable lab operations. Licensing fees were reduced by replacing three lab systems with one higher-performing LIMS.",
-        "By integrating the LIMS with their billing company, invoicing costs are reduced and payments received faster. Manual labor is eliminated through standardized integration with systems at all facilities, enabling greater testing throughput without a proportionate increase in staff.",
+        'Impact: ',
+        '1. Licensing fees were reduced by replacing three lab systems with one higher-performing LIMS.',
+        '2. By integrating the LIMS with their billing company, invoicing costs are reduced and the company can receive payments from clients more quickly, which increases cash flow.',
+        '3. Manual labor can be eliminated as a result of the standardized integration with systems at all their facilities and client hospitals.',
+        '4. Greater testing throughput can be achieved without a proportionate increase in staff.',
+        'Tech Stack: .NET | SQL Server | REST APIs | Azure',
+        'Capabilties: Platform Engineering | Systems Integration | Workflow Automation | Process Standardization | Healthcare Product Development'
       ],
     },
   },
@@ -110,8 +117,13 @@ const solutionItems: AccordionItem[] = [
       heading:
         "The window for clinical decisions closes fast. Real-time data is what keeps it open.",
       body: [
-        "We stream data from core healthcare systems into a real-time layer that enables live visibility across patient flow, diagnostics, devices, and revenue processes, helping teams act immediately on delays, risks, and operational bottlenecks.",
-        "Clinical teams get the signal they need when decisions still matter, not hours after the window has passed.",
+        'What we actually do:',
+        '• Ingest real-time data from EHR, LIMS, devices, scheduling, and billing systems',
+        '• Build streaming pipelines for continuous data flow (not batch delays)',
+        '• Enable live dashboards for operations, care delivery, and leadership',
+        '• Trigger alerts for critical events (delays, risks, anomalies)',
+        '• Integrate with downstream analytics and decision systems',
+        'We stream data from core healthcare systems into a real-time layer that enables live visibility across patient flow, diagnostics, devices, and revenue processes, helping teams act immediately on delays, risks, and operational bottlenecks.',
       ],
     },
   },
@@ -125,8 +137,13 @@ const solutionItems: AccordionItem[] = [
       heading:
         "Revenue cycle failures are rarely visible until the denial arrives.",
       body: [
-        "We bring visibility and automation into the revenue cycle, helping healthcare organizations reduce delays, improve collections, and operate with greater financial control. Intelligent automation catches errors before claims are submitted, routes exceptions to the right workflows, and gives finance teams a real-time view from service to payment.",
-        "Value created: Faster reimbursements • Reduced claim denials • Improved revenue predictability.",
+        'What we do:',
+        '1. Analyze claims, denials, authorization bottlenecks',
+        '2. Predict high-risk claims before submission',
+        '3. Automate repetitive RCM workflows',
+        '4. Improve transparency across billing lifecycle',
+        'Value creation: Faster reimbursements, Reduced claim denials, Improved revenue predictability. ',
+        'We bring visibility and automation into the revenue cycle, helping healthcare organizations reduce delays, improve collections, and operate with greater financial control.',
       ],
     },
   },
@@ -190,7 +207,7 @@ export default function Healthcare() {
       ? "repeat(2, 1fr)"
       : "repeat(3, 1fr)";
   const cols2 = isMobile ? "1fr" : "repeat(2, 1fr)";
-  const featuredCardHeight = isMobile ? "auto" : isTablet ? 560 : 580;
+  const featuredCardHeight = isMobile ? "auto" : isTablet ? 520 : 520;
   const handleCaseStudiesCta = () => {
     window.location.href = "/case-studies";
   };
@@ -421,8 +438,8 @@ export default function Healthcare() {
                   operational readiness remains uneven.
                 </h2>
                 {[
-                  "Patients are more digitally aware, less tolerant of friction, and quicker to switch when experiences fall short. Expectations around convenience, speed, and transparency are rising across the care journey, while systems and workflows struggle to keep pace.",
-                  "Administrative burden and operational complexity continue to strain care teams, contributing to inefficiencies and burnout. Interoperability remains an ongoing challenge, limiting how effectively systems connect and how smoothly care is delivered.",
+                  'Patients are more digitally aware, less tolerant of friction, and quicker to switch when experiences fall short. Expectations around convenience, speed, and transparency are rising across the care journey, while systems and workflows struggle to keep pace.',
+                  'At the same time, administrative burden and operational complexity continue to strain care teams, contributing to inefficiencies and burnout. Interoperability remains an ongoing challenge, limiting how effectively systems connect and how smoothly care is delivered.'
                 ].map((p, i) => (
                   <p
                     key={i}
@@ -533,22 +550,10 @@ export default function Healthcare() {
               }}
             >
               {[
-                {
-                  num: "85%",
-                  desc: "of healthcare leaders say administrative burden is limiting clinical capacity",
-                },
-                {
-                  num: "2 in 3",
-                  desc: "patients sought care elsewhere when the wait felt too long",
-                },
-                {
-                  num: "41.9%",
-                  desc: "of physicians reported at least one symptom of burnout in 2025",
-                },
-                {
-                  num: "60%",
-                  desc: "of AI initiatives in healthcare fail to scale beyond pilot environments",
-                },
+                { num: '85%', desc: 'of healthcare leaders say administrative burden is limiting clinical capacity' },
+                { num: 'Nearly 2 in 3', desc: 'patients sought care elsewhere when the wait felt too long' },
+                { num: '41.9%', desc: 'of physicians reported at least one symptom of burnout in 2025' },
+                { num: '60%', desc: 'of AI initiatives in healthcare fail to scale beyond pilot environments' },
               ].map((s, i) => (
                 <div
                   key={i}
@@ -765,9 +770,10 @@ export default function Healthcare() {
           label="LET'S WORK ON IT TOGETHER"
           heading="Ready to accelerate your digital & AI journey ?"
           body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session"
-          secondaryCta="Contact Us"
-          style={{ width: "100%", maxWidth: "100%", margin: 0 }}
+          primaryCta="Bring us your problems"
+          secondaryCta="Explore solution"
+          onSecondary={handleSecondaryCta}
+          style={{ width: '100%', maxWidth: '100%', margin: 0 }}
         />
       </div>
       <div style={{ height: isMobile ? 48 : 80 }} />

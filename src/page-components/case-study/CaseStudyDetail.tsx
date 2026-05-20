@@ -150,6 +150,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
       : "repeat(3, 1fr)";
   const cols2 = isMobile ? "1fr" : "repeat(2, 1fr)";
   const cols1 = isMobile ? "1fr" : "repeat(1, 1fr)";
+  const stackHero = !isMobile && isTablet;
+  const stackLayout = isMobile || isTablet;
 
   return (
     <>
@@ -177,15 +179,14 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
             style={{
               display: "flex",
               flexDirection: isMobile ? "column" : "row",
-              alignItems: isMobile ? "flex-start" : "center",
+              alignItems: "flex-start",
               gap: isMobile ? 32 : 60,
               marginTop: 40,
             }}
           >
             <div
               style={{
-                flex: isMobile ? "1 1 auto" : "0 0 578px",
-                width: isMobile ? "100%" : 578,
+                width: "100%",
                 display: "flex",
                 flexDirection: "column",
                 gap: 16,
@@ -210,14 +211,13 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                 </h1>
               </FadeUp>
             </div>
-
             {!isMobile && (
               <div
                 style={{
-                  flex: "0 0 705px",
-                  width: 705,
-                  minHeight: 400,
-                  overflow: "hidden",
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
                 }}
               >
                 <img
@@ -225,6 +225,7 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                   alt={data.title}
                   style={{
                     width: "100%",
+                    maxWidth: "100%",
                     height: 400,
                     objectFit: "cover",
                     display: "block",
@@ -248,17 +249,22 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
           <div
             style={{
               display: "flex",
-              flexDirection: isMobile ? "column" : "row",
+              flexDirection: stackLayout ? "column" : "row",
               gap: 20,
+              width: "100%",
             }}
           >
             {/* Client panel */}
             <div
               style={{
-                flex: isMobile ? "1 1 auto" : "0 0 418px",
-                width: isMobile ? "100%" : 418,
+                flex: 1,
+                minWidth: 0,
                 background: "#F5F5F5",
-                padding: isMobile ? "24px 20px" : "32px 28px",
+                padding: isMobile
+                  ? "24px 16px"
+                  : isTablet
+                    ? "28px 20px"
+                    : "32px 28px",
                 display: "flex",
                 flexDirection: "column",
                 gap: 16,
@@ -270,8 +276,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                   style={{
                     fontFamily: serif,
                     fontWeight: 600,
-                    fontSize: isMobile ? 22 : isTablet ? 28 : 36,
-                    lineHeight: isMobile ? "26px" : "40px",
+                    fontSize: isMobile ? 20 : isTablet ? 26 : 32,
+                    lineHeight: isMobile ? "24px" : isTablet ? "30px" : "36px",
                     color: "#1E1E1E",
                     margin: 0,
                   }}
@@ -283,8 +289,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                 style={{
                   fontFamily: sans,
                   fontWeight: 500,
-                  fontSize: isMobile ? 14 : 16,
-                  lineHeight: 1.7,
+                  fontSize: isMobile ? 14 : 15,
+                  lineHeight: 1.6,
                   color: "#5C5C5C",
                   margin: 0,
                 }}
@@ -296,9 +302,13 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
             {/* Challenge panel */}
             <div
               style={{
-                flex: isMobile ? "1 1 auto" : "0 0 736px",
-                width: isMobile ? "100%" : 736,
-                padding: isMobile ? "24px 20px" : "32px 28px",
+                flex: 1,
+                minWidth: 0,
+                padding: isMobile
+                  ? "24px 16px"
+                  : isTablet
+                    ? "28px 20px"
+                    : "32px 28px",
                 display: "flex",
                 flexDirection: "column",
                 gap: 16,
@@ -310,8 +320,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                   style={{
                     fontFamily: serif,
                     fontWeight: 600,
-                    fontSize: isMobile ? 22 : isTablet ? 28 : 36,
-                    lineHeight: isMobile ? "26px" : "40px",
+                    fontSize: isMobile ? 20 : isTablet ? 26 : 32,
+                    lineHeight: isMobile ? "24px" : isTablet ? "30px" : "36px",
                     color: red,
                     margin: 0,
                   }}
@@ -323,8 +333,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                 style={{
                   fontFamily: sans,
                   fontWeight: 500,
-                  fontSize: isMobile ? 14 : 16,
-                  lineHeight: 1.7,
+                  fontSize: isMobile ? 14 : 15,
+                  lineHeight: 1.6,
                   color: "#5C5C5C",
                   margin: 0,
                 }}
@@ -349,22 +359,23 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
           <div
             style={{
               display: "flex",
-              flexDirection: isMobile ? "column" : "row",
-              gap: 24,
-              alignItems: "flex-start",
+              flexDirection: stackLayout ? "column" : "row",
+              gap: isMobile ? 20 : 24,
+              alignItems: "stretch",
               marginTop: 28,
+              width: "100%",
             }}
           >
             <p
               style={{
                 flex: 1,
+                minWidth: 0,
                 fontFamily: sans,
                 fontWeight: 500,
-                fontSize: isMobile ? 14 : 16,
-                lineHeight: 1.7,
+                fontSize: isMobile ? 14 : 15,
+                lineHeight: 1.6,
                 color: "#5C5C5C",
                 margin: 0,
-                alignSelf: "center",
               }}
             >
               {data.solutionBody}
@@ -374,19 +385,21 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
             <div
               style={{
                 flex: 1,
-                padding: isMobile ? "24px 20px" : "28px 24px",
+                minWidth: 0,
+                padding: isMobile ? "20px 16px" : "24px 20px",
                 display: "flex",
-                borderLeft: "4px solid #ED2939",
+                borderLeft: isMobile ? "none" : "4px solid #ED2939",
+                borderTop: isMobile ? "4px solid #ED2939" : "none",
                 flexDirection: "column",
-                gap: 20,
+                gap: 16,
               }}
             >
               <p
                 style={{
                   fontFamily: sans,
                   fontWeight: 600,
-                  fontSize: isMobile ? 18 : 20,
-                  lineHeight: "28px",
+                  fontSize: isMobile ? 16 : 18,
+                  lineHeight: "24px",
                   color: "#1E1E1E",
                   margin: 0,
                 }}
@@ -394,7 +407,7 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                 Key solution capabilities included:
               </p>
               <div
-                style={{ display: "flex", flexDirection: "column", gap: 16 }}
+                style={{ display: "flex", flexDirection: "column", gap: 12 }}
               >
                 {data.solutionCapabilities.map((cap, i) => (
                   <div
@@ -462,18 +475,20 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
             <div
               style={{
                 display: "flex",
-                flexDirection: isMobile ? "column" : "row",
-                gap: 24,
-                alignItems: "flex-start",
+                flexDirection: stackLayout ? "column" : "row",
+                gap: isMobile ? 20 : 24,
+                alignItems: "stretch",
+                width: "100%",
               }}
             >
               {/* Left column */}
               <div
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   display: "flex",
                   flexDirection: "column",
-                  gap: 24,
+                  gap: isMobile ? 16 : 20,
                 }}
               >
                 <FadeUp>
@@ -483,8 +498,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                   style={{
                     fontFamily: sans,
                     fontWeight: 500,
-                    fontSize: isMobile ? 14 : 16,
-                    lineHeight: 1.7,
+                    fontSize: isMobile ? 14 : 15,
+                    lineHeight: 1.6,
                     color: "#E1E0E0",
                     margin: 0,
                   }}
@@ -505,8 +520,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                         style={{
                           fontFamily: sans,
                           fontWeight: 600,
-                          fontSize: isMobile ? 18 : 20,
-                          lineHeight: "28px",
+                          fontSize: isMobile ? 16 : 18,
+                          lineHeight: "24px",
                           color: "#fff",
                           margin: 0,
                         }}
@@ -519,8 +534,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                         style={{
                           fontFamily: sans,
                           fontWeight: 500,
-                          fontSize: isMobile ? 14 : 16,
-                          lineHeight: 1.6,
+                          fontSize: isMobile ? 13 : 14,
+                          lineHeight: 1.5,
                           color: "#ADADAD",
                           margin: 0,
                         }}
@@ -536,9 +551,10 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
               <div
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   display: "grid",
-                  gridTemplateColumns: cols1,
-                  gap: 20,
+                  gridTemplateColumns: "1fr",
+                  gap: 16,
                 }}
               >
                 {data.impactCards.map((card, i) => (
@@ -547,7 +563,7 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                       key={i}
                       style={{
                         background: "#1E1E1E",
-                        padding: isMobile ? 16 : 24,
+                        padding: isMobile ? 16 : 20,
                         display: "flex",
                         flexDirection: "column",
                         gap: 12,
@@ -557,8 +573,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                         style={{
                           fontFamily: sans,
                           fontWeight: 600,
-                          fontSize: isMobile ? 18 : 20,
-                          lineHeight: "28px",
+                          fontSize: isMobile ? 16 : 18,
+                          lineHeight: "24px",
                           color: red,
                           margin: 0,
                         }}
@@ -569,8 +585,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                         style={{
                           fontFamily: sans,
                           fontWeight: 500,
-                          fontSize: isMobile ? 14 : 16,
-                          lineHeight: 1.6,
+                          fontSize: isMobile ? 13 : 14,
+                          lineHeight: 1.5,
                           color: "#fff",
                           margin: 0,
                         }}
@@ -651,10 +667,10 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
             <div
               style={{
                 padding: isMobile
-                  ? "40px 24px"
+                  ? "32px 16px"
                   : isTablet
-                    ? "48px 40px"
-                    : "56px 68px",
+                    ? "40px 32px"
+                    : "48px 56px",
               }}
             >
               <div
@@ -663,8 +679,9 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                   alignItems: isMobile ? "flex-start" : "flex-end",
                   flexDirection: isMobile ? "column" : "row",
                   justifyContent: "space-between",
-                  gap: 16,
-                  marginBottom: 40,
+                  gap: 20,
+                  marginBottom: 36,
+                  width: "100%",
                 }}
               >
                 <h2 style={d3("#fff")}>
@@ -674,9 +691,10 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                   href="/case-studies"
                   style={{
                     fontFamily: sans,
-                    fontSize: 16,
+                    fontSize: 14,
                     color: red,
                     textDecoration: "underline",
+                    whiteSpace: "nowrap",
                   }}
                 >
                   View All
@@ -687,7 +705,8 @@ export default function CaseStudyDetail({ data }: { data: CaseStudyData }) {
                 style={{
                   display: "grid",
                   gridTemplateColumns: cols3,
-                  gap: 20,
+                  gap: isMobile ? 16 : 20,
+                  width: "100%",
                 }}
               >
                 {data.relatedCaseStudies.map((cs, i) => (
