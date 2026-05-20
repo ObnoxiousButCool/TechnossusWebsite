@@ -301,15 +301,36 @@ export default function CaseStudies() {
           <div
             style={{
               display: "flex",
-              flexDirection: isMobile ? "column" : "row",
-              alignItems: isMobile ? "flex-start" : "center",
+              flexDirection: "column",
               gap: isMobile ? 32 : 60,
               marginTop: 40,
             }}
           >
+            {!isMobile && (
+              <div
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <img
+                  src={imgHero}
+                  alt="Case studies"
+                  style={{
+                    width: "100%",
+                    maxWidth: "100%",
+                    height: 400,
+                    objectFit: "cover",
+                    display: "block",
+                  }}
+                />
+              </div>
+            )}
             <div
               style={{
-                flex: 2,
+                width: "100%",
                 display: "flex",
                 flexDirection: "column",
                 gap: 16,
@@ -359,32 +380,13 @@ export default function CaseStudies() {
                 >
                   <Button
                     variant="primary"
-                    label="Show us the problem"
+                    label="Talk to our team"
                     onClick={() => setFormOpen(true)}
-                  />
-                  <Button
-                    variant="secondary"
-                    label="See how we work"
-                    href="/case-studies"
+                    style={isMobile ? { width: "100%" } : undefined}
                   />
                 </div>
               </FadeUp>
             </div>
-            {!isMobile && (
-              <div style={{ flex: "0 0 501px", width: 501 }}>
-                <img
-                  src={imgHero}
-                  alt="Case studies"
-                  style={{
-                    width: 501,
-                    maxWidth: "100%",
-                    height: 400,
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-              </div>
-            )}
           </div>
         </div>
       </section>
@@ -399,8 +401,8 @@ export default function CaseStudies() {
           <div
             style={{
               display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: isMobile ? "stretch" : "center",
               gap: 8,
               marginTop: 16,
               marginBottom: 48,
@@ -416,6 +418,7 @@ export default function CaseStudies() {
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
+                width: isMobile ? "100%" : undefined,
                 height: 48,
                 padding: "8px 24px",
                 background:
@@ -434,7 +437,13 @@ export default function CaseStudies() {
             </button>
 
             {/* Industry dropdown */}
-            <div ref={industryRef} style={{ position: "relative" }}>
+            <div
+              ref={industryRef}
+              style={{
+                position: "relative",
+                width: isMobile ? "100%" : undefined,
+              }}
+            >
               <button
                 onClick={() => {
                   setIndustryOpen((o) => !o);
@@ -443,6 +452,8 @@ export default function CaseStudies() {
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
+                  width: isMobile ? "100%" : undefined,
                   height: 48,
                   paddingLeft: 24,
                   paddingRight: 18,
@@ -504,7 +515,13 @@ export default function CaseStudies() {
             </div>
 
             {/* Service dropdown */}
-            <div ref={serviceRef} style={{ position: "relative" }}>
+            <div
+              ref={serviceRef}
+              style={{
+                position: "relative",
+                width: isMobile ? "100%" : undefined,
+              }}
+            >
               <button
                 onClick={() => {
                   setServiceOpen((o) => !o);
@@ -513,6 +530,8 @@ export default function CaseStudies() {
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
+                  justifyContent: "space-between",
+                  width: isMobile ? "100%" : undefined,
                   height: 48,
                   paddingLeft: 24,
                   paddingRight: 18,
