@@ -20,6 +20,7 @@ import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Pro
 import logoCefaly from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/Cefaly.png";
 import logoNEC from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/NEC.png";
 import logoWordAndBrown from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/Word&Brown.png";
+import logoCarePredictor from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/Care Predictor.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -31,8 +32,9 @@ const dark1 = "#1B1B1B";
 const productEngineeringLogos = [
   { src: logoCefaly, alt: "Cefaly" },
   { src: logoWordAndBrown, alt: "Word & Brown" },
-  { src: logoBioRad, alt: "Bio-Rad" },
+  { src: logoCarePredictor, alt: "Care Predictor" },
   { src: logoNEC, alt: "NEC" },
+  { src: logoBioRad, alt: "Bio-Rad" },
 ];
 
 const CornerTL = () => (

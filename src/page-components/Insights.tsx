@@ -185,21 +185,15 @@ export default function Insights() {
   const industryRef = useRef<HTMLDivElement>(null);
   const serviceRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdowns on outside click
   useEffect(() => {
     function handleClick(e: MouseEvent) {
       if (
         industryRef.current &&
         !industryRef.current.contains(e.target as Node)
-      ) {
+      )
         setIndustryOpen(false);
-      }
-      if (
-        serviceRef.current &&
-        !serviceRef.current.contains(e.target as Node)
-      ) {
+      if (serviceRef.current && !serviceRef.current.contains(e.target as Node))
         setServiceOpen(false);
-      }
     }
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
@@ -208,14 +202,12 @@ export default function Insights() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const industry = params.get("industry");
-
     if (industry && industries.includes(industry)) {
       setSelectedIndustry(industry);
       setSelectedService(null);
     }
   }, []);
 
-  // Filter logic
   const filtered = caseStudies.filter((cs) => {
     if (selectedIndustry && cs.industry !== selectedIndustry) return false;
     if (selectedService && cs.service !== selectedService) return false;
@@ -225,12 +217,10 @@ export default function Insights() {
   const visible = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
 
-  // Reset visible count when filters change
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
   }, [selectedIndustry, selectedService]);
 
-  // ─── Layout helpers ────────────────────────────────────────────────────────
   const sectionGap = isMobile ? 48 : isTablet ? 60 : 80;
   const horizontalPadding = isMobile
     ? "0 16px"
@@ -247,7 +237,6 @@ export default function Insights() {
   const cols3 = isMobile ? "1fr" : isTablet ? "repeat(2,1fr)" : "repeat(3,1fr)";
   const cardGap = isMobile ? 24 : 20;
 
-  // ─── Dropdown style helpers ────────────────────────────────────────────────
   const dropdownMenuStyle: React.CSSProperties = {
     position: "absolute",
     top: "100%",
@@ -301,37 +290,14 @@ export default function Insights() {
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
+              flexDirection: isMobile || isTablet ? "column" : "row",
               alignItems: "flex-start",
               gap: isMobile ? 32 : 60,
               marginTop: 40,
             }}
           >
-            {!isMobile && (
-              <div
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <img
-                  src={imgHero}
-                  alt="Insights"
-                  style={{
-                    width: "100%",
-                    maxWidth: "100%",
-                    height: 400,
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-              </div>
-            )}
             <div
               style={{
-                flex: 2,
                 width: "100%",
                 display: "flex",
                 flexDirection: "column",
@@ -384,15 +350,36 @@ export default function Insights() {
                     onClick={() => setFormOpen(true)}
                     style={isMobile ? { width: "100%" } : undefined}
                   />
-                  <Button
+                  {/* <Button
                     variant="secondary"
                     label="See how we work"
                     href="/case-studies"
                     style={isMobile ? { width: "100%" } : undefined}
-                  />
+                  /> */}
                 </div>
               </FadeUp>
             </div>
+            {!isMobile && (
+              <div
+                style={{
+                  flex: isTablet ? 1 : "0 0 458px",
+                  width: isTablet ? "100%" : 458,
+                  overflow: "hidden",
+                  order: isTablet ? -1 : 0,
+                }}
+              >
+                <img
+                  src={imgHero}
+                  alt="Insights"
+                  style={{
+                    width: "100%",
+                    height: 400,
+                    objectFit: !isTablet ? "contain" : "cover",
+                    display: "block",
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -400,7 +387,6 @@ export default function Insights() {
       {/* ── CASE STUDIES ── */}
       <section id="case-studies" style={{ background: "#fff" }}>
         <div style={inner}>
-          {/* Tag */}
           <Tag label="PROOF" />
 
           {/* Filter bar */}
@@ -414,7 +400,6 @@ export default function Insights() {
               marginBottom: 48,
             }}
           >
-            {/* All Case Studies */}
             <button
               onClick={() => {
                 setSelectedIndustry(null);
@@ -485,9 +470,6 @@ export default function Insights() {
                     transform: "rotate(90deg)",
                     display: "block",
                     flexShrink: 0,
-                    // filter: selectedIndustry
-                    //   ? "brightness(0) invert(1)"
-                    //   : "invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)",
                   }}
                 />
               </button>
@@ -521,7 +503,7 @@ export default function Insights() {
             </div>
 
             {/* Service dropdown */}
-            <div
+            {/* <div
               ref={serviceRef}
               style={{
                 position: "relative",
@@ -563,9 +545,6 @@ export default function Insights() {
                     transform: "rotate(90deg)",
                     display: "block",
                     flexShrink: 0,
-                    // filter: selectedService
-                    //   ? "brightness(0) invert(1)"
-                    //   : "invert(17%) sepia(97%) saturate(5234%) hue-rotate(344deg) brightness(96%) contrast(98%)",
                   }}
                 />
               </button>
@@ -596,7 +575,7 @@ export default function Insights() {
                   ))}
                 </div>
               )}
-            </div>
+            </div> */}
           </div>
 
           {/* Card grid */}
@@ -685,7 +664,7 @@ export default function Insights() {
           size="large"
           label="LET'S WORK ON IT TOGETHER"
           heading="Need a perspective that fits your reality?"
-          body="If one of these ideas connects to a challenge you’re facing, let’s talk through what it means in your context—and what a practical next step could look like."
+          body="If one of these ideas connects to a challenge you're facing, let's talk through what it means in your context and what a practical next step could look like."
           primaryCta="Talk to an Expert"
           style={{ width: "100%", maxWidth: "100%", margin: 0 }}
         />
@@ -747,7 +726,6 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
         overflow: "hidden",
       }}
     >
-      {/* Card image */}
       <img
         src={imgCardDefault}
         alt={cs.title}
@@ -759,8 +737,6 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
           flexShrink: 0,
         }}
       />
-
-      {/* Card body */}
       <div
         style={{
           display: "flex",
@@ -770,7 +746,6 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
           flex: "1 1 auto",
         }}
       >
-        {/* Tags */}
         <p
           style={{
             fontFamily: sans,
@@ -783,8 +758,6 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
         >
           {cs.tags}
         </p>
-
-        {/* Title */}
         <h3
           style={{
             fontFamily: sans,
@@ -797,8 +770,6 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
         >
           {cs.title}
         </h3>
-
-        {/* Excerpt */}
         <p
           style={{
             fontFamily: sans,
@@ -811,8 +782,6 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
         >
           {cs.excerpt}
         </p>
-
-        {/* CTA */}
         <div style={{ marginTop: 8 }}>
           {cs.slug ? (
             <a
@@ -835,7 +804,7 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
                 textDecoration: "none",
               }}
             >
-              View case study
+              Read more
             </a>
           ) : (
             <button
@@ -856,7 +825,7 @@ function CaseStudyCard({ cs }: { cs: CaseStudy }) {
                 boxSizing: "border-box",
               }}
             >
-              View case study
+              Read more
             </button>
           )}
         </div>

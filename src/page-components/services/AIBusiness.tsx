@@ -16,11 +16,11 @@ import { resolveImageSrc } from "../../../ts/imageSrc";
 import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/AI Led Transformation.png";
-import logoBlankPage from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/BlankPage.png";
-import logoCarePredictor from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/Care Predictor.png";
-import logoGEHealthCare from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/GE HealthCare 1.png";
-import logoNEC from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/NEC.png";
-import logoTechesteel from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/techesteel.png";
+import logoAdaptHealth from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/AdaptHealth.png";
+import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/Bio-Rad.png";
+import logoCommonSpirit from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/CommonSpirit.png";
+import logoGEHealthCare from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/GE HealthCare 1.png";
+import logoToyota from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/Toyota.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -30,11 +30,11 @@ const red = "#ED2939";
 const dark1 = "#1B1B1B";
 
 const aiBusinessLogos = [
+  { src: logoToyota, alt: "Toyota" },
   { src: logoGEHealthCare, alt: "GE HealthCare" },
-  { src: logoCarePredictor, alt: "Care Predictor" },
-  { src: logoBlankPage, alt: "BlankPage" },
-  { src: logoNEC, alt: "NEC" },
-  { src: logoTechesteel, alt: "Techesteel" },
+  { src: logoCommonSpirit, alt: "CommonSpirit" },
+  { src: logoBioRad, alt: "Bio-Rad" },
+  { src: logoAdaptHealth, alt: "AdaptHealth" },
 ];
 
 const CornerTL = () => (
@@ -97,8 +97,7 @@ const CornerBR = () => (
 const accordionItems: AccordionItem[] = [
   {
     title: "AI Strategy & Readiness",
-    subtitle:
-      "Know where AI fits  and the pace your organization can actually absorb it.",
+    subtitle: "Know where AI fits, and the pace your organization can absorb.",
     content: {
       type: "detail",
       serviceLabel: "AI STRATEGY & READINESS",
@@ -606,8 +605,7 @@ export default function AIBusiness() {
                 >
                   {[
                     "Three years ago, deploying AI was a specialist act. It required a data science team, procurement review, architecture review, an executive sponsor, and a budget line. That infrastructure has dissolved. AI capability now arrives through every SaaS tool and every agentic workflow. Any team that can write a prompt can deploy it. ",
-                    "The executive didn't lose visibility because decisions went wrong it's gone because the process that used to produce visibility isn't there anymore. ",
-                    "Governance that used to be implicit, now, has to be explicit. It has to be approved, tracked, and visible at the altitude the board operates at. It's what we build with your leadership team.",
+                    "The executive didn't lose visibility because decisions went wrong it's gone because the process that used to produce visibility isn't there anymore. Governance that used to be implicit, now, has to be explicit. It has to be approved, tracked, and visible at the altitude the board operates at. It's what we build with your leadership team.",
                   ].map((p, i) => (
                     <p
                       key={i}

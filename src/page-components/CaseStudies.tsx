@@ -301,33 +301,12 @@ export default function CaseStudies() {
           <div
             style={{
               display: "flex",
-              flexDirection: "column",
+              flexDirection: isMobile || isTablet ? "column" : "row",
+              alignItems: "flex-start",
               gap: isMobile ? 32 : 60,
               marginTop: 40,
             }}
           >
-            {!isMobile && (
-              <div
-                style={{
-                  width: "100%",
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <img
-                  src={imgHero}
-                  alt="Case studies"
-                  style={{
-                    width: "100%",
-                    maxWidth: "100%",
-                    height: 400,
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-              </div>
-            )}
             <div
               style={{
                 width: "100%",
@@ -387,6 +366,27 @@ export default function CaseStudies() {
                 </div>
               </FadeUp>
             </div>
+            {!isMobile && (
+              <div
+                style={{
+                  flex: isTablet ? 1 : "0 0 458px",
+                  width: isTablet ? "100%" : 458,
+                  overflow: "hidden",
+                  order: isTablet ? -1 : 0,
+                }}
+              >
+                <img
+                  src={imgHero}
+                  alt="Case studies"
+                  style={{
+                    width: "100%",
+                    height: 400,
+                    objectFit: !isTablet ? "contain" : "cover",
+                    display: "block",
+                  }}
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>

@@ -33,7 +33,7 @@ const dark1 = "#1B1B1B";
 const cloudModernizationLogos = [
   { src: logoCefaly, alt: "Cefaly" },
   { src: logoAdaptHealth, alt: "AdaptHealth" },
-  { src: logoTechesteel, alt: "Techesteel" },
+  // { src: logoTechesteel, alt: "Techesteel" },
   { src: logoGlideWell, alt: "GlideWell" },
   { src: logoFirstAmerican, alt: "First American" },
   { src: logoWordAndBrown, alt: "Word & Brown" },
