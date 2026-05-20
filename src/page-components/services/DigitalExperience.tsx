@@ -13,9 +13,14 @@ import { FadeUp } from "../../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/Digital Exp..png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/Bio-Rad.png";
+import logoCarePredictor from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/CarePredictor.png";
+import logoCefaly from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/Cefaly.png";
+import logoTechesteel from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/techesteel.png";
+import logoWordAndBrown from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/Word&Brown.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -23,6 +28,14 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const digitalExperienceLogos = [
+  { src: logoCefaly, alt: "Cefaly" },
+  { src: logoCarePredictor, alt: "Care Predictor" },
+  { src: logoWordAndBrown, alt: "Word & Brown" },
+  { src: logoBioRad, alt: "Bio-Rad" },
+  { src: logoTechesteel, alt: "Techesteel" },
+];
 
 const CornerTL = () => (
   <>
@@ -90,7 +103,7 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "EXPERIENCE STRATEGY & TRANSFORMATION",
       heading: "Designing the Experience Strategy Behind Sustainable Growth.",
       body: [
-        "Experience strategy that sits above individual products, channels, and teams, not a vision document, but an executable framework your organization can own and act on. We map the current experience landscape, identify where friction is costing you customers, and build the transformation roadmap with the people who will carry it forward. Every decision traces to a growth, retention, or adoption metric.",
+        "Experience strategy that sits above individual products, channels, and teams, not a vision document, but an executable framework your organization can own and act on. We map the current experience landscape, identify where friction is costing you customers, and build the transformation roadmap with the people who will carry it forward. Every decision traces to a growth, retention, or adoption metric, nothing floats on aspiration alone.",
         "Organizations that invest in unified experience strategy before individual product redesigns reduce downstream correction costs by 2–3× compared to reactive, channel-by-channel approaches.",
       ],
     },
@@ -104,7 +117,7 @@ const accordionItems: AccordionItem[] = [
       heading:
         "Structured Co-Ideation That Turns Ideas Into Validated Product Direction.",
       body: [
-        "Structured ideation as a service, not a brainstorm, not a hackathon that leaves the room with Post-its and no direction. A facilitated engagement where your product, engineering, and business stakeholders co-ideate alongside our design team. Generative AI participates as a co-creator: surfacing patterns, accelerating prototypes, and letting your team explore more directions in a day than traditional ideation covers in a month.",
+        "Structured ideation as a service , not a brainstorm, not a hackathon that leaves the room with Post-its and no direction. A facilitated engagement where your product, engineering, and business stakeholders co-ideate alongside our design team , amplifying ideas through workshop formats that pressure-test direction before it reaches the roadmap. Generative AI participates in the room as a co-creator: surfacing patterns, accelerating prototypes, and letting your team explore more directions in a day than traditional ideation covers in a month. The output is a validated concept your team has tested, not a deck.",
         "Teams that run structured co-design validation before committing to roadmap reduce post-launch redesign costs by 30–50% and ship with measurably higher user confidence scores from day one.",
       ],
     },
@@ -117,7 +130,7 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "DIGITAL EXPERIENCE V&V",
       heading: "Pre-Launch Experience Assurance for Modern Digital Products.",
       body: [
-        "Most firms address usability, accessibility, and compliance separately, on different timelines, by different teams, often after launch. We bundle all three into a single validated engagement: WCAG and ADA compliance review, usability testing across real user scenarios, and AI-UX pattern validation for products deploying generative interfaces.",
+        "Most firms address usability, accessibility, and compliance separately, on different timelines, by different teams, often after launch. We bundle all three into a single validated engagement: WCAG and ADA compliance review, usability testing across real user scenarios, and AI-UX pattern validation for products deploying generative interfaces. One engagement. Comprehensive assurance. Documented evidence your legal team can use and your users can trust , before anything ships.",
         "Digital accessibility litigation in the U.S. exceeded 4,600 cases in 2023, a 42% year-over-year increase. The majority of violations were preventable through pre-launch V&V.",
       ],
     },
@@ -131,7 +144,7 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "OMNICHANNEL CUSTOMER EXPERIENCE",
       heading: "Cross-Channel Experience Design Built for Consistency at Scale",
       body: [
-        "Your customers don't see your org chart. They see whether the experience on your mobile app matches your web portal, your customer support interface, and every other surface they interact with. We design across channels with a unified experience model, shared interaction patterns, consistent language, and a visual identity that holds at every touchpoint.",
+        "Your customers don't see your org chart. They see whether the experience on your mobile app matches your web portal, your customer support interface, and every other surface they interact with. We design across channels with a unified experience model, shared interaction patterns, consistent language, and a visual identity that holds at every touchpoint. Design that scales because it was built to scale from the start, not retrofitted when the inconsistencies became visible.",
         "Customers who engage across three or more channels have 90% higher lifetime value than single-channel customers, and experience consistency is what makes sustained cross-channel engagement possible.",
       ],
     },
@@ -145,7 +158,7 @@ const accordionItems: AccordionItem[] = [
       heading:
         "Design Systems That Accelerate Delivery and Preserve Consistency.",
       body: [
-        "A design system is only as valuable as your team's ability to use and extend it. We build in Figma, tokens, components, patterns, documentation, and governance, to the standards your engineering teams can implement and scale. Your teams move faster because the decisions are already made. Your product looks consistent because the decisions are shared.",
+        "A design system is only as valuable as your team's ability to use and extend it. We build in Figma , tokens, components, patterns, documentation, and governance , to the standards your engineering teams can implement and scale, so the decision made in design survives first contact with production. Your teams move faster because the decisions are already made. Your product looks consistent because the decisions are shared. And when we leave, your designers own the system , not just the output.",
         "Teams operating from a mature design system ship 3–5× faster and spend 40% less time on design QA, freeing designers for the work that requires craft, not repetition.",
       ],
     },
@@ -159,7 +172,7 @@ const accordionItems: AccordionItem[] = [
       heading:
         "Experience Design for Products Powered by Intelligent Interaction Models.",
       body: [
-        "AI-native UX goes beyond personalization toggles, it's the architecture of experiences that observe, infer, and respond to each user in context. We design the interaction models, content patterns, and feedback loops that make your product feel less like software and more like a service that understands the person using it. Content that surfaces at the right moment. Flows that adapt based on what the user has already done.",
+        "AI-native UX goes beyond personalization toggles , it's the architecture of experiences that observe, infer, and respond to each user in context. We design the interaction models, content patterns, and feedback loops that make your product feel less like software and more like a service that understands the person using it. Content that surfaces at the right moment. Flows that adapt based on what the user has already done. Defaults that get smarter the longer someone engages.",
         "Personalized digital experiences drive 40% higher engagement and measurably lower abandonment rates at every stage of the user journey, the patterns are the product.",
       ],
     },
@@ -312,7 +325,7 @@ const proofCards = [
 
 const painCards = [
   {
-    heading: '"We shipped the product, but adoption is lower than expected."',
+    heading: '"You shipped the product but adoption is lower than expected."',
     body: "Nobody can agree on whether it's a design problem, a feature problem, or a user research problem. The build is done and the question is still open.",
   },
   {
@@ -320,12 +333,12 @@ const painCards = [
     body: "The product looks like three different companies built it, and the inconsistencies are starting to show up in customer feedback.",
   },
   {
-    heading: '"We have a product idea that everyone agrees on in principle."',
+    heading: '"You have a product idea that everyone agrees on in principle."',
     body: "Until someone asks what you're actually building and the room goes quiet. Alignment on concept doesn't mean alignment on scope.",
   },
   {
     heading:
-      '"Our accessibility audit came back with violations we didn\'t know existed."',
+      '"Your accessibility audit came back with violations we didn\'t know existed."',
     body: "The legal team is asking how this reached production without anyone catching it. The answer is that compliance was treated as a post-launch checkbox.",
   },
 ];
@@ -515,34 +528,7 @@ export default function DigitalExperience() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={digitalExperienceLogos} />
         </div>
       </section>
       <div style={{ height: isMobile ? 40 : 60 }} />
@@ -1029,7 +1015,7 @@ export default function DigitalExperience() {
           body="We'll invest two days with your team , at no cost , understanding the challenge, mapping the experience landscape, and coming back within a week with a concrete direction. No 200-slide deck. No six-month proposal. A real path forward, built with the people who'll carry it."
           primaryCta="Bring us your problems"
           secondaryCta="Explore solution"
-          secondaryHref="/contact"
+          secondaryHref="/case-studies"
           style={{ width: "100%", margin: 0 }}
         />
       </div>
