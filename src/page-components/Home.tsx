@@ -1196,48 +1196,12 @@ export default function Home() {
               }}
             >
               {[
-                {
-                  title: "AI Led Transformation",
-                  description:
-                    "Wiring AI strategy into how the business actually runs — agentic automation, decision intelligence, GenAI, and governance.",
-                  image: imgSvcAI,
-                  href: "/services/ai-business-transformation",
-                },
-                {
-                  title: "Cloud Consulting & Support",
-                  description:
-                    "Lift, refactor, and run smarter, migrating monoliths to cloud-native architectures without sacrificing reliability.",
-                  image: imgSvcCloud,
-                  href: "/services/cloud-consulting-support",
-                },
-                {
-                  title: "Data Intelligence & Analytics",
-                  description:
-                    "Closing the gap between data and decision with conversational analytics, predictive intelligence, governance, and unstructured data.",
-                  image: imgSvcData,
-                  href: "/services/data-intelligence-analytics",
-                },
-                {
-                  title: "Digital Experience Design",
-                  description:
-                    "Crafting human-centric interfaces for complex technical systems, balancing utility with an uncompromising editorial aesthetic.",
-                  image: imgSvcDigital,
-                  href: "/services/digital-experience-design",
-                },
-                {
-                  title: "Product Engineering & Sustained Operations",
-                  description:
-                    "From first prototype to scaled platform, we support discovery, integration, modernization, and continuous delivery with your team.",
-                  image: imgSvcProduct,
-                  href: "/services/product-engineering",
-                },
-                {
-                  title: "Quality Engineering & Verification",
-                  description:
-                    "Implementing automated testing frameworks and formal verification methods to ensure absolute reliability in high-stakes environments.",
-                  image: imgSvcQuality,
-                  href: "/services/quality-engineering",
-                },
+                { title: 'AI Led Transformation', description: 'Wiring AI strategy into how the business actually runs — agentic automation, decision intelligence, GenAI, and governance.', image: imgSvcAI, href: '/services/ai-business-transformation' },
+                { title: 'Cloud Consulting & Support', description: 'Lift, refactor, and run smarter, migrating monoliths to cloud-native architectures without sacrificing reliability.', image: imgSvcCloud, href: '/services/cloud-consulting-support' },
+                { title: 'Data Intelligence & Analytics', description: 'Closing the gap between data and decision with conversational analytics, predictive intelligence, governance, and unstructured data.', image: imgSvcData, href: '/services/data-intelligence-analytics' },
+                { title: 'Digital Experience Design', description: 'Crafting human-centric interfaces for complex technical systems, balancing utility with an uncompromising editorial aesthetic.', image: imgSvcDigital, href: '/services/digital-experience-design' },
+                { title: 'Product Engineering & Sustained Operations', description: 'From first prototype to scaled platform, we support discovery, integration, modernization, and continuous delivery with your team.', image: imgSvcProduct, href: '/services/product-engineering' },
+                { title: 'Quality Engineering & Automation', description: 'Implementing automated testing frameworks and formal verification methods to ensure absolute reliability in high-stakes environments.', image: imgSvcQuality, href: '/services/quality-engineering' },
               ].map((card, i) => (
                 <Card
                   key={i}

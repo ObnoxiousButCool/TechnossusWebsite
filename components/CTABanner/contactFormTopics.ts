@@ -15,7 +15,7 @@ export const contactFormTopicsByRoute: Record<string, string> = {
   '/services/data-intelligence-analytics': 'Data Intelligence & Analytics',
   '/services/digital-experience-design': 'Digital Experience Design',
   '/services/product-engineering': 'Product Engineering',
-  '/services/quality-engineering': 'Quality Engineering & Verification',
+  '/services/quality-engineering': 'Quality Engineering & Automation',
 };
 
 function normalizePathname(pathname: string) {

@@ -38,12 +38,12 @@ const defaultGroups: FooterLinkGroup[] = [
     heading: "OUR SERVICES",
     links: [
       { label: 'AI Led Business Transformation', href: '/services/ai-business-transformation' },
-      { label: 'Product Engineering',             href: '/services/product-engineering' },
-      { label: 'Data Intelligence & Analytics',   href: '/services/data-intelligence-analytics' },
-      { label: 'Cloud Consulting & Support',   href: '/services/cloud-consulting-support' },
-      { label: 'Digital Experience Design',       href: '/services/digital-experience-design' },
-      { label: 'Quality Engineering & Verification', href: '/services/quality-engineering' },
-      { label: 'AI Studio',                       href: '/ai-studio', color: red },
+      { label: 'Product Engineering', href: '/services/product-engineering' },
+      { label: 'Data Intelligence & Analytics', href: '/services/data-intelligence-analytics' },
+      { label: 'Cloud Consulting & Support', href: '/services/cloud-consulting-support' },
+      { label: 'Digital Experience Design', href: '/services/digital-experience-design' },
+      { label: 'Quality Engineering & Automation', href: '/services/quality-engineering' },
+      { label: 'AI Studio', href: '/ai-studio' },
     ],
   },
   {
