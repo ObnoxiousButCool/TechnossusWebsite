@@ -363,7 +363,15 @@ export default function InsightsDetail() {
       </section>
 
       {/* ── 3. CTA BANNER ────────────────────────────────────────────────────── */}
-      <CTABanner />
+      <CTABanner
+        size="large"
+        label="EXPLORE MORE"
+        heading="Want to see how AI middleware fits your enterprise?"
+        body="Technossus AI Studio helps BFSI teams explore, validate, and deploy AI solutions with the right security, compliance, and orchestration built in."
+        primaryCta="Request AI Studio Membership"
+        secondaryCta="Talk to an Expert"
+        contactFormTopic="AI Middleware Insights"
+      />
 
     </div>
   );

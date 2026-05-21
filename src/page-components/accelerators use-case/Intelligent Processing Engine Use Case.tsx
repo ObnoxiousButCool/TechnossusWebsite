@@ -265,7 +265,15 @@ export default function UseCase() {
       </FadeUp>
 
       {/* ── 4. CTA BANNER ────────────────────────────────────────────────────── */}
-      <CTABanner />
+      <CTABanner
+        size="large"
+        label="LET'S BUILD SOMETHING"
+        heading="Ready to deploy BillSage AI in your enterprise?"
+        body="Transform your financial document workflows with AI-powered automation and ERP integration. Let's scope it for your environment."
+        primaryCta="Request a Demo"
+        secondaryCta="Talk to an Expert"
+        contactFormTopic="BillSage AI Use Case"
+      />
 
     </div>
   );
