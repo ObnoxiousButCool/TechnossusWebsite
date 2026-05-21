@@ -79,6 +79,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    // AI Studio
+    {
+      url: `${BASE_URL}/accelerator`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
     // Services
     {
       url: `${BASE_URL}/services/ai-business-transformation`,
