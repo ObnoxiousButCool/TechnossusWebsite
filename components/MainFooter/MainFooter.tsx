@@ -37,13 +37,28 @@ const defaultGroups: FooterLinkGroup[] = [
   {
     heading: "OUR SERVICES",
     links: [
-      { label: 'AI Led Business Transformation', href: '/services/ai-business-transformation' },
-      { label: 'Product Engineering', href: '/services/product-engineering' },
-      { label: 'Data Intelligence & Analytics', href: '/services/data-intelligence-analytics' },
-      { label: 'Cloud Consulting & Support', href: '/services/cloud-consulting-support' },
-      { label: 'Digital Experience Design', href: '/services/digital-experience-design' },
-      { label: 'Quality Engineering & Automation', href: '/services/quality-engineering' },
-      { label: 'AI Studio', href: '/ai-studio' },
+      {
+        label: "AI Led Business Transformation",
+        href: "/services/ai-business-transformation",
+      },
+      { label: "Product Engineering", href: "/services/product-engineering" },
+      {
+        label: "Data Intelligence & Analytics",
+        href: "/services/data-intelligence-analytics",
+      },
+      {
+        label: "Cloud Consulting & Support",
+        href: "/services/cloud-consulting-support",
+      },
+      {
+        label: "Digital Experience Design",
+        href: "/services/digital-experience-design",
+      },
+      {
+        label: "Quality Engineering & Automation",
+        href: "/services/quality-engineering",
+      },
+      { label: "AI Studio", href: "/ai-studio" },
     ],
   },
   {
@@ -101,13 +116,15 @@ function FooterLink({
 function SocialIcon({
   src,
   alt,
+  href,
   boxed = false,
 }: {
   src: string;
   alt: string;
+  href?: string;
   boxed?: boolean;
 }) {
-  return boxed ? (
+  const inner = boxed ? (
     <div
       style={{
         border: `1px solid ${gray300}`,
@@ -140,6 +157,19 @@ function SocialIcon({
         }}
       />
     </div>
+  );
+
+  return href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ display: "inline-flex", flexShrink: 0 }}
+    >
+      {inner}
+    </a>
+  ) : (
+    inner
   );
 }
 
@@ -333,7 +363,11 @@ export function MainFooter({
             }}
           >
             <SocialIcon src={imgSocialIG} alt="Instagram" boxed />
-            <SocialIcon src={imgSocialLI} alt="LinkedIn" />
+            <SocialIcon
+              src={imgSocialLI}
+              alt="LinkedIn"
+              href="https://www.linkedin.com/company/technossus/"
+            />
             <SocialIcon src={imgSocialX} alt="X" boxed />
             <SocialIcon src={imgSocialGH} alt="GitHub" boxed />
           </div>
@@ -432,7 +466,13 @@ export function MainFooter({
               }}
             >
               {/* Email */}
-              <div style={{ display: "flex", gap: isFooterTablet ? 8 : 12, alignItems: "center" }}>
+              <div
+                style={{
+                  display: "flex",
+                  gap: isFooterTablet ? 8 : 12,
+                  alignItems: "center",
+                }}
+              >
                 <img
                   alt=""
                   src={imgMail}
@@ -457,7 +497,13 @@ export function MainFooter({
                 </span>
               </div>
               {/* Phone */}
-              <div style={{ display: "flex", gap: isFooterTablet ? 8 : 12, alignItems: "center" }}>
+              <div
+                style={{
+                  display: "flex",
+                  gap: isFooterTablet ? 8 : 12,
+                  alignItems: "center",
+                }}
+              >
                 <img
                   alt=""
                   src={imgCall}
@@ -482,7 +528,13 @@ export function MainFooter({
               </div>
               {/* Location */}
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ display: "flex", gap: isFooterTablet ? 8 : 12, alignItems: "center" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: isFooterTablet ? 8 : 12,
+                    alignItems: "center",
+                  }}
+                >
                   <img
                     alt=""
                     src={imgLocationOn}
@@ -598,4 +650,3 @@ export function MainFooter({
 }
 
 export default MainFooter;
-

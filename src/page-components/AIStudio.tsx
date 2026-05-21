@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag } from '../../components/Tag';
 import { Stats } from '../../components/Stats';
 import { CTABanner } from '../../components/CTABanner';
@@ -191,10 +192,14 @@ const quickPicks = [
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 export default function AIStudio() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
   const [searchQuery, setSearchQuery] = useState('');
   const [formOpen, setFormOpen] = useState(false);
 
+  const openChatBot = (initialValue = '') => {
+    router.push(`/chat-bot?prompt=${encodeURIComponent(initialValue)}`);
+  };
 
   const px = isMobile ? 12 : isTablet ? 32 : 80;
   const sectionPaddingY = isMobile ? 48 : isTablet ? 60 : 60;
@@ -335,7 +340,7 @@ export default function AIStudio() {
                 placeholder="Ask about AI use cases, accelerators, industries, or sprints…"
                 value={searchQuery}
                 onChange={setSearchQuery}
-                onSubmit={(v) => console.log('search:', v)}
+                onSubmit={openChatBot}
                 style={{ maxWidth: '100%' }}
               />
 
@@ -360,12 +365,18 @@ export default function AIStudio() {
                 {/* Chips */}
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: isMobile ? 'flex-start' : 'center', gap: isMobile ? 8 : 12 }}>
                   {quickPicks.map((pick) => (
-                    <Chips
+                    <button
                       key={pick}
-                      mode="dark"
-                      label={pick}
-                      style={{ cursor: 'pointer' }}
-                    />
+                      type="button"
+                      onClick={() => openChatBot(pick)}
+                      style={{ padding: 0, border: 'none', background: 'transparent', cursor: 'pointer' }}
+                    >
+                      <Chips
+                        mode="dark"
+                        label={pick}
+                        style={{ cursor: 'pointer' }}
+                      />
+                    </button>
                   ))}
                 </div>
               </div>

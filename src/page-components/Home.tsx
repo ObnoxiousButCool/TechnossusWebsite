@@ -10,6 +10,7 @@ import { Testimonial } from "../../components/Testimonial";
 import { CTABanner } from "../../components/CTABanner";
 import { Button } from "../../components/Button";
 import { Card } from "../../components/Card";
+import { SearchBar } from "../../components/SearchBar";
 import { FadeUp } from "../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../ts/breakpoints";
 import {
@@ -30,7 +31,16 @@ import imgHomeFuture from "../../assets/Website_Images/Home page/home3.png";
 import imgHomeModernize from "../../assets/Website_Images/Home page/home2.png";
 import imgHomeAI from "../../assets/Website_Images/Home page/home1.png";
 import imgStatsGlobe from "../../assets/Website_Images/Home page/globe.png";
-import imgViewInAr from "../../assets/Website_Images/Home page/view_in_ar.svg";
+import imgAIStudio1 from "../../assets/Website_Images/Home page/AI_studio_1.svg";
+import imgAIStudio2 from "../../assets/Website_Images/Home page/AI_studio_2.svg";
+import imgAIStudio3 from "../../assets/Website_Images/Home page/AI_studio_3.svg";
+import imgAIStudio4 from "../../assets/Website_Images/Home page/AI_studio_4.svg";
+import imgWhyTechnossis1 from "../../assets/Website_Images/Home page/why_technossis_1.svg";
+import imgWhyTechnossis2 from "../../assets/Website_Images/Home page/why_technossis_2.svg";
+import imgWhyTechnossis3 from "../../assets/Website_Images/Home page/why_technossis_3.svg";
+import imgWhyTechnossis4 from "../../assets/Website_Images/Home page/why_technossis_4.svg";
+import imgWhyTechnossis5 from "../../assets/Website_Images/Home page/why_technossis_5.svg";
+import imgWhyTechnossis6 from "../../assets/Website_Images/Home page/why_technossis_6.svg";
 
 // ─── Design tokens ────────────────────────────────────────────────────────────
 const sans = '"General Sans", system-ui, -apple-system, sans-serif';
@@ -43,9 +53,6 @@ const dark2 = "#1E1E1E";
 // Hero
 const imgHeroBg = "/assets/cf9c112d09fc9f6437fa76b0e30e6382f36dc276.png";
 
-// Search bar icons
-const imgSearchAiStar = "/assets/1396fbe0e7d98149afea22065d702750dbf4a387.svg";
-const imgSearchSend = "/assets/d884bbc847b6fe02ec374e4281caa99cdfc0977c.svg";
 const imgArrowForward = "/assets/5ab4759937e9a9e8b7e9cb731f7784df694959c0.svg";
 
 // Stats section — globe composition
@@ -58,10 +65,6 @@ const imgCaseStudy = "/assets/11485e6d5400122979be42e072e5eb53cb43660e.png";
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
 // Why Technossus card icons
-const imgIconOutcome = "/assets/ac8dbae3d6a4ef3869c92f062ba66c3ebc0095c2.svg";
-const imgIconScale = "/assets/1842a7b6c6f7844a725781346897858a8c24e609.svg";
-const imgIconEnhance = "/assets/be00e1883e0f4b7bbdff5b000b66f3f1cfa30930.svg";
-
 // Testimonial author images — imported at top of file
 
 // Corner decorators (Figma Subtract SVGs)
@@ -278,7 +281,7 @@ export default function Home() {
       subheading:
         "Move beyond experimentation to real-world implementation, delivering measurable business outcomes at scale",
       cta: "Explore solutions",
-      href: "/ai-studio",
+      href: "/services/ai-led-business-transformation",
       image: imgHomeAI,
     },
     {
@@ -304,30 +307,37 @@ export default function Home() {
     { label: "Healthcare IT", href: "/industries/healthcare" },
     { label: "Product Engineering", href: "/services/product-engineering" },
   ];
+  const getChatBotHref = (initialValue = "") =>
+    `/chat-bot?prompt=${encodeURIComponent(initialValue)}`;
+
   const openChatBot = (initialValue = "") => {
-    router.push(`/chat-bot?prompt=${encodeURIComponent(initialValue)}`);
+    router.push(getChatBotHref(initialValue));
   };
   const whatIsAiStudioItems = [
     {
       num: "01",
+      icon: imgAIStudio1,
       title: "Explore real use cases",
       description:
         "Browse proven implementations and understand what works before you build.",
     },
     {
       num: "02",
+      icon: imgAIStudio2,
       title: "Build with accelerators",
       description:
         "Build faster using pre-configured components and production-ready accelerators.",
     },
     {
       num: "03",
+      icon: imgAIStudio3,
       title: "Test and validate ideas",
       description:
         "Rapidly prototype and validate ideas in a safe environment before committing resources.",
     },
     {
       num: "04",
+      icon: imgAIStudio4,
       title: "Take it to production",
       description:
         "Move from validated ideas to production systems with governance and scale built in.",
@@ -341,6 +351,7 @@ export default function Home() {
   });
   const [selectedHeroIndex, setSelectedHeroIndex] = React.useState(0);
   const [isHeroDragging, setIsHeroDragging] = React.useState(false);
+  const [homeSearchQuery, setHomeSearchQuery] = React.useState("");
   const heroAutoplayRef = React.useRef<ReturnType<typeof setInterval> | null>(
     null,
   );
@@ -647,7 +658,7 @@ export default function Home() {
                 ? "24px 20px"
                 : isTablet
                   ? "24px 32px"
-                  : "32px 24px",
+                  : "32px 0",
               display: "flex",
               flexDirection: "column",
               gap: 24,
@@ -659,7 +670,7 @@ export default function Home() {
                 maxWidth: 1440,
                 margin: "0 auto",
                 width: "100%",
-                padding: isMobile ? 0 : isTablet ? 0 : "0 56px",
+                padding: isMobile ? 0 : isTablet ? 0 : "0 98px",
                 boxSizing: "border-box",
                 display: "flex",
                 flexDirection: "column",
@@ -667,94 +678,16 @@ export default function Home() {
               }}
             >
               {/* AI Search bar */}
-              <div
+              <SearchBar
+                value={homeSearchQuery}
+                onChange={setHomeSearchQuery}
+                onSubmit={(value) => openChatBot(value)}
                 style={{
-                  background: "#fff",
                   height: isMobile ? 48 : 65,
                   minHeight: isMobile ? 48 : 65,
-                  borderRadius: 9999,
-                  border: "1px solid #F5F5F5",
-                  boxShadow: "0px 1px 2px 0px rgba(0,0,0,0.05)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
                   padding: isMobile ? "0 10px 0 14px" : "0 17px 0 25px",
-                  boxSizing: "border-box",
-                  cursor: "text",
                 }}
-              >
-                <button
-                  type="button"
-                  aria-label="Open chatbot"
-                  onClick={() => openChatBot("")}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 12,
-                    width: "100%",
-                    height: "100%",
-                    padding: 0,
-                    border: "none",
-                    background: "transparent",
-                    cursor: "text",
-                    minWidth: 0,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 8,
-                      minWidth: 0,
-                    }}
-                  >
-                    <Image
-                      src={imgSearchAiStar}
-                      alt=""
-                      width={20}
-                      height={20}
-                      style={{ flexShrink: 0 }}
-                    />
-                    <span
-                      style={{
-                        fontFamily: sans,
-                        fontSize: isMobile ? 13 : 16,
-                        fontWeight: 500,
-                        color: "#949494",
-                        lineHeight: isMobile ? "18px" : "24px",
-                        overflow: isMobile || isTablet ? "hidden" : undefined,
-                        textOverflow:
-                          isMobile || isTablet ? "ellipsis" : undefined,
-                        whiteSpace: isMobile || isTablet ? "nowrap" : undefined,
-                        overflowWrap:
-                          isMobile || isTablet ? undefined : "anywhere",
-                      }}
-                    >
-                      Ask about services, industries, solutions, or case studies
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      background: dark2,
-                      borderRadius: 22,
-                      padding: isMobile ? 6 : 8,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Image
-                      src={imgSearchSend}
-                      alt="Send"
-                      width={isMobile ? 20 : 24}
-                      height={isMobile ? 20 : 24}
-                    />
-                  </div>
-                </button>
-              </div>
+              />
 
               {/* Quick picks */}
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
@@ -790,12 +723,13 @@ export default function Home() {
                 }}
               >
                 {quickPickLinks.map((chip) => (
-                  <button
+                  <a
                     key={chip.label}
-                    onClick={() => openChatBot(chip.label)}
+                    href={getChatBotHref(chip.label)}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
+                      textDecoration: "none",
                       height: isMobile ? 42 : isQuickPickScrollable ? 44 : 48,
                       padding: isMobile
                         ? "0 14px"
@@ -816,7 +750,7 @@ export default function Home() {
                     }}
                   >
                     {chip.label}
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
@@ -1116,12 +1050,12 @@ export default function Home() {
                       }}
                     >
                       <Image
-                        src={imgViewInAr}
+                        src={item.icon}
                         alt=""
                         aria-hidden
                         width={40}
                         height={40}
-                        style={{ display: "block", marginBottom: 12 }}
+                        style={{ width: 40, height: 40, objectFit: "contain", display: "block", marginBottom: 12 }}
                       />
                       <h3
                         style={{
@@ -1158,7 +1092,7 @@ export default function Home() {
               heading="Explore these in a working environment"
               body="Test, validate, and experience what's possible inside AI Studio."
               primaryCta="Explore AI Studio"
-              onPrimary={() => router.push("/ai-studio")}
+              primaryHref="/ai-studio"
               fullWidthMobileAction
             />
           </div>
@@ -1210,7 +1144,7 @@ export default function Home() {
                   image={card.image}
                   title={card.title}
                   description={card.description}
-                  onArrow={() => router.push(card.href)}
+                  href={card.href}
                 />
               ))}
             </div>
@@ -1272,8 +1206,8 @@ DENIALS 11% → 9% ON $4B REVENUE"
                 ]}
                 primaryLabel="View Case Study"
                 secondaryLabel="View All"
-                onPrimary={() => router.push(healthcareCaseStudiesHref)}
-                onSecondary={() => router.push(caseStudiesHref)}
+                primaryHref={healthcareCaseStudiesHref}
+                secondaryHref={caseStudiesHref}
               />
             </div>
           </FadeUp>
@@ -1333,7 +1267,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                 </p>
               </div>
               <a
-                href="/case-studies"
+                href="/insights"
                 style={{
                   fontFamily: sans,
                   fontSize: 16,
@@ -1366,6 +1300,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                     "Architecting a High-Frequency Trading Engine for Global Markets",
                   excerpt:
                     "We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40% using event-driven microservices and localized data centers.",
+                  href: "/case-studies/healthcare-mobile-platform",
                 },
                 {
                   tags: "HEALTHCARE • AI AUTOMATION",
@@ -1373,6 +1308,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                     "Automating Prior Auth with AI: 60% Faster Approvals in Clinical Workflows",
                   excerpt:
                     "A payer-provider integration that cut prior authorization turnaround from days to hours by embedding AI decision layers into existing clinical systems.",
+                  href: "/case-studies/clinical-trial-platform",
                 },
                 {
                   tags: "DATA ENGINEERING • ANALYTICS",
@@ -1380,6 +1316,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                     "Building a Real-Time Analytics Platform for Enterprise Decision Intelligence",
                   excerpt:
                     "How we replaced a batch-heavy data warehouse with a streaming architecture that delivers insights 14x faster across 12 business units.",
+                  href: "/case-studies/healthcare-mobile-platform",
                 },
               ].map((card, i) => (
                 <div key={i} style={horizontalCardStyle}>
@@ -1391,6 +1328,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                     title={card.title}
                     excerpt={card.excerpt}
                     ctaLabel="Read More"
+                    href={card.href}
                   />
                 </div>
               ))}
@@ -1474,37 +1412,37 @@ DENIALS 11% → 9% ON $4B REVENUE"
                 >
                   {[
                     {
-                      icon: imgIconScale,
+                      icon: imgWhyTechnossis1,
                       title: "Coherence at Scale",
                       description:
                         "Governance, decision intelligence, and architecture stay coherent as you grow — so AI investment, data platforms, and products move in the same direction, not against each other.",
                     },
                     {
-                      icon: imgIconOutcome,
+                      icon: imgWhyTechnossis2,
                       title: "Embedded Delivery",
                       description:
                         "We work as an extension of your team, your governance, your cadence, your decisions. Engineers are embedded in your delivery, not parachuted in to disappear.",
                     },
                     {
-                      icon: imgIconScale,
+                      icon: imgWhyTechnossis3,
                       title: "Built to Hand Off",
                       description:
                         "When the engagement ends, your team owns the architecture. Capability transfers as we build, which is how we've maintained 90%+ client retention across 15+ years.",
                     },
                     {
-                      icon: imgIconScale,
+                      icon: imgWhyTechnossis4,
                       title: "Weeks, Not Quarters",
                       description:
                         "AI-accelerated engineering compresses idea to evidence into weeks. Speed comes from eliminating waste, not from skipping what matters, your quality bar stays intact.",
                     },
                     {
-                      icon: imgIconEnhance,
+                      icon: imgWhyTechnossis5,
                       title: "Consulting Meets Engineering",
                       description:
                         "We own the intersection of consultative thinking and expert engineering, strategy you can act on, and systems your team can defend in front of a board.",
                     },
                     {
-                      icon: imgIconScale,
+                      icon: imgWhyTechnossis6,
                       title: "Outcomes That Land",
                       description:
                         "Investment accountability is part of delivery. What you approved is what gets built, and every decision traces back to the outcome it was meant to shape.",
@@ -1520,7 +1458,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
                             alt=""
                             width={28}
                             height={28}
-                            style={{ width: "auto", height: 28 }}
+                            style={{ width: 28, height: 28, objectFit: "contain", display: "block" }}
                           />
                         }
                         title={card.title}
@@ -1645,7 +1583,7 @@ DENIALS 11% → 9% ON $4B REVENUE"
             body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
             primaryCta="Schedule a Strategy Session"
             secondaryCta="Contact Us"
-            onSecondary={() => router.push("/contact")}
+            secondaryHref="/contact"
             style={{ width: "100%", maxWidth: "none" }}
           />
         </div>
