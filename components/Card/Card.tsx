@@ -157,6 +157,7 @@ interface CardDarkAcceleratorsProps {
   /** Floating badge top-left e.g. '• LIVE IN TAS' */
   badge?: string;
   ctaLabel?: string;
+  href?: string;
   onCta?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -588,34 +589,67 @@ export function Card(props: CardProps) {
           </div>
 
           {/* CTA */}
-          <button
-            onClick={props.onCta}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              height: 56,
-              width: 180,
-              padding: '16px 24px',
-              backgroundColor: 'transparent',
-              border: `1px solid ${red}`,
-              cursor: 'pointer',
-              flexShrink: 0,
-            }}
-          >
-            <span
+          {props.href ? (
+            <a
+              href={props.href}
               style={{
-                fontFamily: sans,
-                fontWeight: 600,
-                fontSize: 16,
-                lineHeight: '28px',
-                color: red,
-                whiteSpace: 'nowrap',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: 56,
+                width: 180,
+                padding: '16px 24px',
+                backgroundColor: 'transparent',
+                border: `1px solid ${red}`,
+                cursor: 'pointer',
+                flexShrink: 0,
+                textDecoration: 'none',
+                boxSizing: 'border-box',
               }}
             >
-              {props.ctaLabel ?? 'Try Now'}
-            </span>
-          </button>
+              <span
+                style={{
+                  fontFamily: sans,
+                  fontWeight: 600,
+                  fontSize: 16,
+                  lineHeight: '28px',
+                  color: red,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {props.ctaLabel ?? 'Try Now'}
+              </span>
+            </a>
+          ) : (
+            <button
+              onClick={props.onCta}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                height: 56,
+                width: 180,
+                padding: '16px 24px',
+                backgroundColor: 'transparent',
+                border: `1px solid ${red}`,
+                cursor: 'pointer',
+                flexShrink: 0,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: sans,
+                  fontWeight: 600,
+                  fontSize: 16,
+                  lineHeight: '28px',
+                  color: red,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {props.ctaLabel ?? 'Try Now'}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     );

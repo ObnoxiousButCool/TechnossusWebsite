@@ -666,12 +666,11 @@ export default function AIStudio() {
               display: 'grid',
               gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
               gap: 24,
-              href: '/use-case',
               marginBottom: isMobile ? 40 : 64,
             }}
           >
             {[
-              { image: imgSvcAI, tags: 'HEALTHCARE • GENERATIVE AI', title: 'Clinical Note Summarisation', excerpt: 'Reduce documentation burden by using AI to summarise physician notes and clinical records into review-ready outputs.' },
+              { image: imgSvcAI, tags: 'FINANCIAL SERVICES • INTELLIGENT PROCESSING', title: 'Intelligent Processing Engine Use Case', excerpt: 'Transform invoices, receipts, and vendor records into structured financial intelligence with AI-powered automation and ERP integration.' },
               { image: imgSvcData, tags: 'HEALTHCARE • AGENTIC AI', title: 'Patient Triage & Risk Scoring', excerpt: 'Prioritise high-risk patients and streamline triage workflows with AI-driven risk stratification and predictive scoring engines.' },
               { image: imgSvcCloud, tags: 'INSURANCE • WORKFLOW AI', title: 'Prior Authorisation Automation', excerpt: 'Use AI-assisted document reasoning to reduce manual review and improve turnaround time in prior authorisation workflows.' },
             ].map((card, i) => (
@@ -684,6 +683,7 @@ export default function AIStudio() {
                   title={card.title}
                   excerpt={card.excerpt}
                   ctaLabel="See How We Work"
+                  href={i === 0 ? '/use-case' : undefined}
                   style={{ height: isMobile ? 'auto' : isTablet ? 550 : 550, border: '1px solid #E1E0E0', }}
                   excerptStyle={{ color: '#5C5C5C', fontWeight: 400 }}
                 />
@@ -725,39 +725,42 @@ export default function AIStudio() {
             {/* Accelerator cards */}
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+                display: ‘grid’,
+                gridTemplateColumns: isMobile ? ‘1fr’ : isTablet ? ‘repeat(2, 1fr)’ : ‘repeat(3, 1fr)’,
                 gap: isMobile ? 16 : 24,
-                marginBottom: isMobile ? 36 : 36,
+                marginBottom: isMobile ? 40 : 64,
               }}
             >
               {[
                 {
                   image: imgSvcData,
-                  badge: '• LIVE IN TAS',
-                  techTags: ['Data', 'Infrastructure', 'RAG', 'Retrieval'],
-                  category: 'DATA & INFRASTRUCTURE',
-                  title: 'Intelligent Data Foundation',
-                  description: 'Reusable patterns for ingestion, preparation, retrieval, and AI-ready data flow, helping enterprise AI start with stronger foundations.',
-                  ctaLabel: 'Know More',
+                  badge: ‘• LIVE IN TAS’,
+                  techTags: [‘Pinecone’, ‘Kafka’, ‘Snowflake’, ‘dbt’],
+                  category: ‘DATA & INFRASTRUCTURE’,
+                  title: ‘Intelligent Processing Engine’,
+                  description: ‘Pre-built ingestion pipelines, vector schemas, and retrieval infrastructure ready from day one.’,
+                  ctaLabel: ‘Try Now’,
+                  href: ‘/accelerator’,
                 },
                 {
                   image: imgSvcAI,
-                  badge: '• LIVE IN TAS',
-                  techTags: ['Agents', 'Tools', 'Human Review', 'Workflow'],
-                  category: 'AGENTIC AI',
-                  title: 'Agent Orchestration Framework',
-                  description: 'Frameworks for multi-agent workflows, task handoffs, tool use, and human review across complex enterprise processes.',
-                  ctaLabel: 'Know More',
+                  badge: ‘• LIVE IN TAS’,
+                  techTags: [‘LangChain’, ‘OpenAI’, ‘Pinecone’, ‘FastAPI’],
+                  category: ‘GENERATIVE AI’,
+                  title: ‘Enterprise RAG Framework’,
+                  description: ‘Retrieval-augmented generation on your documents — grounded, auditable, no hallucinations.’,
+                  ctaLabel: ‘Try Now’,
+                  href: undefined,
                 },
                 {
                   image: imgSvcCloud,
-                  badge: '• LIVE IN TAS',
-                  techTags: ['RAG', 'Knowledge', 'Documents', 'Auditability'],
-                  category: 'KNOWLEDGE & RAG',
-                  title: 'RAG Knowledge Foundation',
-                  description: 'Foundations for enterprise knowledge systems that deliver grounded, auditable, source-backed answers from internal content and documents.',
-                  ctaLabel: 'Know More',
+                  badge: ‘• COMING SOON’,
+                  techTags: [‘CrewAI’, ‘AutoGen’, ‘Redis’, ‘K8s’],
+                  category: ‘AGENTIC AUTOMATION’,
+                  title: ‘Multi-Agent Orchestration’,
+                  description: ‘Drop-in agent framework that handles planning, tool use, and human-in-the-loop review out of the box.’,
+                  ctaLabel: ‘Join Waitlist’,
+                  href: undefined,
                 },
               ].map((acc, i) => (
                 <FadeUp key={acc.title} delay={i * 80}>
@@ -771,78 +774,10 @@ export default function AIStudio() {
                     title={acc.title}
                     description={acc.description}
                     ctaLabel={acc.ctaLabel}
-                    style={{ height: isMobile ? 'auto' : isTablet ? 560 : 640 }}
+                    href={acc.href}
                   />
                 </FadeUp>
               ))}
-            </div>
-
-          <FadeUp delay={80}>
-            <h2 style={{ ...sectionH2Dark, maxWidth: 680, marginBottom: 12 }}>
-              Pre-built solutions. Just add your context.
-            </h2>
-          </FadeUp>
-
-          <FadeUp delay={120}>
-            <p style={{ ...sectionSubtitleDark, marginBottom: isMobile ? 40 : 56 }}>
-              Pre-built, production-tested AI frameworks that compress months of setup into
-              days. Watch the demo — TAS members can Try Now in the live TAS environment.
-            </p>
-          </FadeUp>
-
-          {/* Accelerator cards */}
-          <div
-            style={{
-              display: ‘grid’,
-              gridTemplateColumns: isMobile ? ‘1fr’ : isTablet ? ‘repeat(2, 1fr)’ : ‘repeat(3, 1fr)’,
-              gap: isMobile ? 16 : 24,
-              marginBottom: isMobile ? 40 : 64,
-            }}
-          >
-            {[
-              {
-                image: imgSvcData,
-                badge: ‘• LIVE IN TAS’,
-                techTags: [‘Pinecone’, ‘Kafka’, ‘Snowflake’, ‘dbt’],
-                category: ‘DATA & INFRASTRUCTURE’,
-                title: ‘Intelligent Data Platform’,
-                description: ‘Pre-built ingestion pipelines, vector schemas, and retrieval infrastructure ready from day one.’,
-                ctaLabel: ‘Try Now’,
-                href: ‘/accelerator’,
-              },
-              {
-                image: imgSvcAI,
-                badge: ‘• LIVE IN TAS’,
-                techTags: [‘LangChain’, ‘OpenAI’, ‘Pinecone’, ‘FastAPI’],
-                category: ‘GENERATIVE AI’,
-                title: ‘Enterprise RAG Framework’,
-                description: ‘Retrieval-augmented generation on your documents — grounded, auditable, no hallucinations.’,
-                ctaLabel: ‘Try Now’,
-              },
-              {
-                image: imgSvcCloud,
-                badge: ‘• COMING SOON’,
-                techTags: [‘CrewAI’, ‘AutoGen’, ‘Redis’, ‘K8s’],
-                category: ‘AGENTIC AUTOMATION’,
-                title: ‘Multi-Agent Orchestration’,
-                description: ‘Drop-in agent framework that handles planning, tool use, and human-in-the-loop review out of the box.’,
-                ctaLabel: ‘Join Waitlist’,
-              },
-            ].map((acc, i) => (
-              <FadeUp key={acc.title} delay={i * 80}>
-                <Card
-                  mode="dark"
-                  type="accelerators"
-                  image={acc.image}
-                  badge={acc.badge}
-                  techTags={acc.techTags}
-                  category={acc.category}
-                  title={acc.title}
-                  description={acc.description}
-                  ctaLabel={acc.ctaLabel}
-                />
-              </FadeUp>
-            ))}
           </div>
 
           {/* CTA Banner */}
