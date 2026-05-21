@@ -628,6 +628,7 @@ export default function AIStudio() {
               display: 'grid',
               gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
               gap: 24,
+              href: '/Intelligent-Processing-Engine-Use-Case',
               marginBottom: isMobile ? 40 : 64,
             }}
           >
@@ -711,6 +712,7 @@ export default function AIStudio() {
                 title: 'Intelligent Data Platform',
                 description: 'Pre-built ingestion pipelines, vector schemas, and retrieval infrastructure ready from day one.',
                 ctaLabel: 'Try Now',
+                href: '/Intelligent-Processing-Engine',
               },
               {
                 image: imgSvcAI,
