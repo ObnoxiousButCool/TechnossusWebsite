@@ -10,9 +10,11 @@ export interface StatsProps {
   label: string;
   className?: string;
   style?: React.CSSProperties;
+  valueStyle?: React.CSSProperties;
+  labelStyle?: React.CSSProperties;
 }
 
-export function Stats({ value, label, className, style }: StatsProps) {
+export function Stats({ value, label, className, style, valueStyle, labelStyle }: StatsProps) {
   return (
     <div
       className={className}
@@ -37,6 +39,7 @@ export function Stats({ value, label, className, style }: StatsProps) {
           letterSpacing: '-0.96px',
           color: red,
           display: 'block',
+          ...valueStyle,
         }}
       >
         {value}
@@ -52,6 +55,7 @@ export function Stats({ value, label, className, style }: StatsProps) {
           letterSpacing: 0,
           color: '#949494',
           display: 'block',
+          ...labelStyle,
         }}
       >
         {label}

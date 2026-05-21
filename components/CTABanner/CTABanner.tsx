@@ -25,6 +25,7 @@ export interface CTABannerProps {
   body?: string;
   primaryCta?: string;
   secondaryCta?: string;
+  primaryHref?: string;
   onPrimary?: () => void;
   onSecondary?: () => void;
   secondaryHref?: string;
@@ -51,6 +52,7 @@ export function CTABanner({
   body,
   primaryCta,
   secondaryCta,
+  primaryHref,
   onPrimary,
   onSecondary,
   secondaryHref,
@@ -62,7 +64,7 @@ export function CTABanner({
   className = "",
   style,
 }: CTABannerProps) {
-  const { isMobile, isTablet } = useBreakpoint();
+  const { width, isMobile, isTablet } = useBreakpoint();
   const pathname = usePathname();
   const [largePrimaryHovered, setLargePrimaryHovered] = useState(false);
   const [smallPrimaryHovered, setSmallPrimaryHovered] = useState(false);
@@ -73,6 +75,8 @@ export function CTABanner({
   const resolvedCallback = onPrimary ?? onCta;
   const shouldCenterMobile = isMobile && centerOnMobile;
   const shouldStretchSmallMobile = isMobile && fullWidthMobileAction;
+  const shouldUseTabletLargeLayout = !isMobile && width < 1280;
+  const shouldCompactSmallCta = fullWidthMobileAction && width < 1280;
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -117,9 +121,11 @@ export function CTABanner({
           flexDirection: "column",
           alignItems: shouldCenterMobile ? "center" : "flex-start",
           padding: isMobile
-            ? shouldCenterMobile ? "36px 16px" : "40px 24px"
-            : isTablet
-              ? "48px 40px"
+            ? "40px 32px"
+            : shouldUseTabletLargeLayout
+              ? "48px 24px"
+              : isTablet
+                ? "48px 40px"
               : "56px 68px",
           width: isMobile
             ? "calc(100% - 40px)"
@@ -131,55 +137,52 @@ export function CTABanner({
           margin: "0 auto",
           position: "relative",
           boxSizing: "border-box",
+          marginTop: isMobile ? 0 : 16,
           ...style,
         }}
       >
         {/* Red frame */}
-        {!isMobile && (
-          <>
-            <div
-              style={{
-                position: "absolute",
-                top: -16,
-                left: 0,
-                right: 0,
-                height: 16,
-                backgroundColor: red,
-                pointerEvents: "none",
-                zIndex: 0,
-              }}
-            />
+        <div
+          style={{
+            position: "absolute",
+            top: isMobile ? -10 : -16,
+            left: 0,
+            right: 0,
+            height: isMobile ? 10 : 16,
+            backgroundColor: red,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
 
-            <div
-              style={{
-                position: "absolute",
-                top: -16,
-                left: 0,
-                width: 16,
-                height: 112,
-                backgroundColor: red,
-                pointerEvents: "none",
-                zIndex: 0,
-              }}
-            />
+        <div
+          style={{
+            position: "absolute",
+            top: isMobile ? -10 : -16,
+            left: 0,
+            width: isMobile ? 10 : 16,
+            height: isMobile ? "30%" : isTablet ? "42%" : 112,
+            backgroundColor: red,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
 
-            <div
-              style={{
-                position: "absolute",
-                top: -16,
-                right: 0,
-                width: 16,
-                height: 136,
-                backgroundColor: red,
-                pointerEvents: "none",
-                zIndex: 0,
-              }}
-            />
-          </>
-        )}
+        <div
+          style={{
+            position: "absolute",
+            top: isMobile ? -10 : -16,
+            right: 0,
+            width: isMobile ? 10 : 16,
+            height: isMobile ? "30%" : isTablet ? "42%" : 136,
+            backgroundColor: red,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
 
         {/* Hero image — hidden on mobile */}
-        {!isMobile && (
+        {!isMobile && !shouldUseTabletLargeLayout && (
           <div
             style={{
               position: "absolute",
@@ -223,8 +226,8 @@ export function CTABanner({
             alignItems: shouldCenterMobile ? "center" : "flex-start",
             position: "relative",
             zIndex: 2,
-            width: isMobile ? "100%" : isTablet ? "58%" : "52%",
-            maxWidth: 540,
+            width: isMobile ? "100%" : shouldUseTabletLargeLayout ? "100%" : isTablet ? "58%" : "52%",
+            maxWidth: shouldUseTabletLargeLayout ? 760 : 540,
             textAlign: shouldCenterMobile ? "center" : "left",
           }}
         >
@@ -255,8 +258,8 @@ export function CTABanner({
               style={{
                 fontFamily: serif,
                 fontWeight: 600,
-                fontSize: isMobile ? 28 : isTablet ? 30 : 32,
-                lineHeight: isMobile ? "34px" : "36px",
+                fontSize: isMobile ? 24 : isTablet ? 30 : 32,
+                lineHeight: isMobile ? "30px" : "36px",
                 color: "#FFFFFF",
                 margin: 0,
                 width: "100%",
@@ -270,8 +273,8 @@ export function CTABanner({
                 style={{
                   fontFamily: sans,
                   fontWeight: 500,
-                  fontSize: isMobile ? 15 : 16,
-                  lineHeight: isMobile ? "22px" : "24px",
+                  fontSize: isMobile ? 14 : 16,
+                  lineHeight: isMobile ? "20px" : "24px",
                   color: "#F5F5F5",
                   margin: 0,
                   width: "100%",
@@ -293,33 +296,63 @@ export function CTABanner({
               width: shouldCenterMobile ? "100%" : undefined,
             }}
           >
-            <button
-              onClick={handlePrimaryClick}
-              onMouseEnter={() => setLargePrimaryHovered(true)}
-              onMouseLeave={() => setLargePrimaryHovered(false)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                height: 48,
-                width: shouldCenterMobile ? "100%" : undefined,
-                minWidth: shouldCenterMobile ? 0 : 228,
-                padding: "12px 22px",
-                backgroundColor: largePrimaryHovered ? "#D42030" : red,
-                color: "#FFFFFF",
-                fontFamily: sans,
-                fontWeight: 600,
-                fontSize: 14,
-                lineHeight: "20px",
-                border: "none",
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                transform: largePrimaryHovered ? "scale(1.01)" : "scale(1)",
-                // transition: 'background-color 0.2s ease, transform 0.15s ease',
-              }}
-            >
-              {resolvedPrimary}
-            </button>
+            {primaryHref ? (
+              <a
+                href={primaryHref}
+                onMouseEnter={() => setLargePrimaryHovered(true)}
+                onMouseLeave={() => setLargePrimaryHovered(false)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 48,
+                  width: shouldCenterMobile ? "100%" : undefined,
+                  minWidth: shouldCenterMobile ? 0 : 228,
+                  padding: "12px 22px",
+                  backgroundColor: largePrimaryHovered ? "#D42030" : red,
+                  color: "#FFFFFF",
+                  fontFamily: sans,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: "20px",
+                  border: "none",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transform: largePrimaryHovered ? "scale(1.01)" : "scale(1)",
+                  textDecoration: "none",
+                  boxSizing: "border-box",
+                }}
+              >
+                {resolvedPrimary}
+              </a>
+            ) : (
+              <button
+                onClick={handlePrimaryClick}
+                onMouseEnter={() => setLargePrimaryHovered(true)}
+                onMouseLeave={() => setLargePrimaryHovered(false)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 48,
+                  width: shouldCenterMobile ? "100%" : undefined,
+                  minWidth: shouldCenterMobile ? 0 : 228,
+                  padding: "12px 22px",
+                  backgroundColor: largePrimaryHovered ? "#D42030" : red,
+                  color: "#FFFFFF",
+                  fontFamily: sans,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: "20px",
+                  border: "none",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transform: largePrimaryHovered ? "scale(1.01)" : "scale(1)",
+                }}
+              >
+                {resolvedPrimary}
+              </button>
+            )}
 
             {secondaryCta && (
               secondaryHref ? (
@@ -404,9 +437,10 @@ export function CTABanner({
                 console.log("Contact form submitted:", data);
               }}
               style={{
-                maxWidth: "100%",
-                maxHeight: "90vh",
-                overflowY: "auto",
+                width: isMobile ? "calc(100vw - 32px)" : isTablet ? "calc(100vw - 64px)" : 860,
+                maxWidth: isMobile ? "100%" : isTablet ? 720 : 860,
+                maxHeight: isMobile || isTablet ? "90vh" : "none",
+                overflowY: isMobile || isTablet ? "auto" : "visible",
                 boxShadow: "0 24px 64px rgba(0,0,0,0.4)",
               }}
             />
@@ -466,8 +500,8 @@ export function CTABanner({
             style={{
               fontFamily: serif,
               fontWeight: 600,
-              fontSize: isMobile ? 22 : isTablet ? 26 : 32,
-              lineHeight: isMobile ? "30px" : "36px",
+              fontSize: shouldCompactSmallCta ? (isMobile ? 18 : 20) : isMobile ? 22 : isTablet ? 26 : 32,
+              lineHeight: shouldCompactSmallCta ? (isMobile ? "26px" : "28px") : isMobile ? "30px" : "36px",
               color: "#FFFFFF",
               margin: 0,
             }}
@@ -479,8 +513,8 @@ export function CTABanner({
               style={{
                 fontFamily: sans,
                 fontWeight: 500,
-                fontSize: isMobile ? 14 : 18,
-                lineHeight: "24px",
+                fontSize: shouldCompactSmallCta ? (isMobile ? 12 : 13) : isMobile ? 14 : 18,
+                lineHeight: shouldCompactSmallCta ? (isMobile ? "18px" : "20px") : "24px",
                 color: "#F5F5F5",
                 margin: 0,
               }}
@@ -505,8 +539,60 @@ export function CTABanner({
           transition: "background-color 0.2s ease, transform 0.15s ease",
         }}
       >
-        <button
-          onClick={resolvedCallback}
+        {primaryHref ? (
+          <a
+            href={primaryHref}
+            style={{
+              display: "flex",
+              gap: 8,
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "16px 24px",
+              width: "100%",
+              height: "100%",
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              textDecoration: "none",
+              boxSizing: "border-box",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: sans,
+                fontWeight: 600,
+                fontSize: 16,
+                lineHeight: "28px",
+                color: "#FFFFFF",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {resolvedPrimary}
+            </span>
+            <div
+              style={{
+                width: 24,
+                height: 24,
+                position: "relative",
+                flexShrink: 0,
+              }}
+            >
+              <img
+                alt=""
+                src={imgArrowForward}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  display: "block",
+                }}
+              />
+            </div>
+          </a>
+        ) : (
+          <button
+            onClick={resolvedCallback}
           style={{
             display: "flex",
             gap: 8,
@@ -519,7 +605,7 @@ export function CTABanner({
             border: "none",
             cursor: "pointer",
           }}
-        >
+          >
           <span
             style={{
               fontFamily: sans,
@@ -552,7 +638,8 @@ export function CTABanner({
               }}
             />
           </div>
-        </button>
+          </button>
+        )}
       </div>
     </div>
   );

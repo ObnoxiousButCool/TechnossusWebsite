@@ -13,9 +13,14 @@ import { FadeUp } from "../../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/Product Eng. .png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/Bio-Rad.png";
+import logoCefaly from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/Cefaly.png";
+import logoNEC from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/NEC.png";
+import logoWordAndBrown from "../../../assets/Website_Images/Services/Client Logos/Product Engineering/Word&Brown.png";
+import logoCarePredictor from "../../../assets/Website_Images/Services/Client Logos/AI Business Transformation/Care Predictor.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -23,6 +28,14 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const productEngineeringLogos = [
+  { src: logoCefaly, alt: "Cefaly" },
+  { src: logoWordAndBrown, alt: "Word & Brown" },
+  { src: logoCarePredictor, alt: "Care Predictor" },
+  { src: logoNEC, alt: "NEC" },
+  { src: logoBioRad, alt: "Bio-Rad" },
+];
 
 const CornerTL = () => (
   <>
@@ -88,10 +101,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "DISCOVERY & INCUBATION",
-      heading: "Find out if the idea works before you bet the quarter on it.",
+      heading: "From Hypothesis to Working Prototype.",
       body: [
-        "Most product bets fail in discovery — not because the idea was wrong, but because the team spent too long finding out. We move from hypothesis to working prototype in weeks, using AI-accelerated methods that compress the front of the build without skipping the thinking that matters. You leave with a validated foundation to build on, or the clarity to redirect before the cost compounds.",
-        "Gartner: 45% of product launches are delayed by at least one month — and 20% of those delayed launches fail to meet their internal targets.",
+        "Most product bets fail in discovery, not because the idea was wrong, but because the team spent too long finding out. We move from hypothesis to working prototype in weeks, using AI-accelerated methods that compress the front of the build without skipping the thinking that matters. You leave with a validated foundation to build on, or the clarity to redirect before the cost compounds.",
+        "Gartner: 45% of product launches are delayed by at least one month, and 20% of those delayed launches fail to meet their internal targets.",
       ],
     },
   },
@@ -101,9 +114,9 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "PRODUCT SCALING & ENGINEERING",
-      heading: "Ship version one. Then build the product it needs to become.",
+      heading: "Scale Products Without Scaling Complexity.",
       body: [
-        "Getting to launch is one discipline. Scaling what you've launched is an entirely different one — and most product teams hit the gap between the two harder than they expected. We evolve the architecture, integrations, and experience layer across releases, so the product grows without accumulating the kind of technical debt that makes every new feature a negotiation.",
+        "Getting to launch is one discipline. Scaling what you've launched is an entirely different one, and most product teams hit the gap between the two harder than they expected. We evolve the architecture, integrations, and experience layer across releases, so the product grows without accumulating the kind of technical debt that makes every new feature a negotiation.",
         "Gartner: 80% of product launches require significant changes after initial rollout due to market disruptions and evolving customer needs.",
       ],
     },
@@ -115,11 +128,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "ENTERPRISE INTEGRATION & PRODUCT ARCHITECTURE",
-      heading:
-        "Your systems know things your business needs. They're just not talking to each other.",
+      heading: "Build the Integration Layer Your Business Needs.",
       body: [
-        "Most organizations aren't short on systems — they're short on connections between them. Inventory sits in one place, finance in another, supply chain somewhere else entirely. We design and build the integration layer that connects your systems of record — so data flows where it needs to and processes run the way the business actually works.",
-        "71% of applications remain unintegrated or disconnected — unchanged for three consecutive years. Only 2% of IT leaders report integrating more than half of their applications.",
+        "Most organizations aren't short on systems, they're short on connections between them. Inventory sits in one place, finance in another, supply chain somewhere else entirely. We design and build the integration layer that connects your systems of record, so data flows where it needs to and processes run the way the business actually works.",
+        "71% of applications remain unintegrated or disconnected, unchanged for three consecutive years. Only 2% of IT leaders report integrating more than half of their applications.",
       ],
     },
   },
@@ -129,7 +141,7 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "AI & SAAS PRODUCT AUGMENTATION",
-      heading: "The product works. Now make it work like it was built today.",
+      heading: "Turn Legacy Experiences Into Intelligent Workflows.",
       body: [
         "Most products in market today were built before the current wave of AI and SaaS capabilities existed. We identify where AI can eliminate friction your users have quietly accepted for years: document parsing instead of manual entry, agentic workflows that automate repetitive handoffs, intelligent features that make the product feel like it was built for today's expectations.",
         "Gartner 2024: Early adopters of Gen AI report an average 15.2% cost savings and 22.6% productivity improvement. For every $1 invested, companies see an average return of $3.70.",
@@ -143,11 +155,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "APPLICATION MODERNIZATION",
-      heading:
-        "Keep the business logic. Lose the technical debt holding it hostage.",
+      heading: "Reduce Legacy Drag. Accelerate Innovation.",
       body: [
-        "The value in your existing application isn't the code — it's the business logic, domain knowledge, and workflows refined over years. We modernize the application layer incrementally — preserving what works, refactoring what doesn't, and introducing modern architecture patterns that let the product evolve without a big-bang rewrite.",
-        "Gartner: 60–80% of IT budgets are spent maintaining legacy systems — leaving little room for innovation or the strategic work that actually moves the product forward.",
+        "The value in your existing application isn't the code, it's the business logic, domain knowledge, and workflows refined over years. We modernize the application layer incrementally, preserving what works, refactoring what doesn't, and introducing modern architecture patterns that let the product evolve without a big-bang rewrite.",
+        "Gartner: 60–80% of IT budgets are spent maintaining legacy systems, leaving little room for innovation or the strategic work that actually moves the product forward.",
       ],
     },
   },
@@ -158,11 +169,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "PRODUCT SUPPORT AUTOMATION",
-      heading:
-        "Product support burden doesn't have to scale with your product's success.",
+      heading: "Automate the Load. Elevate the Experience.",
       body: [
         "As your product grows, so does the volume of questions, issues, and requests. Without the right support architecture, that volume lands on your engineering and product teams. We design and implement intelligent support systems that handle the predictable load automatically, escalate what genuinely needs human attention, and generate operational insight your team needs to eliminate recurring issues at the source.",
-        "Gartner: Agentic AI will autonomously resolve 80% of common customer service issues without human intervention by 2029 — with a 30% reduction in operational costs.",
+        "Gartner: Agentic AI will autonomously resolve 80% of common customer service issues without human intervention by 2029, with a 30% reduction in operational costs.",
       ],
     },
   },
@@ -173,10 +183,9 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "CONTINUOUS DELIVERY & RELEASE ENGINEERING",
-      heading:
-        "The best release is the one nobody notices. Getting there should feel routine.",
+      heading: "Turn Releases Into a Repeatable Advantage.",
       body: [
-        "Release pain isn't a technology problem — it's an architecture and process problem that compounds quietly until it owns the calendar. We build the CI/CD pipelines, deployment architecture, and release governance that turn shipping into a repeatable, low-drama operation. The goal is a team that can push to production with confidence and spend its energy on the next feature rather than the last incident.",
+        "Release pain isn't a technology problem, it's an architecture and process problem that compounds quietly until it owns the calendar. We build the CI/CD pipelines, deployment architecture, and release governance that turn shipping into a repeatable, low-drama operation. The goal is a team that can push to production with confidence and spend its energy on the next feature rather than the last incident.",
         "DORA 2024: Low-performing teams have a 64% change failure rate. Elite teams have 5%. The difference is process and architecture, not talent.",
       ],
     },
@@ -186,7 +195,7 @@ const accordionItems: AccordionItem[] = [
 const howCards = [
   {
     title: "Your team stays in the driver's seat.",
-    body: "We work alongside your engineers and product managers — never around them. Decision authority stays where it belongs.",
+    body: "We work alongside your engineers and product managers, never around them. Decision authority stays where it belongs.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -216,7 +225,7 @@ const howCards = [
   },
   {
     title: "We build it so your team can own it.",
-    body: "The engagement model follows your business needs, not our convenience. We build it so your team can own it — or we stay as your delivery partner.",
+    body: "The engagement model follows your business needs, not our convenience. We build it so your team can own it, or we stay as your delivery partner.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -311,13 +320,13 @@ const proofCards = [
     tags: "COMMERCE • PRODUCT REDESIGN",
     title: "56% Faster Product Discovery",
     excerpt:
-      "A high-volume commerce experience was redesigned so users could find what they needed faster and with less friction — validated through research before a single production change.",
+      "A high-volume commerce experience was redesigned so users could find what they needed faster and with less friction, validated through research before a single production change.",
   },
   {
     tags: "FINTECH • RAPID PROTOTYPING",
     title: "Working Prototype in 24 Hours",
     excerpt:
-      "A fintech concept moved from idea to functioning product in a single day — fast enough to test, validate, and spark market interest.",
+      "A fintech concept moved from idea to functioning product in a single day, fast enough to test, validate, and spark market interest.",
   },
   {
     tags: "MOBILE • LAUNCH READINESS",
@@ -335,7 +344,7 @@ const painCards = [
   },
   {
     heading:
-      '"We shipped a product — but now every new feature feels like open-heart surgery."',
+      '"We shipped a product, but now every new feature feels like open-heart surgery."',
     body: "Launch was a success. But the architecture that got you there isn't the one that scales. Every sprint costs more than the last.",
   },
   {
@@ -345,7 +354,7 @@ const painCards = [
   },
   {
     heading:
-      '"We know AI could improve our product — we just haven\'t found the right entry point."',
+      '"We know AI could improve our product, we just haven\'t found the right entry point."',
     body: "The capability exists. The use cases are obvious in hindsight. But nobody has the bandwidth to scope it properly while keeping the product running.",
   },
 ];
@@ -421,7 +430,7 @@ export default function ProductEngineering() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Product Engineering", active: true },
             ]}
           />
@@ -441,22 +450,9 @@ export default function ProductEngineering() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                {"PRODUCT ENGINEERING"}
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   Great products don't stall because the idea was wrong. They
@@ -479,13 +475,20 @@ export default function ProductEngineering() {
                 >
                   Most teams discover the gap between working and scaling only
                   after they're already in it. We work with your team from first
-                  concept through platform maturity — getting to a working
+                  concept through platform maturity, getting to a working
                   product faster than you'd expect, without the shortcuts that
                   cause problems later.
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the problem"
@@ -493,8 +496,8 @@ export default function ProductEngineering() {
                   />
                   <Button
                     variant="secondary"
-                    label="See How We Work"
-                    href="#"
+                    label="See how we work"
+                    href="/case-studies"
                   />
                 </div>
               </FadeUp>
@@ -543,34 +546,7 @@ export default function ProductEngineering() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={productEngineeringLogos} />
         </div>
       </section>
       <div style={{ height: isMobile ? 40 : 60 }} />
@@ -633,7 +609,7 @@ export default function ProductEngineering() {
                   }}
                 >
                   {[
-                    "The window between idea and evidence used to be measured in quarters. Today, AI-accelerated engineering compresses that window to weeks — not by cutting corners, but by eliminating the cycles that never needed to exist.",
+                    "The window between idea and evidence used to be measured in quarters. Today, AI-accelerated engineering compresses that window to weeks, not by cutting corners, but by eliminating the cycles that never needed to exist.",
                     "The teams we work with don't abandon their instincts or existing investments. They get to the answer faster, then build on ground they've actually tested.",
                   ].map((p, i) => (
                     <p
@@ -665,15 +641,15 @@ export default function ProductEngineering() {
                 {[
                   {
                     num: "Weeks not quarters",
-                    desc: "From concept to working product — compressed without shortcuts.",
+                    desc: "From concept to working product, compressed without shortcuts.",
                   },
                   {
                     num: "70%",
-                    desc: "Of product delays are scope and discovery failures, not engineering ones — we solve for the front of the problem.",
+                    desc: "Of product delays are scope and discovery failures, not engineering ones, we solve for the front of the problem.",
                   },
                   {
                     num: "1→N",
-                    desc: "Scaling a product is a different discipline than building one — we bring both.",
+                    desc: "Scaling a product is a different discipline than building one, we bring both.",
                   },
                   {
                     num: "Built to hand off",
@@ -724,7 +700,7 @@ export default function ProductEngineering() {
         <div style={{ ...inner, paddingBottom: 0 }}>
           <Tag label="SERVICE OFFERINGS" />
           <h2 style={{ ...d3("#1E1E1E"), marginTop: 16 }}>
-            From strategy to launch to continuous evolution —{" "}
+            From strategy to launch to continuous evolution,{" "}
             <span style={{ color: red }}>we build alongside your team.</span>
           </h2>
           <div style={{ marginTop: 48 }}>
@@ -760,7 +736,8 @@ export default function ProductEngineering() {
                 }}
               >
                 {[
-                  "Technossus engineers are embedded in your delivery — not parachuted in to hand over a product and disappear. We work with your team as a natural extension of it: your processes, your governance, your cadence. Capability transfers as we build, so when the engagement ends, your team is stronger than when we started.",
+                  "Technossus engineers are embedded in your delivery, not parachuted in to hand over a product and disappear. We work with your team as a natural extension of it: your processes, your governance, your cadence. Capability transfers as we build, so when the engagement ends, your team is stronger than when we started.",
+                  "We know that AI-led transformation raises as many questions for client teams as it answers. We move at the pace the organization can absorb, address the human side of change directly, and never treat speed as a reason to skip the hard conversations.",
                   "Over 90% of our clients extend or expand their engagement within the first year.",
                 ].map((p, i) => (
                   <p
@@ -973,7 +950,7 @@ export default function ProductEngineering() {
       </div>
       <section style={{ background: "#fff" }}>
         <div style={inner}>
-          <Tag label="SOUND FAMILIAR" />
+          <Tag label="SOUND FAMILIAR ?" />
           <h2 style={{ ...d3("#1E1E1E"), marginTop: 16 }}>
             If any of these describe where your team is right now, we{" "}
             <span style={{ color: red }}>should talk.</span>
@@ -1005,7 +982,7 @@ export default function ProductEngineering() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -1020,7 +997,14 @@ export default function ProductEngineering() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1040,7 +1024,7 @@ export default function ProductEngineering() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}
@@ -1048,11 +1032,11 @@ export default function ProductEngineering() {
         <CTABanner
           size="large"
           label="LET'S WORK ON IT TOGETHER"
-          heading="Ready to accelerate your digital & AI journey?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session →"
-          secondaryCta="Contact Us"
-          secondaryHref="/contact"
+          heading="Bring us your toughest Engineering problem."
+          body="We start with a 2-day free consulting engagement , no proposal theater, no 200-slide deck. Just your team, ours, and the real problem on the table."
+          primaryCta="Bring us your problems"
+          secondaryCta="Explore solution"
+          secondaryHref="/case-studies"
           style={{ width: "100%", margin: 0 }}
         />
       </div>

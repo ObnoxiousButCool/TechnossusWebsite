@@ -442,7 +442,7 @@ function ItemRow({
             fontWeight: 600,
             fontSize: 20,
             lineHeight: "28px",
-            color: "#383838",
+            color: isActive ? red : "#383838",
             whiteSpace: "normal",
             wordBreak: "break-word",
           }}
@@ -486,7 +486,7 @@ function DesktopAccordion({
         style={{
           display: "flex",
           flexDirection: "column",
-          gap: 24,
+          gap: 12,
           alignItems: "stretch",
           flexShrink: 0,
           width: "min(573px, 48%)",

@@ -47,7 +47,7 @@ const defaultNavItems: NavItem[] = [
     href: '/services',
     children: [
       { label: 'AI Led Business Transformation',  href: '/services/ai-business-transformation' },
-      { label: 'Cloud & Product Modernization',   href: '/services/cloud-product-modernization' },
+      { label: 'Cloud Consulting & Support',   href: '/services/cloud-consulting-support' },
       { label: 'Data Intelligence & Analytics',   href: '/services/data-intelligence-analytics' },
       { label: 'Digital Experience Design',       href: '/services/digital-experience-design' },
       { label: 'Product Engineering',             href: '/services/product-engineering' },
@@ -129,7 +129,9 @@ export function MainHeader({
   className = '',
   style,
 }: MainHeaderProps) {
-  const { isMobile } = useBreakpoint();
+  const { width, isMobile } = useBreakpoint();
+  const useMobileNav = isMobile || width < 1280;
+  const headerPaddingX = isMobile ? 20 : width < 1024 ? 32 : 80;
   const pathname = usePathname();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [dropdownMounted, setDropdownMounted] = useState<string | null>(null);
@@ -261,7 +263,7 @@ export function MainHeader({
     <header
       ref={headerRef}
       className={className}
-      data-node-id={isMobile ? '85:590' : '38:842'}
+      data-node-id={useMobileNav ? '85:590' : '38:842'}
       style={{
         backgroundColor: '#FFFFFF',
         borderBottom: '1px solid #EEEEEE',
@@ -270,7 +272,7 @@ export function MainHeader({
         zIndex: 1000,
         width: '100%',
         maxWidth: '100%',
-        overflowX: isMobile ? 'hidden' : 'visible',
+        overflowX: useMobileNav ? 'hidden' : 'visible',
         overflowY: 'visible',
         boxShadow: scrolled ? '0 2px 20px rgba(0,0,0,0.07)' : 'none',
         transition: 'box-shadow 0.3s ease',
@@ -278,7 +280,7 @@ export function MainHeader({
       }}
     >
       {/* ── Desktop header bar ── */}
-      {!isMobile && (
+      {!useMobileNav && (
         <div
           style={{
             display: 'flex',
@@ -287,10 +289,11 @@ export function MainHeader({
             alignItems: 'center',
             justifyContent: 'center',
             paddingBottom: 1,
-            paddingLeft: 96,
-            paddingRight: 96,
+            paddingLeft: headerPaddingX,
+            paddingRight: headerPaddingX,
             width: '100%',
-            maxWidth: '100%',
+            maxWidth: 1440,
+            margin: '0 auto',
             boxSizing: 'border-box',
             position: 'relative',
           }}
@@ -416,7 +419,7 @@ export function MainHeader({
       )}
 
       {/* ── Desktop mega menu with CSS Grid and animation ── */}
-      {!isMobile && dropdownMounted && (() => {
+      {!useMobileNav && dropdownMounted && (() => {
         const active = navItems.find(i => i.label === dropdownMounted);
         if (!active?.children) return null;
 
@@ -440,12 +443,13 @@ export function MainHeader({
           >
             <div
               style={{
-                maxWidth: 1248,
+                maxWidth: 1440,
                 margin: '0 auto',
-                padding: '0 96px',
+                padding: `0 ${headerPaddingX}px`,
                 display: 'grid',
                 gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
                 gap: '40px 80px',
+                boxSizing: 'border-box',
               }}
             >
               {active.children.map((child) => (
@@ -457,7 +461,7 @@ export function MainHeader({
       })()}
 
       {/* ── Mobile default bar ── */}
-      {isMobile && !mobileOpen && (
+      {useMobileNav && !mobileOpen && (
         <div
           style={{
             display: 'flex',
@@ -465,9 +469,11 @@ export function MainHeader({
             justifyContent: 'center',
             height: 80,
             paddingBottom: 1,
-            paddingLeft: 20,
-            paddingRight: 20,
+            paddingLeft: headerPaddingX,
+            paddingRight: headerPaddingX,
             width: '100%',
+            maxWidth: 1440,
+            margin: '0 auto',
             boxSizing: 'border-box',
           }}
         >
@@ -491,7 +497,7 @@ export function MainHeader({
       )}
 
       {/* ── Mobile expanded menu ── */}
-      {isMobile && mobileOpen && (
+      {useMobileNav && mobileOpen && (
         <div
           style={{
             position: 'fixed',
@@ -506,8 +512,8 @@ export function MainHeader({
             alignItems: 'center',
             paddingBottom: 25,
             paddingTop: 24,
-            paddingLeft: 20,
-            paddingRight: 20,
+            paddingLeft: headerPaddingX,
+            paddingRight: headerPaddingX,
             borderBottom: '1px solid #E5E7EB',
             width: '100%',
             maxWidth: '100%',
@@ -669,3 +675,4 @@ export function MainHeader({
 }
 
 export default MainHeader;
+

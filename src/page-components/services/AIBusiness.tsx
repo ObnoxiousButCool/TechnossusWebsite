@@ -13,10 +13,14 @@ import { FadeUp } from "../../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/AI Led Transformation.png";
-// import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoAdaptHealth from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/AdaptHealth.png";
+import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/Bio-Rad.png";
+import logoCommonSpirit from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/CommonSpirit.png";
+import logoGEHealthCare from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/GE HealthCare 1.png";
+import logoToyota from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/Toyota.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -24,6 +28,14 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const aiBusinessLogos = [
+  { src: logoToyota, alt: "Toyota" },
+  { src: logoGEHealthCare, alt: "GE HealthCare" },
+  { src: logoCommonSpirit, alt: "CommonSpirit" },
+  { src: logoBioRad, alt: "Bio-Rad" },
+  { src: logoAdaptHealth, alt: "AdaptHealth" },
+];
 
 const CornerTL = () => (
   <>
@@ -85,8 +97,7 @@ const CornerBR = () => (
 const accordionItems: AccordionItem[] = [
   {
     title: "AI Strategy & Readiness",
-    subtitle:
-      "Know where AI fits  and the pace your organization can actually absorb it.",
+    subtitle: "Know where AI fits, and the pace your organization can absorb.",
     content: {
       type: "detail",
       serviceLabel: "AI STRATEGY & READINESS",
@@ -105,20 +116,20 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "DECISION INTELLIGENCE",
       heading: "Decisions powered by live data and predictive insight.",
       body: [
-        "Your operating decisions: pricing, capacity, risk, market response need real-time inputs from the data you already own. We build decision intelligence layers that combine predictive models, live data pipelines, and AI-driven insight into the workflows your leaders actually make calls in. No dashboards that require someone to translate.",
+        "Your operating decisions: pricing, capacity, risk, market response need real-time inputs from the data you already own. We build decision intelligence layers that combine predictive models, live data pipelines, and AI-driven insight into the workflows your leaders actually make calls in. No dashboards that require someone to translate. No models only data scientists can read.",
         "Decision-intelligence adopters report material improvement in decision cycle time across pricing, capacity, and risk functions. Gartner, 2025.",
       ],
     },
   },
   {
     title: "Agentic Automation",
-    subtitle: "Work that coordinates itself,until it needs a human decision.",
+    subtitle: "Work that coordinates itself, until it needs a human decision.",
     content: {
       type: "detail",
       serviceLabel: "AGENTIC AUTOMATION",
       heading: "Processes that coordinate, adapt, and escalate intelligently.",
       body: [
-        "Process automation used to mean scripted workflows that broke when context changed. Agentic automation is different; AI agents that understand context, make decisions within guardrails, and coordinate work across systems without constant human intervention. We identify where agentic workflows unlock real capacity and build them into the platforms your teams already use.",
+        "Process automation used to mean scripted workflows that broke when context changed. Agentic automation is different AI agents that understand context, make decisions within guardrails, and coordinate work across systems without constant human intervention. We work with your operations leadership to identify where agentic workflows unlock real capacity, build them into the platforms your teams already use, and set the boundaries for when an agent acts and when it escalates.",
         "By 2027, 40% of enterprise applications will include task-specific AI agents embedded in core workflows. Gartner.",
       ],
     },
@@ -145,7 +156,7 @@ const accordionItems: AccordionItem[] = [
       heading:
         "Governance layers designed for production-scale AI environments.",
       body: [
-        "Every AI deployment in your organization now sits inside a governance gap that didn't exist three years ago. Model decisions have to be explainable to regulators. Data flows through LLMs have to be traceable. We put the governance layer in place: policy frameworks, model registries, usage guardrails, data boundary architecture, and audit trails wired into the deployment path.",
+        "Every AI deployment in your organization now sits inside a governance gap that didn't exist three years ago. Model decisions have to be explainable to regulators. Data flows through LLMs have to be traceable. Prompt leakage, fine-tuning exposure, and vendor data handling all need posture before they need policy. We put the governance layer in place that production AI needs policy frameworks, model registries, usage guardrails, data boundary architecture, and audit trails wired into the deployment path. Built to satisfy what regulators, your board, and your general counsel will ask before they ask it.",
         "Governance gaps are the single largest blocker to scaling enterprise generative AI through 2027. Gartner, 2025.",
       ],
     },
@@ -158,8 +169,8 @@ const accordionItems: AccordionItem[] = [
       serviceLabel: "INNOVATION LABS & PROTOTYPING",
       heading: "Validate the idea before scaling the investment.",
       body: [
-        "Not every strategic question needs a full engagement to answer. Innovation Labs is where we build a working prototype in two weeks that tests whether an idea is worth scaling. Walk in with a question. Walk out with a validated prototype, a clear read on what works, and a defensible answer to 'should we build this?'",
-        "Every engagement starts with a two-day consulting investment at no cost, a pressure test on the problem, not a pitch.",
+        `Not every strategic question needs a full engagement to answer. Innovation Labs is where we build a working prototype in two weeks that tests whether an idea is worth scaling. Walk in with a question. Walk out with a validated prototype, a clear read on what works, and a defensible answer to "should we build this?" Every engagement starts with a two-day consulting investment at no cost a pressure test on the problem, not a pitch on Technossus.`,
+        "The two-day consulting investment is Technossus's commercial entry point. Zero deliverable commitment. Full access to a partner-led team.",
       ],
     },
   },
@@ -292,23 +303,23 @@ const proofCards = [
   {
     tags: "DOCUMENT INTELLIGENCE • AI / OCR",
     title:
-      "AI-Powered OCR Engine Achieves ~95% Accuracy in Document Extraction",
+      "AI-Powered OCR Engine Achieves ~95% Accuracy in Document Data Extraction",
     excerpt:
-      "Document-heavy workflows required manual data entry, causing delays and inconsistencies. A proprietary OCR + NER engine now extracts and structures data from unstructured inputs with ~95% accuracy, enabling faster downstream processing.",
+      "Document-heavy workflows required manual data entry, causing delays and inconsistencies. Technossus developed a proprietary OCR + NER engine that extracts and structures data from unstructured inputs with ~95% accuracy, enabling faster downstream processing.",
   },
   {
     tags: "HEALTHCARE • PREDICTIVE AI",
     title:
       "Predictive Fatigue Modeling Prevents Operational Risk Before It Occurs",
     excerpt:
-      "A healthcare organization lacked visibility into fatigue-related risks impacting workforce safety. A predictive analytics platform using biometric data now forecasts fatigue levels and triggers proactive alerts.",
+      "A leading healthcare organization lacked visibility into fatigue-related risks impacting workforce safety. We built a predictive analytics platform using biometric data to forecast fatigue levels and trigger alerts, enabling proactive risk mitigation and safer operations.",
   },
   {
     tags: "SECURITY OPERATIONS • REAL-TIME AI",
     title:
       "Automated Threat Detection Reduces Security Processing Time from 8 Hours to Minutes",
     excerpt:
-      "Manual monitoring of restricted premises delayed identification of unauthorized individuals. A real-time AI-based facial recognition system now detects and alerts on intrusions in under 10 minutes.",
+      "Manual monitoring of restricted premises delayed identification of unauthorized individuals.We implemented a real-time AI-based facial recognition system that detects and alerts on intrusions in under 10 minutes, significantly improving security response.",
   },
 ];
 
@@ -355,7 +366,7 @@ export default function AIBusiness() {
   const inner = {
     maxWidth: 1440,
     margin: "0 auto",
-    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "80px 80px",
+    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "60px 80px",
   };
 
   const d1 = (color?: string): React.CSSProperties => ({
@@ -413,7 +424,7 @@ export default function AIBusiness() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "AI-Led Business Transformation", active: true },
             ]}
           />
@@ -433,22 +444,9 @@ export default function AIBusiness() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                AI-LED BUSINESS TRANSFORMATION
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   The AI strategy is approved, and the teams are moving. The
@@ -475,7 +473,14 @@ export default function AIBusiness() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Bring us into the conversation"
@@ -536,36 +541,10 @@ export default function AIBusiness() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={aiBusinessLogos} />
         </div>
       </section>
+      <div style={{ height: isMobile ? 40 : 60 }} />
 
       {/* ── THE SHIFT ── */}
       <div
@@ -625,9 +604,8 @@ export default function AIBusiness() {
                   }}
                 >
                   {[
-                    "Three years ago, deploying AI was a specialist act. It required a data science team, procurement review, architecture review, an executive sponsor, and a budget line. Governance was implicit in the deployment process. Nothing reached production without a lot of eyes on it.",
-                    "That infrastructure has dissolved. AI capability now arrives through every SaaS tool and every agentic workflow. Any team that can write a prompt can deploy it. The executive didn't lose visibility because decisions went wrong and it's gone because the process that used to produce visibility isn't there anymore.",
-                    "Governance that used to be implicit now has to be explicit. It has to be approved, tracked, and visible at the altitude the board operates at. That work doesn't self-organize around momentum. It's what we build with your leadership team.",
+                    "Three years ago, deploying AI was a specialist act. It required a data science team, procurement review, architecture review, an executive sponsor, and a budget line. That infrastructure has dissolved. AI capability now arrives through every SaaS tool and every agentic workflow. Any team that can write a prompt can deploy it. ",
+                    "The executive didn't lose visibility because decisions went wrong it's gone because the process that used to produce visibility isn't there anymore. Governance that used to be implicit, now, has to be explicit. It has to be approved, tracked, and visible at the altitude the board operates at. It's what we build with your leadership team.",
                   ].map((p, i) => (
                     <p
                       key={i}
@@ -658,19 +636,19 @@ export default function AIBusiness() {
                 {[
                   {
                     num: "26%",
-                    desc: "of AI initiatives produce measurable business value at scale. The rest stall in pilots or deploy without a path to outcome.",
+                    desc: " of enterprise AI initiatives produce measurable business value at scale. The rest stall in pilots or deploy without a path to outcome.",
                   },
                   {
                     num: "~70%",
                     desc: "of large organizations cannot produce a single inventory of AI in production. Shadow deployment is now the default state.",
                   },
                   {
-                    num: "5 of 5",
-                    desc: "delivery lines configured to every engagement Product, Data, Cloud, Quality, Experience Design.",
+                    num: "5 out of 5",
+                    desc: "delivery lines configured to every engagement Product Engineering, Data Intelligence, Cloud, Quality, Experience Design.",
                   },
                   {
                     num: "Week 1",
-                    desc: "Your leadership team sees what's being built, how governance is structured, and what they'll own at handoff.",
+                    desc: "your leadership team sees what's being built, how governance is structured, and what they'll own at handoff",
                   },
                 ].map((s) => (
                   <div
@@ -759,7 +737,7 @@ export default function AIBusiness() {
               >
                 {[
                   "We work embedded with your leadership team, making governance visible, tracing investment to outcome, and transferring the thread to your people as we build. When the engagement ends, your team owns the framework, understands the architecture, and can defend it without us in the room.",
-                  "AI transformation creates as many questions as answers for executives, for middle management, for the teams doing the work. Our approach is designed to bring your organization along, not leave it dependent on us.",
+                  "AI transformation creates as many questions as answers for executives, for middle management, for the teams doing the work. Our approach is designed to bring your organization along, not leave it dependent on us. That's how we've maintained 90%+ client retention across our delivery history.",
                 ].map((p, i) => (
                   <p
                     key={i}
@@ -1018,7 +996,7 @@ export default function AIBusiness() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -1038,7 +1016,7 @@ export default function AIBusiness() {
                     height: 2,
                     background: red,
                     width: "100%",
-                    maxWidth: 550,
+                    marginBottom: 8,
                   }}
                 />
                 <p
@@ -1069,12 +1047,12 @@ export default function AIBusiness() {
       >
         <CTABanner
           size="large"
-          label="LET'S WORK ON IT TOGETHER"
-          heading="Ready to accelerate your digital & AI journey?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session →"
-          secondaryCta="Contact Us"
-          secondaryHref="/contact"
+          label="START HERE"
+          heading="Bring us your toughest transformation problem."
+          body="Two days with a Technossus partner and a senior team. At no cost. Pressure-test the problem on the table the governance gap, the adoption curve, the investment that isn't landing, the strategy that needs a second read. Walk out with a clear view on whether a larger engagement would help, and what the shape of it would be."
+          primaryCta="Bring us your problem"
+          secondaryCta="Explore Solutions"
+          secondaryHref="/case-studies"
           style={{ width: "100%", maxWidth: "100%", margin: 0 }}
         />
         <div style={{ height: isMobile ? 48 : 80 }} />

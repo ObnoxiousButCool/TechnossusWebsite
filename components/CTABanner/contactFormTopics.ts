@@ -4,18 +4,18 @@ export const contactFormTopicsByRoute: Record<string, string> = {
   '/ai-studio': 'AI Studio',
   '/careers': 'Careers',
   '/case-studies': 'Case Studies',
-  '/contact': 'General Inquiry',
+  '/contact': '',
   '/financing-option': 'Financing Options',
   '/financing-options': 'Financing Options',
   '/industries/financial-services': 'Financial Services',
   '/industries/healthcare': 'Healthcare',
   '/industries/hitech-saas': 'HiTech / SaaS',
   '/services/ai-business-transformation': 'AI-Led Business Transformation',
-  '/services/cloud-product-modernization': 'Cloud & Product Modernization',
+  '/services/cloud-consulting-support': 'Cloud Consulting & Support',
   '/services/data-intelligence-analytics': 'Data Intelligence & Analytics',
   '/services/digital-experience-design': 'Digital Experience Design',
   '/services/product-engineering': 'Product Engineering',
-  '/services/quality-engineering': 'Quality Engineering & Verification',
+  '/services/quality-engineering': 'Quality Engineering & Automation',
 };
 
 function normalizePathname(pathname: string) {
@@ -27,5 +27,9 @@ function normalizePathname(pathname: string) {
 export function getContactFormTopicForRoute(pathname?: string | null) {
   if (!pathname) return undefined;
 
-  return contactFormTopicsByRoute[normalizePathname(pathname)];
+  const normalized = normalizePathname(pathname);
+  return Object.prototype.hasOwnProperty.call(contactFormTopicsByRoute, normalized)
+    ? contactFormTopicsByRoute[normalized] || "TECHNOSSUS"
+    : undefined;
 }
+

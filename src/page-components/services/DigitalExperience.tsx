@@ -13,9 +13,14 @@ import { FadeUp } from "../../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/Digital Exp..png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/Bio-Rad.png";
+import logoCarePredictor from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/CarePredictor.png";
+import logoCefaly from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/Cefaly.png";
+import logoTechesteel from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/techesteel.png";
+import logoWordAndBrown from "../../../assets/Website_Images/Services/Client Logos/Digital Experience/Word&Brown.png";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -23,6 +28,14 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const digitalExperienceLogos = [
+  { src: logoCefaly, alt: "Cefaly" },
+  { src: logoCarePredictor, alt: "Care Predictor" },
+  { src: logoWordAndBrown, alt: "Word & Brown" },
+  { src: logoBioRad, alt: "Bio-Rad" },
+  { src: logoTechesteel, alt: "Techesteel" },
+];
 
 const CornerTL = () => (
   <>
@@ -88,9 +101,9 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "EXPERIENCE STRATEGY & TRANSFORMATION",
-      heading: "Align every experience decision to a business outcome.",
+      heading: "Designing the Experience Strategy Behind Sustainable Growth.",
       body: [
-        "Experience strategy that sits above individual products, channels, and teams — not a vision document, but an executable framework your organization can own and act on. We map the current experience landscape, identify where friction is costing you customers, and build the transformation roadmap with the people who will carry it forward. Every decision traces to a growth, retention, or adoption metric.",
+        "Experience strategy that sits above individual products, channels, and teams, not a vision document, but an executable framework your organization can own and act on. We map the current experience landscape, identify where friction is costing you customers, and build the transformation roadmap with the people who will carry it forward. Every decision traces to a growth, retention, or adoption metric, nothing floats on aspiration alone.",
         "Organizations that invest in unified experience strategy before individual product redesigns reduce downstream correction costs by 2–3× compared to reactive, channel-by-channel approaches.",
       ],
     },
@@ -101,9 +114,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "PRODUCT IDEATION & CO-DESIGN",
-      heading: "Pressure-test the idea before the roadmap commits to it.",
+      heading:
+        "Structured Co-Ideation That Turns Ideas Into Validated Product Direction.",
       body: [
-        "Structured ideation as a service — not a brainstorm, not a hackathon that leaves the room with Post-its and no direction. A facilitated engagement where your product, engineering, and business stakeholders co-ideate alongside our design team. Generative AI participates as a co-creator: surfacing patterns, accelerating prototypes, and letting your team explore more directions in a day than traditional ideation covers in a month.",
+        "Structured ideation as a service , not a brainstorm, not a hackathon that leaves the room with Post-its and no direction. A facilitated engagement where your product, engineering, and business stakeholders co-ideate alongside our design team , amplifying ideas through workshop formats that pressure-test direction before it reaches the roadmap. Generative AI participates in the room as a co-creator: surfacing patterns, accelerating prototypes, and letting your team explore more directions in a day than traditional ideation covers in a month. The output is a validated concept your team has tested, not a deck.",
         "Teams that run structured co-design validation before committing to roadmap reduce post-launch redesign costs by 30–50% and ship with measurably higher user confidence scores from day one.",
       ],
     },
@@ -114,10 +128,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "DIGITAL EXPERIENCE V&V",
-      heading: "Don't let accessibility debt become a compliance crisis.",
+      heading: "Pre-Launch Experience Assurance for Modern Digital Products.",
       body: [
-        "Most firms address usability, accessibility, and compliance separately — on different timelines, by different teams, often after launch. We bundle all three into a single validated engagement: WCAG and ADA compliance review, usability testing across real user scenarios, and AI-UX pattern validation for products deploying generative interfaces.",
-        "Digital accessibility litigation in the U.S. exceeded 4,600 cases in 2023 — a 42% year-over-year increase. The majority of violations were preventable through pre-launch V&V.",
+        "Most firms address usability, accessibility, and compliance separately, on different timelines, by different teams, often after launch. We bundle all three into a single validated engagement: WCAG and ADA compliance review, usability testing across real user scenarios, and AI-UX pattern validation for products deploying generative interfaces. One engagement. Comprehensive assurance. Documented evidence your legal team can use and your users can trust , before anything ships.",
+        "Digital accessibility litigation in the U.S. exceeded 4,600 cases in 2023, a 42% year-over-year increase. The majority of violations were preventable through pre-launch V&V.",
       ],
     },
   },
@@ -128,11 +142,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "OMNICHANNEL CUSTOMER EXPERIENCE",
-      heading:
-        "Meet your customer where they are — and make it feel like the same company.",
+      heading: "Cross-Channel Experience Design Built for Consistency at Scale",
       body: [
-        "Your customers don't see your org chart. They see whether the experience on your mobile app matches your web portal, your customer support interface, and every other surface they interact with. We design across channels with a unified experience model — shared interaction patterns, consistent language, and a visual identity that holds at every touchpoint.",
-        "Customers who engage across three or more channels have 90% higher lifetime value than single-channel customers — and experience consistency is what makes sustained cross-channel engagement possible.",
+        "Your customers don't see your org chart. They see whether the experience on your mobile app matches your web portal, your customer support interface, and every other surface they interact with. We design across channels with a unified experience model, shared interaction patterns, consistent language, and a visual identity that holds at every touchpoint. Design that scales because it was built to scale from the start, not retrofitted when the inconsistencies became visible.",
+        "Customers who engage across three or more channels have 90% higher lifetime value than single-channel customers, and experience consistency is what makes sustained cross-channel engagement possible.",
       ],
     },
   },
@@ -142,10 +155,11 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "DESIGN SYSTEMS",
-      heading: "Make the design decision once. Deploy it everywhere.",
+      heading:
+        "Design Systems That Accelerate Delivery and Preserve Consistency.",
       body: [
-        "A design system is only as valuable as your team's ability to use and extend it. We build in Figma — tokens, components, patterns, documentation, and governance — to the standards your engineering teams can implement and scale. Your teams move faster because the decisions are already made. Your product looks consistent because the decisions are shared.",
-        "Teams operating from a mature design system ship 3–5× faster and spend 40% less time on design QA — freeing designers for the work that requires craft, not repetition.",
+        "A design system is only as valuable as your team's ability to use and extend it. We build in Figma , tokens, components, patterns, documentation, and governance , to the standards your engineering teams can implement and scale, so the decision made in design survives first contact with production. Your teams move faster because the decisions are already made. Your product looks consistent because the decisions are shared. And when we leave, your designers own the system , not just the output.",
+        "Teams operating from a mature design system ship 3–5× faster and spend 40% less time on design QA, freeing designers for the work that requires craft, not repetition.",
       ],
     },
   },
@@ -155,10 +169,11 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "ADAPTIVE EXPERIENCE DESIGN",
-      heading: "Experiences that know who they're talking to.",
+      heading:
+        "Experience Design for Products Powered by Intelligent Interaction Models.",
       body: [
-        "AI-native UX goes beyond personalization toggles — it's the architecture of experiences that observe, infer, and respond to each user in context. We design the interaction models, content patterns, and feedback loops that make your product feel less like software and more like a service that understands the person using it. Content that surfaces at the right moment. Flows that adapt based on what the user has already done.",
-        "Personalized digital experiences drive 40% higher engagement and measurably lower abandonment rates at every stage of the user journey — the patterns are the product.",
+        "AI-native UX goes beyond personalization toggles , it's the architecture of experiences that observe, infer, and respond to each user in context. We design the interaction models, content patterns, and feedback loops that make your product feel less like software and more like a service that understands the person using it. Content that surfaces at the right moment. Flows that adapt based on what the user has already done. Defaults that get smarter the longer someone engages.",
+        "Personalized digital experiences drive 40% higher engagement and measurably lower abandonment rates at every stage of the user journey, the patterns are the product.",
       ],
     },
   },
@@ -167,7 +182,7 @@ const accordionItems: AccordionItem[] = [
 const howCards = [
   {
     title: "Outcomes, not outputs.",
-    body: "Every engagement is framed around the business metric it should move — adoption, retention, conversion, satisfaction, time-to-value. Deliverables are the means. The metric is how we know the work worked.",
+    body: "Every engagement is framed around the business metric it should move, adoption, retention, conversion, satisfaction, time-to-value. Deliverables are the means. The metric is how we know the work worked.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -197,7 +212,7 @@ const howCards = [
   },
   {
     title: "Capability transfers as we build.",
-    body: "Workshop formats, design system components, and validation frameworks we produce are documented, trained on, and handed over. When we leave, your team is running the system — not waiting for us to come back.",
+    body: "Workshop formats, design system components, and validation frameworks we produce are documented, trained on, and handed over. When we leave, your team is running the system, not waiting for us to come back.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -257,7 +272,7 @@ const howCards = [
   },
   {
     title: "Accessibility and compliance are not checkboxes.",
-    body: "Every engagement is validated against WCAG, ADA, and usability standards before it ships. Quality is non-negotiable — and we carry that standard from the first wireframe to the final release.",
+    body: "Every engagement is validated against WCAG, ADA, and usability standards before it ships. Quality is non-negotiable, and we carry that standard from the first wireframe to the final release.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -292,13 +307,13 @@ const proofCards = [
     tags: "COMMERCE • EXPERIENCE REDESIGN",
     title: "56% Faster Product Discovery",
     excerpt:
-      "A high-volume commerce experience was redesigned so users could find what they needed faster and with less friction — validated through usability research before a single line of production code changed.",
+      "A high-volume commerce experience was redesigned so users could find what they needed faster and with less friction, validated through usability research before a single line of production code changed.",
   },
   {
     tags: "FINTECH • RAPID PROTOTYPING",
     title: "Working Prototype in 24 Hours",
     excerpt:
-      "A fintech concept moved from idea to functioning product in a single day — fast enough to test, validate, and spark investor and market interest.",
+      "A fintech concept moved from idea to functioning product in a single day, fast enough to test, validate, and spark investor and market interest.",
   },
   {
     tags: "MOBILE • LAUNCH READINESS",
@@ -310,7 +325,7 @@ const proofCards = [
 
 const painCards = [
   {
-    heading: '"We shipped the product, but adoption is lower than expected."',
+    heading: '"You shipped the product but adoption is lower than expected."',
     body: "Nobody can agree on whether it's a design problem, a feature problem, or a user research problem. The build is done and the question is still open.",
   },
   {
@@ -318,12 +333,12 @@ const painCards = [
     body: "The product looks like three different companies built it, and the inconsistencies are starting to show up in customer feedback.",
   },
   {
-    heading: '"We have a product idea that everyone agrees on in principle."',
+    heading: '"You have a product idea that everyone agrees on in principle."',
     body: "Until someone asks what you're actually building and the room goes quiet. Alignment on concept doesn't mean alignment on scope.",
   },
   {
     heading:
-      '"Our accessibility audit came back with violations we didn\'t know existed."',
+      '"Your accessibility audit came back with violations we didn\'t know existed."',
     body: "The legal team is asking how this reached production without anyone catching it. The answer is that compliance was treated as a post-launch checkbox.",
   },
 ];
@@ -346,7 +361,7 @@ export default function DigitalExperience() {
   const inner = {
     maxWidth: 1440,
     margin: "0 auto",
-    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "80px 80px",
+    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "60px 80px",
   };
   const d1 = (color?: string): React.CSSProperties => ({
     fontFamily: serif,
@@ -399,7 +414,7 @@ export default function DigitalExperience() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Digital Experience Design", active: true },
             ]}
           />
@@ -419,24 +434,9 @@ export default function DigitalExperience() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                {
-                  "The gap between what your team designed and what users actually experience isn't inevitable — it's the cost of building without validation, designing across silos, and shipping before the experience is proven. We work with your team to close that gap: from the first whiteboard session to the final release."
-                }
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   Your users know what you built. They're just not sure{" "}
@@ -455,7 +455,7 @@ export default function DigitalExperience() {
                   }}
                 >
                   The gap between what your team designed and what users
-                  actually experience isn't inevitable — it's the cost of
+                  actually experience isn't inevitable, it's the cost of
                   building without validation, designing across silos, and
                   shipping before the experience is proven. We work with your
                   team to close that gap: from the first whiteboard session to
@@ -463,7 +463,14 @@ export default function DigitalExperience() {
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the problem"
@@ -471,8 +478,8 @@ export default function DigitalExperience() {
                   />
                   <Button
                     variant="secondary"
-                    label="See How We Work"
-                    href="#"
+                    label="See how we work"
+                    href="/case-studies"
                   />
                 </div>
               </FadeUp>
@@ -521,34 +528,7 @@ export default function DigitalExperience() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={digitalExperienceLogos} />
         </div>
       </section>
       <div style={{ height: isMobile ? 40 : 60 }} />
@@ -609,8 +589,8 @@ export default function DigitalExperience() {
                   }}
                 >
                   {[
-                    "Intelligence has compressed what used to take months in experience design — not by replacing your team's craft, but by accelerating the discovery, validation, and iteration cycles that consume most of the calendar. Your designers focus on the judgment, strategy, and creative decisions that shape the product. The repetitive layers move faster.",
-                    "Many organizations already have design teams, partial design systems, and experience work in motion. The challenge isn't starting — it's orchestrating what's already there: aligning experience across channels, closing the gap between design intent and what engineering delivers, and validating before the roadmap commits.",
+                    "Intelligence has compressed what used to take months in experience design, not by replacing your team's craft, but by accelerating the discovery, validation, and iteration cycles that consume most of the calendar. Your designers focus on the judgment, strategy, and creative decisions that shape the product. The repetitive layers move faster.",
+                    "Many organizations already have design teams, partial design systems, and experience work in motion. The challenge isn't starting, it's orchestrating what's already there: aligning experience across channels, closing the gap between design intent and what engineering delivers, and validating before the roadmap commits. That's where we work alongside your team.",
                   ].map((p, i) => (
                     <p
                       key={i}
@@ -700,8 +680,8 @@ export default function DigitalExperience() {
         <div style={{ ...inner, paddingBottom: 0 }}>
           <Tag label="SERVICE OFFERINGS" />
           <h2 style={{ ...d3("#1E1E1E"), marginTop: 16 }}>
-            Human-centered, seamless, and intelligent experiences —{" "}
-            <span style={{ color: red }}>from insights to implementation.</span>
+            Better experiences, faster decisions,{" "}
+            <span style={{ color: red }}> stronger teams</span>
           </h2>
           <div style={{ marginTop: 48 }}>
             <Accordion items={accordionItems} defaultActiveIndex={0} />
@@ -709,7 +689,7 @@ export default function DigitalExperience() {
         </div>
       </section>
       <section style={{ background: "#fff", marginTop: 0 }}>
-        <div style={inner}>
+        <div style={{ ...inner, paddingBottom: 0 }}>
           <div
             style={{
               display: "flex",
@@ -736,7 +716,7 @@ export default function DigitalExperience() {
                 }}
               >
                 {[
-                  "Experience design is only worth what it moves — adoption that holds, retention that compounds, revenue that traces back to decisions made in the design phase. Everything we build is structured to deliver against those metrics and to keep delivering after the engagement ends.",
+                  "Experience design is only worth what it moves, adoption that holds, retention that compounds, revenue that traces back to decisions made in the design phase. Everything we build is structured to deliver against those metrics and to keep delivering after the engagement ends.",
                   "More than 90% of our clients extend their engagement beyond the original scope. Not because they can't move forward without us, but because the outcomes are compounding and the work is worth continuing.",
                 ].map((p, i) => (
                   <p
@@ -806,7 +786,7 @@ export default function DigitalExperience() {
           </div>
         </div>
       </section>
-      <div
+      {/* <div
         style={{
           maxWidth: 1440,
           margin: "0 auto",
@@ -946,10 +926,10 @@ export default function DigitalExperience() {
             </div>
           </div>
         </section>
-      </div>
+      </div> */}
       <section style={{ background: "#fff" }}>
         <div style={inner}>
-          <Tag label="SOUND FAMILIAR" />
+          <Tag label="SOUND FAMILIAR ?" />
           <h2 style={{ ...d3("#1E1E1E"), marginTop: 16 }}>
             These are the conversations we have most often with{" "}
             <span style={{ color: red }}>product and design leaders.</span>
@@ -981,7 +961,7 @@ export default function DigitalExperience() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -996,7 +976,14 @@ export default function DigitalExperience() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1016,7 +1003,7 @@ export default function DigitalExperience() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}
@@ -1024,11 +1011,11 @@ export default function DigitalExperience() {
         <CTABanner
           size="large"
           label="LET'S WORK ON IT TOGETHER"
-          heading="Ready to accelerate your digital & AI journey?"
-          body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-          primaryCta="Schedule a Strategy Session →"
-          secondaryCta="Contact Us"
-          secondaryHref="/contact"
+          heading="Bring us your toughest design problem."
+          body="We'll invest two days with your team , at no cost , understanding the challenge, mapping the experience landscape, and coming back within a week with a concrete direction. No 200-slide deck. No six-month proposal. A real path forward, built with the people who'll carry it."
+          primaryCta="Bring us your problems"
+          secondaryCta="Explore solution"
+          secondaryHref="/case-studies"
           style={{ width: "100%", margin: 0 }}
         />
       </div>

@@ -207,10 +207,63 @@ stages:
             env:
               NODE_ENV: production
 
-          - task: PublishBuildArtifacts@1
-            displayName: 'Publish .next build artifact'
+          - script: |
+              STAGE_DIR="$(Build.ArtifactStagingDirectory)/build-output"
+              mkdir -p "$STAGE_DIR"
+              cp -r .next "$STAGE_DIR/.next"
+              if [ -d "out" ]; then
+                cp -r out "$STAGE_DIR/out"
+                echo "out folder included."
+              else
+                echo "out folder not found — skipping."
+              fi
+            displayName: 'Stage .next and out folders'
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+          - task: ArchiveFiles@2
+            displayName: 'Zip build outputs (.next + out)'
             inputs:
-              pathToPublish: '.next'
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/build-output'
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: '$(Build.ArtifactStagingDirectory)/nextjs-build.zip'
+              replaceExistingArchive: true
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish .next build artifact (zip)'
+            inputs:
+              pathToPublish: '$(Build.ArtifactStagingDirectory)/nextjs-build.zip'
               artifactName: 'nextjs-build'
               publishLocation: Container
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+          # ── Full app artifact for CD pipeline ────────────────────────
+          # The CD (azure-pipelines-cd.yml) downloads artifact 'nextjs-app'
+          # which must contain the complete deployable app (source + .next),
+          # excluding node_modules and .git.
+          - script: |
+              STAGE_DIR="$(Build.ArtifactStagingDirectory)/nextjs-app-output"
+              mkdir -p "$STAGE_DIR"
+              rsync -a --exclude=node_modules --exclude=.git \
+                "$(Build.SourcesDirectory)/" "$STAGE_DIR/"
+            displayName: 'Stage full app outputs (exclude node_modules)'
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+          - task: ArchiveFiles@2
+            displayName: 'Zip full app (nextjs-app.zip)'
+            inputs:
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/nextjs-app-output'
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: '$(Build.ArtifactStagingDirectory)/nextjs-app.zip'
+              replaceExistingArchive: true
+            condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish nextjs-app artifact'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/nextjs-app.zip'
+              artifact: 'nextjs-app'
+              publishLocation: pipeline
             condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))

@@ -1,6 +1,95 @@
 import type { CaseStudyData } from './CaseStudyDetail';
 
 export const caseStudyData: Record<string, CaseStudyData> = {
+  'healthcare-mobile-platform': {
+    slug: 'healthcare-mobile-platform',
+    tagLine: 'HEALTHCARE • MOBILE PLATFORM',
+    title: 'Mobile Platform Increases Company Value for Healthcare Benefits Provider',
+
+    heroImage: '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png',
+
+    clientName: 'Healthcare Benefits Provider',
+    clientDescription:
+      'A leading healthcare benefits provider needed a mobile strategy to extend services to brokers, employers, and end users, with seamless data integration across insurers, brokers, and enterprise systems.',
+
+    challengeHeading: 'Disconnected systems limiting mobile reach',
+    challengeBody:
+      'The client lacked a unified mobile presence to serve brokers, employers, and end users. Existing systems were siloed across insurers and enterprise platforms, making it impossible to deliver a consistent, real-time experience on mobile devices.',
+
+    solutionHeading: 'Scalable mobile platform with deep enterprise integration',
+    solutionBody:
+      'Technossus designed and delivered a scalable mobile platform that unified data flows across insurers, brokers, and enterprise systems. The solution provided tailored experiences for each user type — brokers, employers, and members — while maintaining a single source of truth.',
+
+    solutionCapabilities: [
+      'Cross-platform mobile application for iOS and Android',
+      'Real-time data integration with insurer and broker systems',
+      'Role-based experiences for brokers, employers, and members',
+      'Secure authentication and HIPAA-compliant data handling',
+      'API layer connecting legacy enterprise systems to mobile',
+      'Scalable architecture supporting rapid user growth',
+    ],
+
+    impactHeading: 'Greater reach. Higher value. Faster growth.',
+    impactDescription:
+      `The mobile platform expanded the client's market reach, improved broker productivity, and directly contributed to increased company valuation.`,
+    impactContextLabel: 'MEASURABLE OUTCOMES',
+    impactContextBody:
+      'The platform enabled the client to serve a broader user base with a consistent mobile experience, strengthening relationships with brokers and employers while improving operational efficiency.',
+
+    impactCards: [
+      {
+        title: 'Expanded Market Reach',
+        body: 'The mobile platform enabled the client to extend services to brokers, employers, and end users who previously had no mobile access to benefits data.',
+      },
+      {
+        title: 'Seamless Data Integration',
+        body: 'Real-time integration across insurers, brokers, and enterprise systems eliminated manual data reconciliation and improved data accuracy.',
+      },
+      {
+        title: 'Increased Company Valuation',
+        body: 'The mobile platform became a key differentiator, directly contributing to increased company value and competitive positioning in the market.',
+      },
+      {
+        title: 'Improved Broker Productivity',
+        body: 'Brokers gained instant mobile access to client data and plan information, reducing response times and improving service quality.',
+      },
+    ],
+
+    industryStats: [
+      { value: '90%', label: 'Of healthcare consumers prefer mobile access to benefits' },
+      { value: '$4.5T', label: 'U.S. healthcare spending annually' },
+      { value: '60%', label: 'Of brokers report mobile tools improve client retention' },
+      { value: '3x', label: 'Faster benefits enrollment via mobile vs. desktop' },
+    ],
+
+    relatedCaseStudies: [
+      {
+        tags: 'HEALTHCARE • CRM INTEGRATION',
+        title: 'CRM with Complex External Integrations Launches On Time',
+        excerpt:
+          'A leading healthcare insurance provider needed a CRM integrating data from state and federal platforms under evolving regulatory requirements and a fixed go-live deadline.',
+        image: '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png',
+        slug: 'clinical-trial-platform',
+      },
+      {
+        tags: 'LIFE SCIENCES • CLINICAL PLATFORM',
+        title: 'Clinical Trial Platform Accelerates Drug Development Timelines',
+        excerpt:
+          'A unified digital platform to manage trial data, patient recruitment, and regulatory compliance from a single source of truth.',
+        image: '/assets/d16e5b610d1fff4d128bb7e9580d630eb3fa03e8.png',
+        slug: 'clinical-trial-platform',
+      },
+      {
+        tags: 'HEALTHCARE • REVENUE CYCLE',
+        title: 'Revenue Cycle Automation Reduces Denials and Improves Cash Flow',
+        excerpt:
+          'Intelligent pre-submission validation catches errors before claims are submitted, routes exceptions automatically, and gives finance teams real-time visibility.',
+        image: '/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png',
+        slug: 'clinical-trial-platform',
+      },
+    ],
+  },
+
   'clinical-trial-platform': {
     slug: 'clinical-trial-platform',
     tagLine: 'LIFE SCIENCES • CLINICAL PLATFORM',

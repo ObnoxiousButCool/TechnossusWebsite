@@ -119,10 +119,34 @@ export function Testimonial({
           )}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: 1, minWidth: 0 }}>
-          <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: 'normal', color: isRed ? '#FFFFFF' : '#1B1B1B', margin: 0 }}>
+          <p style={{
+            fontFamily: sans,
+            fontWeight: 600,
+            fontSize: 16,
+            lineHeight: '24px',
+            color: isRed ? '#FFFFFF' : '#1B1B1B',
+            margin: 0,
+            minHeight: 24,
+            display: '-webkit-box',
+            WebkitLineClamp: 1,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}>
             {resolvedName}
           </p>
-          <p style={{ fontFamily: sans, fontWeight: 400, fontSize: 13, lineHeight: '20px', color: isRed ? '#FFFFFF' : '#1B1B1B', margin: 0 }}>
+          <p style={{
+            fontFamily: sans,
+            fontWeight: 400,
+            fontSize: 13,
+            lineHeight: '20px',
+            color: isRed ? '#FFFFFF' : '#1B1B1B',
+            margin: 0,
+            minHeight: 40,
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}>
             {resolvedTitle}
           </p>
         </div>

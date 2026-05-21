@@ -30,6 +30,9 @@ interface CardDarkSmallProps {
   icon?: React.ReactNode;
   title?: string;
   description?: string;
+  disableHover?: boolean;
+  titleStyle?: React.CSSProperties;
+  descriptionStyle?: React.CSSProperties;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -54,8 +57,15 @@ interface CardDarkLargeProps {
   stats?: StatItem[];
   image?: CardImageSource;
   hideImageOnTablet?: boolean;
+  categoryStyle?: React.CSSProperties;
+  headingStyle?: React.CSSProperties;
+  bodyStyle?: React.CSSProperties;
+  statValueStyle?: React.CSSProperties;
+  statLabelStyle?: React.CSSProperties;
   onPrimary?: () => void;
   onSecondary?: () => void;
+  primaryHref?: string;
+  secondaryHref?: string;
   primaryLabel?: string;
   secondaryLabel?: string;
   className?: string;
@@ -69,7 +79,9 @@ interface CardDarkInsightsProps {
   title?: string;
   excerpt?: string;
   excerptLines?: number;
+  excerptStyle?: React.CSSProperties;
   ctaLabel?: string;
+  href?: string;
   onCta?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -82,7 +94,9 @@ interface CardLightInsightsProps {
   title?: string;
   excerpt?: string;
   excerptLines?: number;
+  excerptStyle?: React.CSSProperties;
   ctaLabel?: string;
+  href?: string;
   onCta?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -93,6 +107,7 @@ interface CardLightDeliverProps {
   image?: CardImageSource;
   title?: string;
   description?: string;
+  href?: string;
   onArrow?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -161,16 +176,18 @@ export type CardProps =
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export function Card(props: CardProps) {
-  const { isMobile, isTablet } = useBreakpoint();
+  const { width, isMobile, isTablet } = useBreakpoint();
   const [isHovered, setIsHovered] = useState(false);
 
   // ── Dark / Small ─────────────────────────────────────────────────────────
   if (props.mode === 'dark' && props.type === 'small') {
+    const hoverEnabled = !props.disableHover;
+
     return (
       <div
         className={props.className}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
+        onMouseEnter={hoverEnabled ? () => setIsHovered(true) : undefined}
+        onMouseLeave={hoverEnabled ? () => setIsHovered(false) : undefined}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -178,18 +195,18 @@ export function Card(props: CardProps) {
           alignItems: 'flex-start',
           backgroundColor: '#1E1E1E',
           border: '1px solid #5C5C5C',
-          padding: 33,
+          padding: isMobile ? 24 : 33,
           width: '100%',
           boxSizing: 'border-box',
-          cursor: 'pointer',
-          transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
-          boxShadow: isHovered ? '0 12px 32px rgba(0,0,0,0.25)' : 'none',
+          cursor: hoverEnabled ? 'pointer' : 'default',
+          transform: hoverEnabled && isHovered ? 'translateY(-4px)' : 'translateY(0)',
+          boxShadow: hoverEnabled && isHovered ? '0 12px 32px rgba(0,0,0,0.25)' : 'none',
           transition: 'transform 0.25s ease, box-shadow 0.25s ease',
-          willChange: 'transform',
+          willChange: hoverEnabled ? 'transform' : 'auto',
           ...props.style,
         }}
       >
-        <div style={{ height: 28, width: 28, flexShrink: 0 }}>
+        <div style={{ height: 28, width: 28, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {props.icon ? (
             <>{props.icon}</>
           ) : (
@@ -197,11 +214,11 @@ export function Card(props: CardProps) {
           )}
         </div>
 
-        <h3 style={{ fontFamily: sans, fontWeight: 600, fontSize: 24, lineHeight: '32px', color: '#FFFFFF', margin: 0, width: '100%' }}>
+        <h3 style={{ fontFamily: sans, fontWeight: 600, fontSize: 24, lineHeight: '32px', color: '#FFFFFF', margin: 0, width: '100%', ...props.titleStyle }}>
           {props.title ?? 'Outcome Driven'}
         </h3>
 
-        <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '24px', color: '#E1E0E0', margin: 0, width: '100%' }}>
+        <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '24px', color: '#E1E0E0', margin: 0, width: '100%', ...props.descriptionStyle }}>
           {props.description ?? 'Our systems are meticulously designed to scale operations and unlock new growth opportunities, ensuring measurable impact on your bottom line.'}
         </p>
       </div>
@@ -289,14 +306,14 @@ export function Card(props: CardProps) {
         <div style={{ display: 'flex', flexDirection: 'column', flex: '1 0 0', gap: 48, alignItems: 'flex-start', minWidth: 0 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%' }}>
             <div style={{ backgroundColor: red, display: 'inline-flex', alignItems: 'center', padding: '4px 12px', borderRadius: 37, alignSelf: 'flex-start' }}>
-              <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 14, lineHeight: '20px', color: '#FFFFFF' }}>
+              <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 14, lineHeight: '20px', color: '#FFFFFF', ...props.categoryStyle }}>
                 {props.category ?? 'HEALTHCARE'}
               </span>
             </div>
-            <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: isMobile ? 24 : 32, lineHeight: isMobile ? '32px' : '36px', color: '#FFFFFF', margin: 0 }}>
+            <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: isMobile ? 24 : 32, lineHeight: isMobile ? '32px' : '36px', color: '#FFFFFF', margin: 0, ...props.headingStyle }}>
               {props.heading ?? 'Automating Home Care Operations for Unprecedented Efficiency.'}
             </h2>
-            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '24px', color: '#E1E0E0', margin: 0 }}>
+            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '24px', color: '#E1E0E0', margin: 0, ...props.bodyStyle }}>
               {props.body ?? 'Transformed high-volume operational workflows with RPA and Smart Rules, eliminating manual bottlenecks.'}
             </p>
           </div>
@@ -306,25 +323,38 @@ export function Card(props: CardProps) {
               <React.Fragment key={i}>
                 {i > 0 && !isMobile && <div style={{ width: 1, height: 60, backgroundColor: '#7C7C7C', flexShrink: 0 }} />}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flexShrink: 0, width: isMobile ? '100%' : undefined }}>
-                  <span style={{ fontFamily: serif, fontWeight: 600, fontSize: isMobile ? 28 : 32, lineHeight: '36px', color: red }}>{stat.value}</span>
-                  <span style={{ fontFamily: sans, fontWeight: 500, fontSize: isMobile ? 13 : 16, lineHeight: '24px', color: '#E1E0E0' }}>{stat.label}</span>
+                  <span style={{ fontFamily: serif, fontWeight: 600, fontSize: isMobile ? 28 : 32, lineHeight: '36px', color: red, ...props.statValueStyle }}>{stat.value}</span>
+                  <span style={{ fontFamily: sans, fontWeight: 500, fontSize: isMobile ? 13 : 16, lineHeight: '24px', color: '#E1E0E0', ...props.statLabelStyle }}>{stat.label}</span>
                 </div>
               </React.Fragment>
             ))}
           </div>
 
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-            <button onClick={props.onPrimary} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', minWidth: isMobile ? '100%' : 215, boxSizing: 'border-box' }}>
+            {props.primaryHref ? (
+              <a href={props.primaryHref} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', minWidth: isMobile ? '100%' : 215, boxSizing: 'border-box', textDecoration: 'none' }}>
+                <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>{props.primaryLabel ?? 'View All Case Study'}</span>
+                <img alt="" src={imgArrowForward} style={{ width: 24, height: 24, display: 'block' }} />
+              </a>
+            ) : (
+              <button onClick={props.onPrimary} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', minWidth: isMobile ? '100%' : 215, boxSizing: 'border-box' }}>
               <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>{props.primaryLabel ?? 'View All Case Study'}</span>
               <img alt="" src={imgArrowForward} style={{ width: 24, height: 24, display: 'block' }} />
-            </button>
-            <button onClick={props.onSecondary} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box' }}>
+              </button>
+            )}
+            {props.secondaryHref ? (
+              <a href={props.secondaryHref} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box', textDecoration: 'none' }}>
+                <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>{props.secondaryLabel ?? 'View All'}</span>
+              </a>
+            ) : (
+              <button onClick={props.onSecondary} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box' }}>
               <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>{props.secondaryLabel ?? 'View All'}</span>
-            </button>
+              </button>
+            )}
           </div>
         </div>
 
-        {!isMobile && !(isTablet && props.hideImageOnTablet) && (
+        {!isMobile && !(width < 1280 && props.hideImageOnTablet) && (
           <div style={{ height: 400, position: 'relative', flexShrink: 0, width: 400, overflow: 'hidden' }}>
             <img alt="" src={resolveImageSrc(props.image) ?? imgPhoto2Dark} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
           </div>
@@ -389,6 +419,7 @@ export function Card(props: CardProps) {
                 WebkitBoxOrient: 'vertical',
                 WebkitLineClamp: excerptLines,
                 overflowWrap: 'anywhere',
+                ...props.excerptStyle,
               }}
             >
               {props.excerpt ?? 'We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40%…'}
@@ -621,19 +652,27 @@ export function Card(props: CardProps) {
             <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 14, lineHeight: '20px', color: '#949494', margin: 0 }}>
               {props.tags ?? 'FINTECH • PLATFORM MODERNIZATION'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#383838', margin: 0 }}>
+            <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#383838', margin: 0, minHeight: 56, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 }}>
               {props.title ?? 'Architecting a High-Frequency Trading Engine for Global Markets'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#5C5C5C', margin: 0 }}>
+            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#5C5C5C', margin: 0, minHeight: 78, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, ...props.excerptStyle }}>
               {props.excerpt ?? 'We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40%…'}
             </p>
           </div>
 
-          <button onClick={props.onCta} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0 }}>
+          {props.href ? (
+            <a href={props.href} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0, textDecoration: 'none', boxSizing: 'border-box' }}>
+              <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red, whiteSpace: 'nowrap' }}>
+                {props.ctaLabel ?? 'See How We Work'}
+              </span>
+            </a>
+          ) : (
+            <button onClick={props.onCta} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0 }}>
             <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red, whiteSpace: 'nowrap' }}>
               {props.ctaLabel ?? 'See How We Work'}
             </span>
-          </button>
+            </button>
+          )}
         </div>
       </div>
     );
@@ -641,11 +680,24 @@ export function Card(props: CardProps) {
 
   // ── Light / Deliver ──────────────────────────────────────────────────────
   if (props.mode === 'light' && props.type === 'deliver') {
+    const Root = (props.href ? 'a' : 'div') as React.ElementType;
+
     return (
-      <div
+      <Root
+        href={props.href}
         className={props.className}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
+        onClick={props.href ? undefined : props.onArrow}
+        onKeyDown={(event: React.KeyboardEvent) => {
+          if (props.href || !props.onArrow) return;
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            props.onArrow();
+          }
+        }}
+        role={!props.href && props.onArrow ? 'button' : undefined}
+        tabIndex={!props.href && props.onArrow ? 0 : undefined}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -653,11 +705,12 @@ export function Card(props: CardProps) {
           backgroundColor: '#FFFFFF',
           width: '100%',
           boxSizing: 'border-box',
-          cursor: 'pointer',
+          cursor: props.href || props.onArrow ? 'pointer' : 'default',
           transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
           boxShadow: isHovered ? '0 8px 24px rgba(0,0,0,0.08)' : 'none',
           transition: 'transform 0.25s ease, box-shadow 0.25s ease',
           willChange: 'transform',
+          textDecoration: 'none',
           ...props.style,
         }}
       >
@@ -676,12 +729,21 @@ export function Card(props: CardProps) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end' }}>
-            <button onClick={props.onArrow} aria-label="View more" style={{ border: `1px solid ${red}`, borderRadius: 9999, backgroundColor: 'transparent', width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0, flexShrink: 0 }}>
+            <span
+              role={props.href ? undefined : 'button'}
+              tabIndex={props.href ? undefined : 0}
+              onClick={props.href ? undefined : (event) => {
+                event.stopPropagation();
+                props.onArrow?.();
+              }}
+              aria-label="View more"
+              style={{ border: `1px solid ${red}`, borderRadius: 9999, backgroundColor: 'transparent', width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0, flexShrink: 0 }}
+            >
               <img alt="" src={imgContainerSvg} style={{ width: 16, height: 16, display: 'block' }} />
-            </button>
+            </span>
           </div>
         </div>
-      </div>
+      </Root>
     );
   }
 

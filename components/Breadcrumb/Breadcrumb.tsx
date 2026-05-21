@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 // Design tokens
 const sans = '"General Sans", system-ui, -apple-system, sans-serif';
@@ -15,27 +15,27 @@ export interface BreadcrumbProps {
   style?: React.CSSProperties;
 }
 
-export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
+export function Breadcrumb({ items, className = "", style }: BreadcrumbProps) {
   return (
     <nav aria-label="Breadcrumb" className={className} style={style}>
       <ol
         style={{
-          display: 'flex',
-          alignItems: 'center',
+          display: "flex",
+          alignItems: "center",
           gap: 4,
-          listStyle: 'none',
+          listStyle: "none",
           margin: 0,
           padding: 0,
-          flexWrap: 'wrap',
+          flexWrap: "wrap",
         }}
       >
         {items.map((item, i) => {
-          const isLast   = i === items.length - 1;
+          const isLast = i === items.length - 1;
           const isActive = item.active ?? isLast;
 
           return (
             <React.Fragment key={i}>
-              <li style={{ display: 'flex', alignItems: 'center' }}>
+              <li style={{ display: "flex", alignItems: "center" }}>
                 {isActive ? (
                   /* Active state — Figma node 38:434: General Sans Semibold 14px #383838 */
                   <span
@@ -45,9 +45,10 @@ export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
                       fontFamily: sans,
                       fontWeight: 600,
                       fontSize: 14,
-                      lineHeight: '20px',
-                      color: '#383838',
-                      whiteSpace: 'nowrap',
+                      lineHeight: "20px",
+                      color: "#383838",
+                      whiteSpace: "nowrap",
+                      textDecoration: "none",
                     }}
                   >
                     {item.label}
@@ -56,7 +57,12 @@ export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
                   /* Default state — Figma node 38:454: General Sans Medium 14px #5C5C5C underline */
                   <div
                     data-node-id="38:449"
-                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
                   >
                     <a
                       href={item.href}
@@ -65,11 +71,11 @@ export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
                         fontFamily: sans,
                         fontWeight: 500,
                         fontSize: 14,
-                        lineHeight: '20px',
-                        color: '#5C5C5C',
-                        textDecoration: 'underline',
-                        textDecorationStyle: 'solid',
-                        whiteSpace: 'nowrap',
+                        lineHeight: "20px",
+                        color: "#5C5C5C",
+                        textDecoration: "none",
+                        textDecorationStyle: "solid",
+                        whiteSpace: "nowrap",
                       }}
                     >
                       {item.label}
@@ -81,9 +87,9 @@ export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
                       fontFamily: sans,
                       fontWeight: 500,
                       fontSize: 14,
-                      lineHeight: '20px',
-                      color: '#5C5C5C',
-                      whiteSpace: 'nowrap',
+                      lineHeight: "20px",
+                      color: "#5C5C5C",
+                      whiteSpace: "nowrap",
                     }}
                   >
                     {item.label}
@@ -96,7 +102,12 @@ export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
                 <li
                   aria-hidden="true"
                   data-node-id="38:451"
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    flexShrink: 0,
+                  }}
                 >
                   <span
                     data-node-id="38:452"
@@ -104,8 +115,8 @@ export function Breadcrumb({ items, className = '', style }: BreadcrumbProps) {
                       fontFamily: sans,
                       fontWeight: 500,
                       fontSize: 14,
-                      lineHeight: '20px',
-                      color: '#5C5C5C',
+                      lineHeight: "20px",
+                      color: "#5C5C5C",
                     }}
                   >
                     /

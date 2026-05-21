@@ -1,10 +1,12 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag }         from '../../components/Tag';
 import { Accordion }   from '../../components/Accordion';
 import { Testimonial } from '../../components/Testimonial';
 import { CTABanner }   from '../../components/CTABanner';
+import { TextInputField } from '../../components/TextInputField';
 import { FadeUp }      from '../../components/Animate/FadeUp';
 import { colors, fontFamily } from '../../ts/tokens';
 import { useBreakpoint } from '../../ts/breakpoints';
@@ -30,6 +32,24 @@ const serif = fontFamily.serif;
 const red   = colors.brand.primary;
 const dark  = colors.brand.black;
 const dark1 = colors.background.dark1;
+
+const functionOptions = [
+  'Marketing',
+  'Business Development',
+  'Software Development',
+  'Human Resources',
+  'Sales',
+  'IT Security',
+  'Design',
+  'Finance',
+].map((label) => ({ label, value: label }));
+
+const locationOptions = [
+  'Pune - India',
+  'Ludhiana - India',
+  'USA',
+  'UK',
+].map((label) => ({ label, value: label }));
 
 const accordionItems: AccordionItem[] = [
   {
@@ -102,7 +122,50 @@ const testimonials: Array<{ quote: string; name: string; title: string; color: '
 ];
 
 export default function Careers() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
+  const resumeInputRef = useRef<HTMLInputElement>(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [resumeSubmitted, setResumeSubmitted] = useState(false);
+  const [resumeForm, setResumeForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    function: '',
+    location: '',
+    resume: null as File | null,
+  });
+
+  useEffect(() => {
+    document.body.style.overflow = resumeOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [resumeOpen]);
+
+  const handleResumeSubmit = () => {
+    setResumeSubmitted(true);
+    const hasMissingValue = !resumeForm.name.trim()
+      || !resumeForm.email.trim()
+      || !resumeForm.phone.trim()
+      || !resumeForm.function
+      || !resumeForm.location
+      || !resumeForm.resume;
+
+    if (hasMissingValue) return;
+
+    console.log('Resume form submitted:', resumeForm);
+    setResumeOpen(false);
+    setResumeSubmitted(false);
+    setResumeForm({
+      name: '',
+      email: '',
+      phone: '',
+      function: '',
+      location: '',
+      resume: null,
+    });
+  };
 
   const px = {
     maxWidth: 1440,
@@ -124,7 +187,7 @@ export default function Careers() {
 
   return (
     <>
-      <main style={{ display: 'flex', flexDirection: 'column', gap: 80 }}>
+      <main style={{ display: 'flex', flexDirection: 'column', gap: 60 }}>
       {/* ── HERO ─────────────────────────────────────────────────────────────── */}
       <section style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
         <img
@@ -151,7 +214,11 @@ export default function Careers() {
             </div>
             <FadeUp delay={120}>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <button style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                style={{ display: 'flex', alignItems: 'center', gap: 8, height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF', textDecoration: 'none', boxSizing: 'border-box' }}
+              >
                 Send Us Your Resume
                 <img alt="" src={imgArrowForward} style={{ width: 24, height: 24 }} />
               </button>
@@ -344,12 +411,224 @@ export default function Careers() {
         body="Join our talent community to stay updated on future openings that match your skill set and interests."
         primaryCta="Join Us"
         secondaryCta="Contact Us"
+        onSecondary={() => router.push('/contact')}
         style={{ width: '100%', maxWidth: 'none' }}
       />
         </div>
       </section>
       </main>
-      <div style={{ height: 80 }} />
+      {resumeOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setResumeOpen(false);
+          }}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 9999,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: isMobile ? 16 : 24,
+            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
+          <div
+            style={{
+              width: isMobile ? 'calc(100vw - 32px)' : isTablet ? 'calc(100vw - 64px)' : 860,
+              maxWidth: isMobile ? '100%' : isTablet ? 720 : 860,
+              background: '#FFFFFF',
+              padding: isMobile ? '24px 18px' : isTablet ? '28px 24px' : '32px 28px',
+              boxSizing: 'border-box',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: isMobile ? 18 : 20,
+              boxShadow: '0 24px 64px rgba(0, 0, 0, 0.4)',
+              position: 'relative',
+              overflow: 'visible',
+            }}
+          >
+            <button
+              type="button"
+              aria-label="Close resume form"
+              onClick={() => setResumeOpen(false)}
+              style={{
+                position: 'absolute',
+                top: 16,
+                right: 16,
+                width: 32,
+                height: 32,
+                border: 'none',
+                background: 'transparent',
+                color: dark,
+                cursor: 'pointer',
+                fontSize: 24,
+                lineHeight: '32px',
+                padding: 0,
+              }}
+            >
+              ×
+            </button>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingRight: 32 }}>
+              <Tag label="JOIN OUR TEAM" />
+              <h2 style={{ fontFamily: serif, fontWeight: 600, fontSize: isMobile ? 24 : 30, lineHeight: isMobile ? '30px' : '36px', color: dark, margin: 0 }}>
+                Let's Connect
+              </h2>
+              <p style={{ fontFamily: sans, fontWeight: 500, fontSize: isMobile ? 14 : 16, lineHeight: isMobile ? '20px' : '24px', color: colors.text[700], margin: 0 }}>
+                Share your details and resume — we'll get back to you shortly.
+              </p>
+            </div>
+            <div style={{ width: 78.65, height: 3, backgroundColor: red, flexShrink: 0 }} />
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 12 : 14 }}>
+              <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 16 }}>
+                <TextInputField
+                  label="Your Name"
+                  placeholder="Jane Doe"
+                  required
+                  state={resumeSubmitted && !resumeForm.name.trim() ? 'Error' : 'Default'}
+                  errorMessage="Your name is required"
+                  value={resumeForm.name}
+                  onChange={(name) => setResumeForm((form) => ({ ...form, name }))}
+                />
+                <TextInputField
+                  label="Email"
+                  placeholder="jane@company.com"
+                  type="email"
+                  required
+                  state={resumeSubmitted && !resumeForm.email.trim() ? 'Error' : 'Default'}
+                  errorMessage="Email is required"
+                  value={resumeForm.email}
+                  onChange={(email) => setResumeForm((form) => ({ ...form, email }))}
+                />
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 16 }}>
+                <TextInputField
+                  label="Phone Number"
+                  placeholder="+1 (949) 000-0000"
+                  type="tel"
+                  required
+                  state={resumeSubmitted && !resumeForm.phone.trim() ? 'Error' : 'Default'}
+                  errorMessage="Phone number is required"
+                  value={resumeForm.phone}
+                  onChange={(phone) => setResumeForm((form) => ({ ...form, phone }))}
+                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%' }}>
+                  <TextInputField
+                    label="Function"
+                    placeholder="Select function"
+                    state="Dropdown"
+                    required
+                    options={functionOptions}
+                    selectedValue={resumeForm.function}
+                    onSelectChange={(value) => setResumeForm((form) => ({ ...form, function: value }))}
+                  />
+                  {resumeSubmitted && !resumeForm.function && (
+                    <span style={{ fontFamily: sans, fontSize: 12, lineHeight: '16px', color: red }}>
+                      Function is required
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 12 : 16 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%' }}>
+                  <TextInputField
+                    label="Location"
+                    placeholder="Select location"
+                    state="Dropdown"
+                    required
+                    options={locationOptions}
+                    selectedValue={resumeForm.location}
+                    onSelectChange={(value) => setResumeForm((form) => ({ ...form, location: value }))}
+                  />
+                  {resumeSubmitted && !resumeForm.location && (
+                    <span style={{ fontFamily: sans, fontSize: 12, lineHeight: '16px', color: red }}>
+                      Location is required
+                    </span>
+                  )}
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%', boxSizing: 'border-box' }}>
+                  <label style={{ fontFamily: sans, fontWeight: 600, fontSize: 14, lineHeight: '20px', color: resumeSubmitted && !resumeForm.resume ? red : dark }}>
+                    Resume<span style={{ color: red, marginLeft: 1 }}>*</span>
+                  </label>
+                  <input
+                    ref={resumeInputRef}
+                    type="file"
+                    accept=".pdf,.doc,.docx"
+                    onChange={(event) => {
+                      const file = event.target.files?.[0] ?? null;
+                      setResumeForm((form) => ({ ...form, resume: file }));
+                    }}
+                    style={{ display: 'none' }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => resumeInputRef.current?.click()}
+                    style={{
+                      height: 60,
+                      width: '100%',
+                      border: `1px solid ${red}`,
+                      background: '#FFFFFF',
+                      color: resumeForm.resume ? dark : red,
+                      fontFamily: sans,
+                      fontWeight: 600,
+                      fontSize: 16,
+                      lineHeight: '24px',
+                      padding: '0 16px',
+                      cursor: 'pointer',
+                      textAlign: 'left',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
+                      boxSizing: 'border-box',
+                    }}
+                  >
+                    {resumeForm.resume?.name ?? 'Upload Resume'}
+                  </button>
+                  {resumeSubmitted && !resumeForm.resume && (
+                    <span style={{ fontFamily: sans, fontSize: 12, lineHeight: '16px', color: red }}>
+                      Resume is required
+                    </span>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleResumeSubmit}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 8,
+                height: 52,
+                padding: '12px 24px',
+                backgroundColor: red,
+                border: 'none',
+                cursor: 'pointer',
+                fontFamily: sans,
+                fontWeight: 600,
+                fontSize: 16,
+                lineHeight: '24px',
+                color: '#FFFFFF',
+                alignSelf: isMobile ? 'stretch' : 'flex-end',
+              }}
+            >
+              Send Application
+              <img alt="" src={imgArrowForward} style={{ width: 22, height: 22 }} />
+            </button>
+          </div>
+        </div>
+      )}
+      <div style={{ height: 60 }} />
     </>
   );
 }

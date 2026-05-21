@@ -1,0 +1,153 @@
+# ============================================================
+# Azure CI/ CD Pipeline — Technossus Website V2 → Static Web Apps
+# Next.js 14 static export (out/) → zip → deploy to Production
+#
+# Register this file as a separate pipeline in Azure DevOps.
+#
+# Pre-requisites:
+#   • Variable group: vg-webv2-prod
+#       AZURE-SWA-DEPLOYMENT-TOKEN  (secret — SWA deployment token)
+#   • Environment "WebV2-Production"  (optional approval gate)
+#
+# Azure Portal (required once):
+#   Static Web App → Settings → Production branch → main
+#
+# Branch behaviour:
+#   • Push to main  → build, then wait for manual approval, then deploy
+#   • PR to main    → build only (no deploy)
+#
+# Optional pipeline variable (semicolon-separated emails for approval email):
+#   DEPLOY_APPROVERS  e.g. devops@technossus.com;lead@technossus.com
+# ============================================================
+ 
+trigger:
+  branches:
+    include:
+      - main
+ 
+pr:
+  branches:
+    include:
+      - main
+ 
+pool:
+  vmImage: ubuntu-latest
+ 
+variables:
+  - group: vg-webv2-prod
+  - name: NODE_VERSION
+    value: '20.x'
+  - name: DEPLOY_BRANCH
+    value: 'refs/heads/main'
+  # Must match Production branch in Azure Portal (SWA → Settings)
+  - name: SWA_PRODUCTION_BRANCH
+    value: 'main'
+ 
+stages:
+  - stage: Build
+    displayName: '1 · Static export'
+    jobs:
+      - job: StaticExport
+        displayName: 'next build → out/ → zip'
+        steps:
+          - checkout: self
+ 
+          - task: NodeTool@0
+            displayName: 'Install Node.js $(NODE_VERSION)'
+            inputs:
+              versionSpec: $(NODE_VERSION)
+ 
+          - script: npm ci --prefer-offline
+            displayName: 'Install dependencies'
+ 
+          - script: npm run build
+            displayName: 'Next.js static export'
+            env:
+              NODE_ENV: production
+ 
+          - script: |
+              set -euo pipefail
+              if [ ! -f out/index.html ]; then
+                echo "##vso[task.logissue type=error]Static export failed — out/index.html not found. Ensure next.config.mjs has output: export."
+                exit 1
+              fi
+              echo "Static export OK — $(find out -type f | wc -l | tr -d ' ') files in out/"
+            displayName: 'Verify out/ exists'
+ 
+          - script: |
+              set -euo pipefail
+              STAGE="$(Build.ArtifactStagingDirectory)/site"
+              mkdir -p "$STAGE"
+              cp -r out/. "$STAGE/"
+              if [ -f staticwebapp.config.json ]; then
+                cp staticwebapp.config.json "$STAGE/staticwebapp.config.json"
+              fi
+            displayName: 'Stage site (out/ + staticwebapp.config.json)'
+ 
+          - task: ArchiveFiles@2
+            displayName: 'Zip static site'
+            inputs:
+              rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/site'
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: '$(Build.ArtifactStagingDirectory)/static-site.zip'
+              replaceExistingArchive: true
+ 
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish static-site artifact'
+            inputs:
+              targetPath: '$(Build.ArtifactStagingDirectory)/static-site.zip'
+              artifact: static-site
+              publishLocation: pipeline
+ 
+  - stage: Deploy_Production
+    displayName: '2 · Deploy → SWA Production'
+    dependsOn: Build
+    condition: and(
+        succeeded(),
+        ne(variables['Build.Reason'], 'PullRequest'),
+        eq(variables['Build.SourceBranch'], variables['DEPLOY_BRANCH'])
+      )
+    jobs:
+      - deployment: SWA_Production
+        displayName: 'SWA Production slot'
+        environment: 'WebV2-Production'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: none
+ 
+                - download: current
+                  artifact: static-site
+ 
+                - task: ExtractFiles@1
+                  displayName: 'Extract static-site.zip'
+                  inputs:
+                    archiveFilePatterns: '$(Pipeline.Workspace)/static-site/static-site.zip'
+                    destinationFolder: '$(Agent.TempDirectory)/swa-site'
+                    cleanDestinationFolder: true
+ 
+                - script: |
+                    set -euo pipefail
+                    test -f "$(Agent.TempDirectory)/swa-site/index.html"
+                    echo "Deploying to SWA Production slot (branch: $(SWA_PRODUCTION_BRANCH))"
+                  displayName: 'Verify extracted site'
+ 
+                - task: NodeTool@0
+                  displayName: 'Install Node.js (SWA CLI)'
+                  inputs:
+                    versionSpec: $(NODE_VERSION)
+ 
+                - script: |
+                    set -euo pipefail
+                    npm install -g @azure/static-web-apps-cli
+                    swa deploy "$(Agent.TempDirectory)/swa-site" \
+                      --deployment-token "$SWA_DEPLOYMENT_TOKEN" \
+                      --env production \
+                      --no-use-keychain
+                  displayName: 'SWA Production upload (swa deploy --env production)'
+                  env:
+                    SWA_DEPLOYMENT_TOKEN: $(AZURE-SWA-DEPLOYMENT-TOKEN)
+                    GITHUB_REF: $(Build.SourceBranch)
+                    GITHUB_SHA: $(Build.SourceVersion)

@@ -67,7 +67,20 @@ export function Leader({
       {/* Body */}
       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', padding: 24, width: '100%', boxSizing: 'border-box' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'flex-start', width: '100%' }}>
-          <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 13, lineHeight: '20px', color: '#949494', margin: 0, width: '100%' }}>
+          <p style={{
+            fontFamily: sans,
+            fontWeight: 600,
+            fontSize: 13,
+            lineHeight: '20px',
+            color: '#949494',
+            margin: 0,
+            width: '100%',
+            minHeight: 40,
+            display: '-webkit-box',
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: 'vertical',
+            overflow: 'hidden',
+          }}>
             {role}
           </p>
           <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 22, lineHeight: '30px', color: isActive ? red : '#383838', margin: 0, width: '100%', transition: 'color 0.2s ease' }}>

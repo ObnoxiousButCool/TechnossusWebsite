@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { Tag }         from '../../components/Tag';
 import { Leader }      from '../../components/Leader';
 import { Testimonial } from '../../components/Testimonial';
@@ -71,6 +72,7 @@ const testimonials: Array<{ quote: string; name: string; title: string; color: '
 ];
 
 export default function AboutUs() {
+  const router = useRouter();
   const { isMobile, isTablet } = useBreakpoint();
   const isCompact = isMobile || isTablet;
 
@@ -135,7 +137,7 @@ export default function AboutUs() {
 
       {/* ── OUR MISSION ──────────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 24, padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 96px 0px 96px' }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 24, padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '60px 96px 0px 96px' }}>
           <FadeUp duration={500}><Tag label="OUR MISSION" /></FadeUp>
           <div style={{ position: 'relative', backgroundColor: dark1, padding: isMobile ? '32px 20px' : isTablet ? '40px 32px' : 56, display: 'flex', flexDirection: 'column', gap: 36, overflow: 'hidden' }}>
             <div style={{ position: 'absolute', top: 0, left: 0, width: 118, height: 10, background: red, pointerEvents: 'none' }} />
@@ -175,7 +177,7 @@ export default function AboutUs() {
 
       {/* ── EXECUTIVE LEADERSHIP ─────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 36,  padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 96px 0px 96px' }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 36,  padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '60px 96px 0px 96px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FadeUp duration={500}><Tag label="EXECUTIVE LEADERSHIP" /></FadeUp>
             <FadeUp>
@@ -201,7 +203,7 @@ export default function AboutUs() {
 
       {/* ── OUR HISTORY ──────────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 16, padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '80px 96px 0px 96px' }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 16, padding: isMobile ? '48px 16px' : isTablet ? '60px 32px' : '60px 96px 0px 96px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FadeUp duration={500}><Tag label="OUR HISTORY" /></FadeUp>
             <FadeUp>
@@ -223,7 +225,7 @@ export default function AboutUs() {
 
       {/* ── TESTIMONIALS ─────────────────────────────────────────────────────── */}
       <section>
-        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 48 }}>
+        <div style={{ ...px, display: 'flex', flexDirection: 'column', gap: 48, paddingTop: isMobile ? 48 : 80 , paddingBottom: isMobile ? 48 : 80 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <FadeUp duration={500}><Tag label="TESTIMONIALS" /></FadeUp>
             <FadeUp>
@@ -259,15 +261,16 @@ export default function AboutUs() {
           <CTABanner
             size="large"
             label="LET'S WORK ON IT TOGETHER"
-            heading="Ready to accelerate your digital & AI journey?"
+            heading="Ready to accelerate your digital & AI journey ?"
             body="Whether you're modernizing systems, building a new product, or scaling engineering, we're ready to collaborate."
-            primaryCta="Schedule a Strategy Session →"
+            primaryCta="Schedule a Strategy Session"
             secondaryCta="Contact Us"
+            onSecondary={() => router.push('/contact')}
             style={{ width: '100%', maxWidth: 'none' }}
           />
         </div>
       </section>
-      <div style={{ height: isMobile ? 48 : 80 }} />
+      <div style={{ height: isMobile ? 48 : 60 }} />
     </>
   );
 }

@@ -13,9 +13,15 @@ import { FadeUp } from "../../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../../ts/breakpoints";
 import type { AccordionItem } from "../../../components/Accordion";
 import { resolveImageSrc } from "../../../ts/imageSrc";
+import { ServiceClientLogoGallery } from "../../components/ServiceClientLogoGallery";
 import { getContactFormTopicForRoute } from "../../../components/CTABanner/contactFormTopics";
 import imgHero from "../../../assets/Website_Images/Services/Data Intelligence.png";
-import imgCollaborators from "../../../assets/Website_images 2/Logo.png";
+import logoAdaptHealth from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/AdaptHealth.png";
+import logoBioRad from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/Bio-Rad.png";
+import logoCommonSpirit from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/CommonSpirit.png";
+import logoGEHealthCare from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/GE HealthCare 1.png";
+import logoToyota from "../../../assets/Website_Images/Services/Client Logos/Data Intelligence/Toyota.png";
+import { stat } from "fs";
 
 const imgCardPhoto = "/assets/fbbad1d37f7a4e076de4d16631dc6863c6c4444a.png";
 
@@ -23,6 +29,14 @@ const sans = '"General Sans", system-ui, -apple-system, sans-serif';
 const serif = '"Roboto Serif", Georgia, serif';
 const red = "#ED2939";
 const dark1 = "#1B1B1B";
+
+const dataIntelligenceLogos = [
+  { src: logoToyota, alt: "Toyota" },
+  { src: logoGEHealthCare, alt: "GE HealthCare" },
+  { src: logoCommonSpirit, alt: "CommonSpirit" },
+  { src: logoBioRad, alt: "Bio-Rad" },
+  { src: logoAdaptHealth, alt: "AdaptHealth" },
+];
 
 const CornerTL = () => (
   <>
@@ -88,10 +102,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "CONVERSATIONAL ANALYTICS",
-      heading: "Speak to Your Data",
+      heading: "From Data Requests to Instant Insights",
       body: [
-        "Your leadership team asks a question and gets an answer in seconds — from your own data, in plain language. No SQL. No ticket to the BI team. Your analysts stop fielding repetitive requests and focus on the strategic analysis that influences decisions. Contextual business stories, not just charts.",
-        "Organizations implementing conversational analytics report 60–70% reduction in ad-hoc requests — freeing data teams for higher-value work.",
+        "Your leadership team asks a question and gets an answer in seconds, from your own data, in plain language. No SQL. No ticket to the BI team. Your analysts stop fielding repetitive requests and focus on the strategic analysis that influences decisions. Contextual business stories, not just charts.",
+        "Organizations implementing conversational analytics report 60–70% reduction in ad-hoc requests, freeing data teams for higher-value work.",
       ],
     },
   },
@@ -101,9 +115,9 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "DATA ENGINEERING & MODERNIZATION",
-      heading: "Your Data Team on the Work That Matters",
+      heading: "Free Your Engineers for Higher-Value Work",
       body: [
-        "Your data engineers spend 80% of their time on pipeline maintenance, ingestion troubleshooting, and ETL debugging. We help automate the plumbing — AI extracts semantic meaning from existing SQL and ETL logic, automates ingestion, and modernizes legacy pipelines — so your team focuses on architecture, modeling, and the analysis that creates value.",
+        "Your data engineers spend 80% of their time on pipeline maintenance, ingestion troubleshooting, and ETL debugging. We help automate the plumbing, AI extracts semantic meaning from existing SQL and ETL logic, automates ingestion, and modernizes legacy pipelines, so your team focuses on architecture, modeling, and the analysis that creates value.",
         "AI-automated data engineering reduces pipeline development time by 40–60%, shifting your most expensive talent from maintenance to innovation.",
       ],
     },
@@ -114,10 +128,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "DATA GOVERNANCE & COMPLIANCE",
-      heading: "Trust Your Data Enough to Bet On It",
+      heading: "From Manual Governance to Continuous Control",
       body: [
-        "Your governance program can't keep pace with your data. Classification is manual, lineage is incomplete, and quality rules are always six months behind. We help your team deploy governance that runs continuously — AI classifies data, enriches metadata with business context, and auto-applies governance rules — eliminating the heavy manual configuration that makes most governance programs fail.",
-        "Automated governance closes the gap between data growth and compliance coverage — critical for regulated industries where audit readiness isn't optional.",
+        "Your governance program can't keep pace with your data. Classification is manual, lineage is incomplete, and quality rules are always six months behind. We help your team deploy governance that runs continuously, AI classifies data, enriches metadata with business context, and auto-applies governance rules, eliminating the heavy manual configuration that makes most governance programs fail.",
+        "Automated governance closes the gap between data growth and compliance coverage, critical for regulated industries where audit readiness isn't optional.",
       ],
     },
   },
@@ -127,9 +141,9 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "PREDICTIVE INTELLIGENCE",
-      heading: "Know What's Coming, Not Just What Happened",
+      heading: "From Dashboards to Decision Intelligence",
       body: [
-        "Shift your team from dashboards that explain last quarter to intelligence that predicts next quarter — and recommends what to do about it. Predictive models trained on your data, validated by your domain experts, and owned by your team: demand forecasting, churn prediction, revenue projection, risk scoring, anomaly detection.",
+        "Shift your team from dashboards that explain last quarter to intelligence that predicts next quarter, and recommends what to do about it. Predictive models trained on your data, validated by your domain experts, and owned by your team: demand forecasting, churn prediction, revenue projection, risk scoring, anomaly detection.",
         "Companies using AI-driven forecasting outperform peers by 10–20% on key financial metrics. Predictive analytics has moved from advantage to necessity.",
       ],
     },
@@ -140,9 +154,9 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "UNSTRUCTURED DATA",
-      heading: "Unlock the 80% You Haven't Been Able to Touch",
+      heading: "From Hidden Data to Business Intelligence",
       body: [
-        "The vast majority of your enterprise data sits in documents, emails, call transcripts, PDFs, and images — invisible to traditional analytics. We help your team unlock it: sentiment analysis on customer calls, automated contract analysis, medical record intelligence, claims processing your analysts can query and explore.",
+        "The vast majority of your enterprise data sits in documents, emails, call transcripts, PDFs, and images, invisible to traditional analytics. We help your team unlock it: sentiment analysis on customer calls, automated contract analysis, medical record intelligence, claims processing your analysts can query and explore.",
         "What was cost-prohibitive is now achievable in weeks. The economics of unlocking unstructured data have changed by an order of magnitude.",
       ],
     },
@@ -153,10 +167,10 @@ const accordionItems: AccordionItem[] = [
     content: {
       type: "detail",
       serviceLabel: "DATA PLATFORM OPTIMIZATION",
-      heading: "Make the Investment You Already Made Actually Work",
+      heading: "Turn Your Data Platform Into Business Value",
       body: [
-        "You bought the platform. You migrated the data. You hired the engineers. But your leadership still isn't getting the insights they were promised. We work with your team to bridge the gap — connecting your existing infrastructure to the decisions that matter, surfacing insights already hiding in your data, and turning your data platform from a cost center into a competitive advantage your leadership can see and measure.",
-        "Most enterprises extract business decisions from less than 40% of their data platform's capacity. The rest sits idle — paid for, but not connected to outcomes.",
+        "You bought the platform. You migrated the data. You hired the engineers. But your leadership still isn't getting the insights they were promised. We work with your team to bridge the gap, connecting your existing infrastructure to the decisions that matter, surfacing insights already hiding in your data, and turning your data platform from a cost center into a competitive advantage your leadership can see and measure.",
+        "Most enterprises extract business decisions from less than 40% of their data platform's capacity. The rest sits idle, paid for, but not connected to outcomes.",
       ],
     },
   },
@@ -165,7 +179,7 @@ const accordionItems: AccordionItem[] = [
 const howCards = [
   {
     title: "Your data team stays in the driver's seat.",
-    body: "We augment your analysts' and engineers' capacity — we don't replace their expertise. They own the data strategy, the governance decisions, and the roadmap.",
+    body: "We augment your analysts' and engineers' capacity, we don't replace their expertise. They own the data strategy, the governance decisions, and the roadmap.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -195,7 +209,7 @@ const howCards = [
   },
   {
     title: "Knowledge transfers as we build.",
-    body: "Every practice we introduce — from conversational analytics to automated governance — becomes your team's capability, not a dependency on us.",
+    body: "Every practice we introduce, from conversational analytics to automated governance, becomes your team's capability, not a dependency on us.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -230,7 +244,7 @@ const howCards = [
   },
   {
     title: "We work within your governance.",
-    body: "Your compliance requirements, your data classification rules, your access controls. We don't ask you to bend your policies — we build within them.",
+    body: "Your compliance requirements, your data classification rules, your access controls. We don't ask you to bend your policies, we build within them.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -292,22 +306,28 @@ const howCards = [
 
 const proofCards = [
   {
-    tags: "MDXHEALTH • DATA UNIFICATION",
-    title: "From Fragmented Data to Predictive, Decision-Ready Insights",
+    tags: " Intelligent Healthcare Analytics",
+    title: "From Fragmented Data to Predictive Insights",
     excerpt:
-      "We unified MDxHealth's scattered data ecosystem to create a governed, single source of truth across clinical, operational, and financial workflows. Advanced predictive analytics enabled proactive decision-making, improving visibility into outcomes, risks, and performance trends.",
+      "We unified a fragmented healthcare data ecosystem to create a governed, single source of truth across clinical, operational, and financial workflows.",
+    stat: "60% reduction in reporting TAT.",
+    stat2: "35% improvement in forecasting accuracy.",
   },
   {
-    tags: "CAREPREDICTOR • HEALTHCARE ANALYTICS",
+    tags: "Risk Intelligence • Proactive Care",
     title: "CarePredictor Helps Turn Care Signals Into Earlier Action",
     excerpt:
-      "Technossus supported CarePredictor in strengthening a healthcare platform that uses data-driven insights to help care teams identify risks sooner and respond with more confidence. The work focused on improving reliability, usability, and decision support so technology could better serve the people delivering care.",
+      "We helped strengthen a healthcare platform that uses data-driven insights to enable care teams to identify risks earlier and respond with greater confidence.",
+    stat: "40% reduction in care response delays.",
+    stat2: "30% increase in care team efficiency.",
   },
   {
-    tags: "JUPITER HOSPITAL • RECEIVABLES",
+    tags: " Revenue Cycle Visibility • DSO Control",
     title: "Improving Receivables Visibility & DSO Control",
     excerpt:
-      "Jupiter Hospital lacked a consolidated, drill-down view of receivables and DSO across group, hospital, and account levels, limiting timely decision-making. Manual processes and absence of mapping to sales and account teams made it difficult to track performance against targets and take corrective actions.",
+      "A leading healthcare provider lacked a consolidated, drill-down view of receivables and DSO across group, hospital, account levels, limiting timely decision-making.",
+    stat: "50% reduction in reporting cycles.",
+    stat2: "Improved DSO tracking visibility.",
   },
 ];
 
@@ -315,7 +335,7 @@ const painCards = [
   {
     heading:
       "You're sitting on years of data but your team still makes decisions on gut feel.",
-    body: "Because getting to the insight takes too long. The data is there — the path to it isn't.",
+    body: "Because getting to the insight takes too long. The data is there, the path to it isn't.",
   },
   {
     heading:
@@ -362,7 +382,7 @@ export default function DataIntelligence() {
   const inner = {
     maxWidth: 1440,
     margin: "0 auto",
-    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "80px 80px",
+    padding: isMobile ? "48px 16px" : isTablet ? "60px 32px" : "60px 80px",
   };
   const d1 = (color?: string): React.CSSProperties => ({
     fontFamily: serif,
@@ -415,7 +435,7 @@ export default function DataIntelligence() {
           <Breadcrumb
             items={[
               { label: "Home", href: "/" },
-              { label: "Service Offerings", href: "/services" },
+              { label: "Services" },
               { label: "Data Intelligence & Analytics", active: true },
             ]}
           />
@@ -423,7 +443,7 @@ export default function DataIntelligence() {
             style={{
               display: "flex",
               flexDirection: stackHero ? "column" : "row",
-              alignItems: stackHero ? "flex-start" : "center",
+              alignItems: stackHero ? "flex-start" : "flex-start",
               gap: isMobile ? 32 : 60,
               marginTop: 40,
             }}
@@ -435,22 +455,9 @@ export default function DataIntelligence() {
                 width: stackHero ? "100%" : undefined,
                 display: "flex",
                 flexDirection: "column",
-                gap: 32,
+                gap: 16,
               }}
             >
-              <p
-                style={{
-                  fontFamily: sans,
-                  fontWeight: 600,
-                  fontSize: 13,
-                  letterSpacing: ".12em",
-                  textTransform: "uppercase",
-                  color: "#ADADAD",
-                  margin: 0,
-                }}
-              >
-                {"Data Intelligence & Analytics"}
-              </p>
               <FadeUp>
                 <h1 style={d1()}>
                   Your data is talking.{" "}
@@ -473,12 +480,19 @@ export default function DataIntelligence() {
                   Decisions still take weeks because data lives in silos,
                   reports look backward, and by the time the analysis arrives,
                   the market has moved. We work with your team to close the gap
-                  between data collected and decision made — from months to
+                  between data collected and decision made, from months to
                   minutes.
                 </p>
               </FadeUp>
               <FadeUp delay={120}>
-                <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 16,
+                    flexWrap: "wrap",
+                    marginTop: 44,
+                  }}
+                >
                   <Button
                     variant="primary"
                     label="Show us the problem"
@@ -487,7 +501,7 @@ export default function DataIntelligence() {
                   <Button
                     variant="secondary"
                     label="See How We Work"
-                    href="#"
+                    href="/case-studies"
                   />
                 </div>
               </FadeUp>
@@ -536,34 +550,7 @@ export default function DataIntelligence() {
             gap: 16,
           }}
         >
-          <p
-            style={{
-              fontFamily: sans,
-              fontSize: 16,
-              fontWeight: 500,
-              color: "#949494",
-              textAlign: "center",
-              lineHeight: "24px",
-              margin: 0,
-            }}
-          >
-            Trusted By
-          </p>
-          <div
-            style={{ width: "100%", display: "flex", justifyContent: "center" }}
-          >
-            <Image
-              src={imgCollaborators}
-              alt="Our collaborators"
-              sizes={isMobile || isTablet ? "100vw" : "860px"}
-              style={{
-                display: "block",
-                width: "100%",
-                maxWidth: isMobile ? "100%" : isTablet ? "100%" : 860,
-                height: "auto",
-              }}
-            />
-          </div>
+          <ServiceClientLogoGallery logos={dataIntelligenceLogos} />
         </div>
       </section>
       <div style={{ height: isMobile ? 40 : 60 }} />
@@ -626,7 +613,7 @@ export default function DataIntelligence() {
                   }}
                 >
                   {[
-                    "AI is what caused the collapse. Pipeline maintenance, report generation, SQL writing, metadata cataloging — the plumbing that once consumed 80% of your data team's time — can now be automated. The work that can't be automated is the work that matters most: which decision to make, when to make it, and how to make it trustworthy enough to stake the business on.",
+                    "AI is what caused the collapse. Pipeline maintenance, report generation, SQL writing, metadata cataloging, the plumbing that once consumed 80% of your data team's time, can now be automated. The work that can't be automated is the work that matters most: which decision to make, when to make it, and how to make it trustworthy enough to stake the business on.",
                     "You may have already invested in a modern data platform. The real work now is in the distance between what your platform can do and what your people are equipped to ask of it. We work alongside your team to close that distance, transferring capability as we deliver.",
                   ].map((p, i) => (
                     <p
@@ -662,7 +649,7 @@ export default function DataIntelligence() {
                   },
                   {
                     num: "80/20",
-                    desc: "Data teams spend 80% on plumbing, 20% on insight — we flip that ratio.",
+                    desc: "Data teams spend 80% on plumbing, 20% on insight, we flip that ratio.",
                   },
                   {
                     num: "60–70%",
@@ -753,7 +740,7 @@ export default function DataIntelligence() {
                 }}
               >
                 {[
-                  "We work embedded with your data team — transferring capability as we deliver. When the engagement ends, your analysts and engineers own the platform, understand the architecture, and can extend it without us.",
+                  "We work embedded with your data team, transferring capability as we deliver. When the engagement ends, your analysts and engineers own the platform, understand the architecture, and can extend it without us.",
                   "We know that new data capabilities create as many questions as answers for your team. Our approach is designed to bring your people along, not leave them behind. That's how we've maintained 90%+ client retention.",
                 ].map((p, i) => (
                   <p
@@ -939,11 +926,32 @@ export default function DataIntelligence() {
                         fontSize: isMobile ? 14 : 16,
                         lineHeight: 1.6,
                         color: "#E1E0E0",
-                        flex: 1,
                         margin: 0,
                       }}
                     >
                       {card.excerpt}
+                    </p>
+                    <p
+                      style={{
+                        fontFamily: "General Sans",
+                        fontSize: isMobile ? 14 : 16,
+                        lineHeight: 1.6,
+                        color: "#E1E0E0",
+                        margin: 0,
+                      }}
+                    >
+                      {card.stat}
+                    </p>
+                    <p
+                      style={{
+                        fontFamily: "General Sans",
+                        fontSize: isMobile ? 14 : 16,
+                        lineHeight: 1.6,
+                        color: "#E1E0E0",
+                        margin: 0,
+                      }}
+                    >
+                      {card.stat2}
                     </p>
                     <Button
                       variant="secondary"
@@ -966,9 +974,9 @@ export default function DataIntelligence() {
       </div>
       <section style={{ background: "#fff" }}>
         <div style={inner}>
-          <Tag label="SOUND FAMILIAR" />
+          <Tag label="SOUND FAMILIAR ?" />
           <h2 style={{ ...d3("#1E1E1E"), marginTop: 16 }}>
-            Sound <span style={{ color: red }}>Familiar?</span>
+            IS THIS <span style={{ color: red }}>YOU?</span>
           </h2>
           <p
             style={{
@@ -978,8 +986,8 @@ export default function DataIntelligence() {
               marginTop: 12,
             }}
           >
-            These aren't hypotheticals. They're the conversations we have most
-            often.
+            This is for organizations who recognize themselves in these
+            situations.
           </p>
           <div
             style={{
@@ -997,7 +1005,7 @@ export default function DataIntelligence() {
                   padding: isMobile ? "24px 20px" : "32px 28px",
                   display: "flex",
                   flexDirection: "column",
-                  gap: 16,
+                  gap: 8,
                 }}
               >
                 <h3
@@ -1012,7 +1020,14 @@ export default function DataIntelligence() {
                 >
                   {card.heading}
                 </h3>
-                <div style={{ height: 2, background: red, width: "100%" }} />
+                <div
+                  style={{
+                    height: 2,
+                    background: red,
+                    width: "100%",
+                    marginBottom: 8,
+                  }}
+                />
                 <p
                   style={{
                     fontFamily: sans,
@@ -1032,7 +1047,7 @@ export default function DataIntelligence() {
       </section>
       <div
         style={{
-          maxWidth: 1280,
+          maxWidth: 1440,
           margin: "0 auto",
           padding: isMobile ? "0 16px" : isTablet ? "0 32px" : "0 80px",
         }}
@@ -1041,10 +1056,10 @@ export default function DataIntelligence() {
           size="large"
           label="LET'S WORK ON IT TOGETHER"
           heading="Bring us your toughest data problem."
-          body="No six-month proposal. No 200-slide deck. Working intelligence, built with your team — and your data team will be stronger for the experience."
-          primaryCta="Bring us your problem →"
+          body="We'll spend two days with your team , at no cost , understanding the challenge, evaluating the landscape, and coming back within a week with a concrete approach. No 50-page proposal. No six-month roadmap. A real solution to a real problem."
+          primaryCta="Bring us your problem"
           secondaryCta="Explore Solution"
-          secondaryHref="/contact"
+          secondaryHref="/case-studies"
           style={{ width: "100%", margin: 0 }}
         />
       </div>
