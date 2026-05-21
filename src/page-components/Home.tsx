@@ -10,6 +10,7 @@ import { Testimonial } from "../../components/Testimonial";
 import { CTABanner } from "../../components/CTABanner";
 import { Button } from "../../components/Button";
 import { Card } from "../../components/Card";
+import { SearchBar } from "../../components/SearchBar";
 import { FadeUp } from "../../components/Animate/FadeUp";
 import { useBreakpoint } from "../../ts/breakpoints";
 import {
@@ -43,9 +44,6 @@ const dark2 = "#1E1E1E";
 // Hero
 const imgHeroBg = "/assets/cf9c112d09fc9f6437fa76b0e30e6382f36dc276.png";
 
-// Search bar icons
-const imgSearchAiStar = "/assets/1396fbe0e7d98149afea22065d702750dbf4a387.svg";
-const imgSearchSend = "/assets/d884bbc847b6fe02ec374e4281caa99cdfc0977c.svg";
 const imgArrowForward = "/assets/5ab4759937e9a9e8b7e9cb731f7784df694959c0.svg";
 
 // Stats section — globe composition
@@ -341,6 +339,7 @@ export default function Home() {
   });
   const [selectedHeroIndex, setSelectedHeroIndex] = React.useState(0);
   const [isHeroDragging, setIsHeroDragging] = React.useState(false);
+  const [homeSearchQuery, setHomeSearchQuery] = React.useState("");
   const heroAutoplayRef = React.useRef<ReturnType<typeof setInterval> | null>(
     null,
   );
@@ -647,7 +646,7 @@ export default function Home() {
                 ? "24px 20px"
                 : isTablet
                   ? "24px 32px"
-                  : "32px 24px",
+                  : "32px 0",
               display: "flex",
               flexDirection: "column",
               gap: 24,
@@ -659,7 +658,7 @@ export default function Home() {
                 maxWidth: 1440,
                 margin: "0 auto",
                 width: "100%",
-                padding: isMobile ? 0 : isTablet ? 0 : "0 56px",
+                padding: isMobile ? 0 : isTablet ? 0 : "0 98px",
                 boxSizing: "border-box",
                 display: "flex",
                 flexDirection: "column",
@@ -667,94 +666,16 @@ export default function Home() {
               }}
             >
               {/* AI Search bar */}
-              <div
+              <SearchBar
+                value={homeSearchQuery}
+                onChange={setHomeSearchQuery}
+                onSubmit={(value) => openChatBot(value)}
                 style={{
-                  background: "#fff",
                   height: isMobile ? 48 : 65,
                   minHeight: isMobile ? 48 : 65,
-                  borderRadius: 9999,
-                  border: "1px solid #F5F5F5",
-                  boxShadow: "0px 1px 2px 0px rgba(0,0,0,0.05)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: 12,
                   padding: isMobile ? "0 10px 0 14px" : "0 17px 0 25px",
-                  boxSizing: "border-box",
-                  cursor: "text",
                 }}
-              >
-                <button
-                  type="button"
-                  aria-label="Open chatbot"
-                  onClick={() => openChatBot("")}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 12,
-                    width: "100%",
-                    height: "100%",
-                    padding: 0,
-                    border: "none",
-                    background: "transparent",
-                    cursor: "text",
-                    minWidth: 0,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 8,
-                      minWidth: 0,
-                    }}
-                  >
-                    <Image
-                      src={imgSearchAiStar}
-                      alt=""
-                      width={20}
-                      height={20}
-                      style={{ flexShrink: 0 }}
-                    />
-                    <span
-                      style={{
-                        fontFamily: sans,
-                        fontSize: isMobile ? 13 : 16,
-                        fontWeight: 500,
-                        color: "#949494",
-                        lineHeight: isMobile ? "18px" : "24px",
-                        overflow: isMobile || isTablet ? "hidden" : undefined,
-                        textOverflow:
-                          isMobile || isTablet ? "ellipsis" : undefined,
-                        whiteSpace: isMobile || isTablet ? "nowrap" : undefined,
-                        overflowWrap:
-                          isMobile || isTablet ? undefined : "anywhere",
-                      }}
-                    >
-                      Ask about services, industries, solutions, or case studies
-                    </span>
-                  </div>
-                  <div
-                    style={{
-                      background: dark2,
-                      borderRadius: 22,
-                      padding: isMobile ? 6 : 8,
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      flexShrink: 0,
-                    }}
-                  >
-                    <Image
-                      src={imgSearchSend}
-                      alt="Send"
-                      width={isMobile ? 20 : 24}
-                      height={isMobile ? 20 : 24}
-                    />
-                  </div>
-                </button>
-              </div>
+              />
 
               {/* Quick picks */}
               <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
