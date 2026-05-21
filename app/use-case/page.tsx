@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import UseCase from '../../src/page-components/use-case/UseCase';
+import UseCase from '../../src/page-components/accelerators use-case/Intelligent Processing Engine Use Case';
 
 export const metadata: Metadata = {
   title: 'BillSage AI: Enterprise Financial Intelligence Platform',

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import InsightsDetail from '../../src/page-components/insights-detail/InsightsDetail';
+import InsightsDetail from '../../src/page-components/insights/InsightsDetail';
 
 export const metadata: Metadata = {
   title: 'The AI Middleware Revolution in BFSI | Insights',

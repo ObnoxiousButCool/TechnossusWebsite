@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Accelerator from '../../src/page-components/accelerator/Accelerator';
+import Accelerator from '../../src/page-components/accelerators/Intelligent Processing Engine';
 
 export const metadata: Metadata = {
   title: 'Intelligent Processing Engine | AI Accelerator',
