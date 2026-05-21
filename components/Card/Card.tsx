@@ -64,6 +64,8 @@ interface CardDarkLargeProps {
   statLabelStyle?: React.CSSProperties;
   onPrimary?: () => void;
   onSecondary?: () => void;
+  primaryHref?: string;
+  secondaryHref?: string;
   primaryLabel?: string;
   secondaryLabel?: string;
   className?: string;
@@ -79,6 +81,7 @@ interface CardDarkInsightsProps {
   excerptLines?: number;
   excerptStyle?: React.CSSProperties;
   ctaLabel?: string;
+  href?: string;
   onCta?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -93,6 +96,7 @@ interface CardLightInsightsProps {
   excerptLines?: number;
   excerptStyle?: React.CSSProperties;
   ctaLabel?: string;
+  href?: string;
   onCta?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -103,6 +107,7 @@ interface CardLightDeliverProps {
   image?: CardImageSource;
   title?: string;
   description?: string;
+  href?: string;
   onArrow?: () => void;
   className?: string;
   style?: React.CSSProperties;
@@ -201,7 +206,7 @@ export function Card(props: CardProps) {
           ...props.style,
         }}
       >
-        <div style={{ height: 28, width: 28, flexShrink: 0 }}>
+        <div style={{ height: 28, width: 28, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           {props.icon ? (
             <>{props.icon}</>
           ) : (
@@ -326,13 +331,26 @@ export function Card(props: CardProps) {
           </div>
 
           <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-            <button onClick={props.onPrimary} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', minWidth: isMobile ? '100%' : 215, boxSizing: 'border-box' }}>
+            {props.primaryHref ? (
+              <a href={props.primaryHref} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', minWidth: isMobile ? '100%' : 215, boxSizing: 'border-box', textDecoration: 'none' }}>
+                <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>{props.primaryLabel ?? 'View All Case Study'}</span>
+                <img alt="" src={imgArrowForward} style={{ width: 24, height: 24, display: 'block' }} />
+              </a>
+            ) : (
+              <button onClick={props.onPrimary} style={{ display: 'flex', gap: 8, alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: red, border: 'none', cursor: 'pointer', minWidth: isMobile ? '100%' : 215, boxSizing: 'border-box' }}>
               <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: '#FFFFFF' }}>{props.primaryLabel ?? 'View All Case Study'}</span>
               <img alt="" src={imgArrowForward} style={{ width: 24, height: 24, display: 'block' }} />
-            </button>
-            <button onClick={props.onSecondary} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box' }}>
+              </button>
+            )}
+            {props.secondaryHref ? (
+              <a href={props.secondaryHref} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box', textDecoration: 'none' }}>
+                <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>{props.secondaryLabel ?? 'View All'}</span>
+              </a>
+            ) : (
+              <button onClick={props.onSecondary} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', minWidth: isMobile ? '100%' : 140, boxSizing: 'border-box' }}>
               <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red }}>{props.secondaryLabel ?? 'View All'}</span>
-            </button>
+              </button>
+            )}
           </div>
         </div>
 
@@ -634,19 +652,27 @@ export function Card(props: CardProps) {
             <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 14, lineHeight: '20px', color: '#949494', margin: 0 }}>
               {props.tags ?? 'FINTECH • PLATFORM MODERNIZATION'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#383838', margin: 0 }}>
+            <p style={{ fontFamily: sans, fontWeight: 600, fontSize: 20, lineHeight: '28px', color: '#383838', margin: 0, minHeight: 56, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 2 }}>
               {props.title ?? 'Architecting a High-Frequency Trading Engine for Global Markets'}
             </p>
-            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#5C5C5C', margin: 0, ...props.excerptStyle }}>
+            <p style={{ fontFamily: sans, fontWeight: 500, fontSize: 16, lineHeight: '26px', color: '#5C5C5C', margin: 0, minHeight: 78, overflow: 'hidden', textOverflow: 'ellipsis', display: '-webkit-box', WebkitBoxOrient: 'vertical', WebkitLineClamp: 3, ...props.excerptStyle }}>
               {props.excerpt ?? 'We overhauled the legacy infrastructure of a Tier-1 financial institution, reducing latency by 40%…'}
             </p>
           </div>
 
-          <button onClick={props.onCta} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0 }}>
+          {props.href ? (
+            <a href={props.href} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0, textDecoration: 'none', boxSizing: 'border-box' }}>
+              <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red, whiteSpace: 'nowrap' }}>
+                {props.ctaLabel ?? 'See How We Work'}
+              </span>
+            </a>
+          ) : (
+            <button onClick={props.onCta} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: 56, width: 180, padding: '16px 24px', backgroundColor: 'transparent', border: `1px solid ${red}`, cursor: 'pointer', flexShrink: 0 }}>
             <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 16, lineHeight: '28px', color: red, whiteSpace: 'nowrap' }}>
               {props.ctaLabel ?? 'See How We Work'}
             </span>
-          </button>
+            </button>
+          )}
         </div>
       </div>
     );
@@ -654,21 +680,24 @@ export function Card(props: CardProps) {
 
   // ── Light / Deliver ──────────────────────────────────────────────────────
   if (props.mode === 'light' && props.type === 'deliver') {
+    const Root = (props.href ? 'a' : 'div') as React.ElementType;
+
     return (
-      <div
+      <Root
+        href={props.href}
         className={props.className}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
-        onClick={props.onArrow}
-        onKeyDown={(event) => {
-          if (!props.onArrow) return;
+        onClick={props.href ? undefined : props.onArrow}
+        onKeyDown={(event: React.KeyboardEvent) => {
+          if (props.href || !props.onArrow) return;
           if (event.key === 'Enter' || event.key === ' ') {
             event.preventDefault();
             props.onArrow();
           }
         }}
-        role={props.onArrow ? 'button' : undefined}
-        tabIndex={props.onArrow ? 0 : undefined}
+        role={!props.href && props.onArrow ? 'button' : undefined}
+        tabIndex={!props.href && props.onArrow ? 0 : undefined}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -676,11 +705,12 @@ export function Card(props: CardProps) {
           backgroundColor: '#FFFFFF',
           width: '100%',
           boxSizing: 'border-box',
-          cursor: props.onArrow ? 'pointer' : 'default',
+          cursor: props.href || props.onArrow ? 'pointer' : 'default',
           transform: isHovered ? 'translateY(-4px)' : 'translateY(0)',
           boxShadow: isHovered ? '0 8px 24px rgba(0,0,0,0.08)' : 'none',
           transition: 'transform 0.25s ease, box-shadow 0.25s ease',
           willChange: 'transform',
+          textDecoration: 'none',
           ...props.style,
         }}
       >
@@ -699,8 +729,10 @@ export function Card(props: CardProps) {
           </div>
 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'flex-end' }}>
-            <button
-              onClick={(event) => {
+            <span
+              role={props.href ? undefined : 'button'}
+              tabIndex={props.href ? undefined : 0}
+              onClick={props.href ? undefined : (event) => {
                 event.stopPropagation();
                 props.onArrow?.();
               }}
@@ -708,10 +740,10 @@ export function Card(props: CardProps) {
               style={{ border: `1px solid ${red}`, borderRadius: 9999, backgroundColor: 'transparent', width: 48, height: 48, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', padding: 0, flexShrink: 0 }}
             >
               <img alt="" src={imgContainerSvg} style={{ width: 16, height: 16, display: 'block' }} />
-            </button>
+            </span>
           </div>
         </div>
-      </div>
+      </Root>
     );
   }
 

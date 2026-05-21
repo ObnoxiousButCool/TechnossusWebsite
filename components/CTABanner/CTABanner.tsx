@@ -25,6 +25,7 @@ export interface CTABannerProps {
   body?: string;
   primaryCta?: string;
   secondaryCta?: string;
+  primaryHref?: string;
   onPrimary?: () => void;
   onSecondary?: () => void;
   secondaryHref?: string;
@@ -51,6 +52,7 @@ export function CTABanner({
   body,
   primaryCta,
   secondaryCta,
+  primaryHref,
   onPrimary,
   onSecondary,
   secondaryHref,
@@ -294,33 +296,63 @@ export function CTABanner({
               width: shouldCenterMobile ? "100%" : undefined,
             }}
           >
-            <button
-              onClick={handlePrimaryClick}
-              onMouseEnter={() => setLargePrimaryHovered(true)}
-              onMouseLeave={() => setLargePrimaryHovered(false)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                height: 48,
-                width: shouldCenterMobile ? "100%" : undefined,
-                minWidth: shouldCenterMobile ? 0 : 228,
-                padding: "12px 22px",
-                backgroundColor: largePrimaryHovered ? "#D42030" : red,
-                color: "#FFFFFF",
-                fontFamily: sans,
-                fontWeight: 600,
-                fontSize: 14,
-                lineHeight: "20px",
-                border: "none",
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-                transform: largePrimaryHovered ? "scale(1.01)" : "scale(1)",
-                // transition: 'background-color 0.2s ease, transform 0.15s ease',
-              }}
-            >
-              {resolvedPrimary}
-            </button>
+            {primaryHref ? (
+              <a
+                href={primaryHref}
+                onMouseEnter={() => setLargePrimaryHovered(true)}
+                onMouseLeave={() => setLargePrimaryHovered(false)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 48,
+                  width: shouldCenterMobile ? "100%" : undefined,
+                  minWidth: shouldCenterMobile ? 0 : 228,
+                  padding: "12px 22px",
+                  backgroundColor: largePrimaryHovered ? "#D42030" : red,
+                  color: "#FFFFFF",
+                  fontFamily: sans,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: "20px",
+                  border: "none",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transform: largePrimaryHovered ? "scale(1.01)" : "scale(1)",
+                  textDecoration: "none",
+                  boxSizing: "border-box",
+                }}
+              >
+                {resolvedPrimary}
+              </a>
+            ) : (
+              <button
+                onClick={handlePrimaryClick}
+                onMouseEnter={() => setLargePrimaryHovered(true)}
+                onMouseLeave={() => setLargePrimaryHovered(false)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  height: 48,
+                  width: shouldCenterMobile ? "100%" : undefined,
+                  minWidth: shouldCenterMobile ? 0 : 228,
+                  padding: "12px 22px",
+                  backgroundColor: largePrimaryHovered ? "#D42030" : red,
+                  color: "#FFFFFF",
+                  fontFamily: sans,
+                  fontWeight: 600,
+                  fontSize: 14,
+                  lineHeight: "20px",
+                  border: "none",
+                  cursor: "pointer",
+                  whiteSpace: "nowrap",
+                  transform: largePrimaryHovered ? "scale(1.01)" : "scale(1)",
+                }}
+              >
+                {resolvedPrimary}
+              </button>
+            )}
 
             {secondaryCta && (
               secondaryHref ? (
@@ -507,8 +539,60 @@ export function CTABanner({
           transition: "background-color 0.2s ease, transform 0.15s ease",
         }}
       >
-        <button
-          onClick={resolvedCallback}
+        {primaryHref ? (
+          <a
+            href={primaryHref}
+            style={{
+              display: "flex",
+              gap: 8,
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "16px 24px",
+              width: "100%",
+              height: "100%",
+              background: "transparent",
+              border: "none",
+              cursor: "pointer",
+              textDecoration: "none",
+              boxSizing: "border-box",
+            }}
+          >
+            <span
+              style={{
+                fontFamily: sans,
+                fontWeight: 600,
+                fontSize: 16,
+                lineHeight: "28px",
+                color: "#FFFFFF",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {resolvedPrimary}
+            </span>
+            <div
+              style={{
+                width: 24,
+                height: 24,
+                position: "relative",
+                flexShrink: 0,
+              }}
+            >
+              <img
+                alt=""
+                src={imgArrowForward}
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                  height: "100%",
+                  display: "block",
+                }}
+              />
+            </div>
+          </a>
+        ) : (
+          <button
+            onClick={resolvedCallback}
           style={{
             display: "flex",
             gap: 8,
@@ -521,7 +605,7 @@ export function CTABanner({
             border: "none",
             cursor: "pointer",
           }}
-        >
+          >
           <span
             style={{
               fontFamily: sans,
@@ -554,7 +638,8 @@ export function CTABanner({
               }}
             />
           </div>
-        </button>
+          </button>
+        )}
       </div>
     </div>
   );
