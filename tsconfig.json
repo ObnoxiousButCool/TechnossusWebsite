@@ -25,22 +25,21 @@
         "name": "next"
       }
     ],
-    "baseUrl": ".",
     "paths": {
       "@/*": [
-        "src/*"
+        "./src/*"
       ],
       "@components/*": [
-        "components/*"
+        "./components/*"
       ],
       "@css/*": [
-        "css/*"
+        "./css/*"
       ],
       "@tokens/*": [
-        "tokens/*"
+        "./tokens/*"
       ],
       "@ts/*": [
-        "ts/*"
+        "./ts/*"
       ]
     }
   },

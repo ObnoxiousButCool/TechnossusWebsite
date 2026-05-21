@@ -389,7 +389,15 @@ export default function Accelerator() {
       </section>
 
       {/* ── 3. CTA BANNER ───────────────────────────────────────────────────── */}
-      <CTABanner />
+      <CTABanner
+        size="large"
+        label="LET'S BUILD SOMETHING"
+        heading="Ready to put the Intelligent Processing Engine to work?"
+        body="Eliminate manual data entry and transform complex enterprise documents into structured, ERP-ready intelligence. Let's scope it for your stack."
+        primaryCta="Request a Demo"
+        secondaryCta="Talk to an Expert"
+        contactFormTopic="Intelligent Processing Engine"
+      />
 
     </div>
   );
